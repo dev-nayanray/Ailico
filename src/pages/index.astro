@@ -151,6 +151,9 @@ const schema = [
 						);
 					})
 				}
+				<li>
+					<a class="topic topic-all" href="/categories/">All categories →</a>
+				</li>
 			</ul>
 		</div>
 	</section>
@@ -386,6 +389,25 @@ const schema = [
 	}
 	.topic-row::-webkit-scrollbar {
 		display: none;
+	}
+	/* Phones: one swipeable row that fades out at the edge to show there is more.
+	   Wider screens: the chips wrap, so none are cut off. */
+	@media (max-width: 47.99rem) {
+		.topic-row {
+			mask-image: linear-gradient(to right, #000 85%, transparent);
+			padding-inline-end: 2rem;
+		}
+	}
+	@media (min-width: 48rem) {
+		.topic-row {
+			flex-wrap: wrap;
+			overflow: visible;
+		}
+	}
+	.topic-all {
+		background: transparent;
+		border-style: dashed;
+		color: var(--color-ink-muted);
 	}
 	.topic-row li {
 		flex: 0 0 auto;

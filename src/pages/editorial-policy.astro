@@ -1,0 +1,74 @@
+---
+/**
+ * Editorial policy: how articles are produced, including the use of AI and
+ * automatic publishing. Keep this page true to how the site actually works
+ * (see docs/daily-articles.md); update it whenever the process changes.
+ */
+import ProseLayout from '../layouts/ProseLayout.astro';
+import { legal, site } from '../config/site.ts';
+import { webpageSchema } from '../utils/schema.ts';
+
+const description = 'How Ailico researches and writes its articles, how AI is used, how tools are listed and how to report a mistake.';
+const schema = [webpageSchema(site, `${site.url}/editorial-policy/`, 'Editorial Policy', description)];
+---
+
+<ProseLayout
+	title="Editorial Policy"
+	description={description}
+	intro="How our articles are made, what we promise readers, and what we do not claim."
+	crumbs={[{ name: 'Home', href: '/' }, { name: 'Editorial Policy' }]}
+	jsonLd={schema}
+	updated={legal.effectiveDate}
+>
+	<h2>What we publish</h2>
+	<p>
+		{site.name} publishes practical guides, comparisons and a small directory of AI tools and software for freelancers,
+		developers, students and small teams. The aim of every page is to help you make a decision or finish a task, in plain
+		language.
+	</p>
+
+	<h2>How articles are written</h2>
+	<p>
+		Articles are written with the help of AI, based on publicly available information such as vendors' own websites and
+		documentation. New articles are generated and <strong>published automatically</strong>, without a person reviewing
+		each one before it goes live. Every automatically published article says so in a note at the end.
+	</p>
+	<p>Because of that, we hold every article to rules that are checked automatically before it can be published:</p>
+	<ul>
+		<li><strong>No invented facts.</strong> No made-up statistics, studies, quotes, testimonials or ratings.</li>
+		<li><strong>No hands-on claims.</strong> We do not say we tested or used a product unless we actually did.</li>
+		<li>
+			<strong>No prices.</strong> Prices and plan limits change often, so we describe them in general terms and point
+			you to the vendor's own pricing page.
+		</li>
+		<li>
+			<strong>Uncertain details are flagged.</strong> Claims that change quickly are marked “Needs verification” so you
+			know to check them.
+		</li>
+		<li><strong>Working links only.</strong> Internal links must point to pages that exist.</li>
+	</ul>
+	<p>
+		These checks reduce mistakes but cannot rule them out. Treat articles as a starting point and confirm anything
+		important, especially pricing, privacy and legal terms, with the vendor before you rely on it.
+	</p>
+
+	<h2>The AI tools directory</h2>
+	<p>
+		Each listing explains what a tool is for, who it suits and how it is priced in general terms. A listing shows the
+		date its details were last checked; listings that have not been checked recently are labelled as such.
+	</p>
+
+	<h2>Independence and money</h2>
+	<p>
+		No company pays to be covered or to be ranked. If the site uses affiliate links, they are labelled wherever they
+		appear and never decide what we recommend; see the <a href="/affiliate-disclosure/">affiliate disclosure</a>. If
+		advertising is shown, it is clearly separated from articles and advertisers have no say over content.
+	</p>
+
+	<h2>Updates and corrections</h2>
+	<p>
+		Articles show when they were published and, when changed, when they were last updated. If you spot a mistake or
+		something out of date, please tell us through the <a href="/contact/">contact page</a>. We correct confirmed errors
+		and unpublish articles we cannot stand behind.
+	</p>
+</ProseLayout>

@@ -32,12 +32,15 @@ export const primaryNav: readonly NavItem[] = [
 	{ label: 'Articles', href: '/blog/' },
 	{ label: 'AI Tools', href: '/tools/' },
 	{ label: 'Reviews', href: '/reviews/' },
+	{ label: 'Categories', href: '/categories/' },
 	{ label: 'About', href: '/about/' },
 ];
 
 export const legalNav: readonly NavItem[] = [
 	{ label: 'Privacy Policy', href: '/privacy-policy/' },
+	{ label: 'Cookie Policy', href: '/cookie-policy/' },
 	{ label: 'Terms of Use', href: '/terms/' },
+	{ label: 'Disclaimer', href: '/disclaimer/' },
 	{ label: 'Affiliate Disclosure', href: '/affiliate-disclosure/' },
 ];
 

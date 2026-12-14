@@ -35,11 +35,13 @@ const {
 ---
 
 <div class:list={['section-header', className, { 'on-dark': onDark, 'with-link': Boolean(href) }]}>
-	{eyebrow && <span class="eyebrow">{eyebrow}</span>}
-	<Tag class="title" id={id}>
-		{title}
-	</Tag>
-	{description && <p class="description">{description}</p>}
+	<div class="text">
+		{eyebrow && <span class="eyebrow">{eyebrow}</span>}
+		<Tag class="title" id={id}>
+			{title}
+		</Tag>
+		{description && <p class="description">{description}</p>}
+	</div>
 	{
 		href && (
 			<a class="more" href={ensureTrailingSlash(href)}>
@@ -52,10 +54,19 @@ const {
 
 <style>
 	.section-header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 1rem 2rem;
+		margin-bottom: 2.5rem;
+	}
+	.text {
 		display: grid;
 		gap: 0.75rem;
 		justify-items: start;
-		margin-bottom: 2.5rem;
+		flex: 1 1 28rem;
+		min-width: 0;
 	}
 	.title {
 		font-family: var(--font-display);
@@ -71,28 +82,10 @@ const {
 		line-height: 1.6;
 		color: var(--color-ink-muted);
 	}
-	/* With a link, the description and the link share one row on wider screens. */
-	@media (min-width: 48rem) {
-		.with-link {
-			grid-template-columns: minmax(0, 1fr) auto;
-			align-items: end;
-			column-gap: 2rem;
-		}
-		.with-link > .title {
-			grid-column: 1 / -1;
-		}
-		.with-link > .eyebrow {
-			grid-column: 1 / -1;
-		}
-		.with-link > .description {
-			grid-column: 1;
-		}
-		.with-link > .more {
-			grid-column: 2;
-			grid-row: 3;
-			justify-self: end;
-			margin: 0;
-		}
+	/* The "view all" link sits at the end of the heading row; on narrow screens it wraps below. */
+	.more {
+		flex: none;
+		padding-bottom: 0.35rem;
 	}
 	.more {
 		display: inline-flex;

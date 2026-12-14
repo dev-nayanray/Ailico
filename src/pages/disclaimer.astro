@@ -1,0 +1,63 @@
+---
+/** General disclaimer: the limits of what the site's information can be relied on for. */
+import ProseLayout from '../layouts/ProseLayout.astro';
+import { legal, site } from '../config/site.ts';
+import { webpageSchema } from '../utils/schema.ts';
+
+const description = 'The limits of the information on Ailico: general guidance only, no professional advice, third-party products and external links.';
+const schema = [webpageSchema(site, `${site.url}/disclaimer/`, 'Disclaimer', description)];
+---
+
+<ProseLayout
+	title="Disclaimer"
+	description={description}
+	intro="Our articles are general information to help you decide for yourself. Please read them in that spirit."
+	crumbs={[{ name: 'Home', href: '/' }, { name: 'Disclaimer' }]}
+	jsonLd={schema}
+	updated={legal.effectiveDate}
+>
+	<h2>General information only</h2>
+	<p>
+		Everything on {site.name} is published for general information. It is not professional, legal, financial, tax or
+		security advice, and it does not take your particular situation into account. For decisions that matter, check with
+		a qualified professional.
+	</p>
+
+	<h2>Accuracy</h2>
+	<p>
+		We aim to be accurate, but software changes quickly: features, plans, prices, limits and policies can change after an
+		article is published. Articles are written with the help of AI and many are published without individual human
+		review, as explained in our <a href="/editorial-policy/">editorial policy</a>. Always confirm important details on
+		the vendor's own website before you buy, sign up or rely on a product.
+	</p>
+
+	<h2>Third-party products and trademarks</h2>
+	<p>
+		Product and company names mentioned on this site belong to their owners. Mentioning them does not imply endorsement
+		by, or affiliation with, those companies. We are not responsible for third-party products, their availability or
+		how they handle your data.
+	</p>
+
+	<h2>External links</h2>
+	<p>
+		Links to other websites are provided for convenience. We do not control those sites and are not responsible for
+		their content, policies or practices.
+	</p>
+
+	<h2>Affiliate links and advertising</h2>
+	<p>
+		Some links may be affiliate links, and the site may show advertising. Both are explained in the
+		<a href="/affiliate-disclosure/">affiliate disclosure</a> and the <a href="/privacy-policy/">privacy policy</a>.
+	</p>
+
+	<h2>Use at your own risk</h2>
+	<p>
+		To the extent the law allows, {site.name} is not liable for any loss or damage arising from the use of information
+		on this site. The full terms are in the <a href="/terms/">terms of use</a>.
+	</p>
+
+	<h2>Questions</h2>
+	<p>
+		If something on the site looks wrong, please <a href="/contact/">get in touch</a>.
+	</p>
+</ProseLayout>

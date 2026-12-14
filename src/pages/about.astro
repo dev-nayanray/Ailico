@@ -13,6 +13,7 @@ import { site } from '../config/site.ts';
 const [authors, categories, posts] = await Promise.all([getAuthors(), getCategories(), getPublishedPosts()]);
 const postsPerCategory = countByKey(posts, (post) => post.data.category.id);
 const listedCategories = categories.filter((category) => (postsPerCategory.get(category.id) ?? 0) > 0);
+const postsPerAuthor = countByKey(posts, (post) => post.data.author.id);
 
 const schema = [
 	{ ...webpageSchema(site, `${site.url}/about/`, 'About Ailico', 'What Ailico is, how its articles and tool listings are produced, and who writes them.'), '@type': 'AboutPage' },
@@ -74,6 +75,11 @@ const schema = [
 			claim still needs a source, it is marked as needing verification rather than presented as fact.
 		</li>
 		<li>
+			<strong>Open about AI.</strong> Articles are written with the help of AI, and new ones are published
+			automatically, with a note saying so at the end of each. The <a href="/editorial-policy/">editorial policy</a>
+			explains how that works and the checks every article must pass.
+		</li>
+		<li>
 			<strong>Corrections are welcome.</strong> If something is wrong or out of date, say so and it will be fixed
 			and noted.
 		</li>
@@ -87,6 +93,11 @@ const schema = [
 				<h3>{author.data.name}</h3>
 				{author.data.role && <p class="role">{author.data.role}</p>}
 				<p>{author.data.bio}</p>
+				{(postsPerAuthor.get(author.id) ?? 0) > 0 && (
+					<p>
+						<a href={`/author/${author.id}/`}>All articles by {author.data.name}</a>
+					</p>
+				)}
 				{author.data.url && (
 					<p>
 						<a href={author.data.url} target="_blank" rel="noopener noreferrer">

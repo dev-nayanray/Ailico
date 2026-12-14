@@ -3,7 +3,7 @@
   Styles the RSS feed so people who open /rss.xml in a browser see an explanation
   and a subscribe link instead of raw XML. Feed readers ignore this file.
 -->
-<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL" xmlns:atom="http://www.w3.org/2005/Atom">
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:atom="http://www.w3.org/2005/Atom">
 	<xsl:output method="html" version="1.0" encoding="UTF-8" indent="yes" />
 	<xsl:template match="/rss">
 		<html lang="en">

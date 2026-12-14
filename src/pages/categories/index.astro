@@ -1,0 +1,149 @@
+---
+/**
+ * Categories hub: every category that has published articles, with its newest
+ * titles, so readers can browse by subject from one page.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/seo/Breadcrumb.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { getCategories, getPublishedPosts } from '../../utils/content.ts';
+import { breadcrumbSchema, collectionPageSchema } from '../../utils/schema.ts';
+import { categoryPath, postPath } from '../../utils/url.ts';
+import { site } from '../../config/site.ts';
+
+const posts = await getPublishedPosts();
+const categories = (await getCategories())
+	.map((category) => ({
+		category,
+		posts: posts.filter((post) => post.data.category.id === category.id),
+	}))
+	.filter((entry) => entry.posts.length > 0);
+
+const title = 'Browse by category';
+const description = 'Every Ailico topic in one place: AI tools, software comparisons, WordPress, SEO, hosting and small business guides.';
+const schema = [
+	collectionPageSchema(site, `${site.url}/categories/`, title, description),
+	breadcrumbSchema([
+		{ name: 'Home', url: `${site.url}/` },
+		{ name: 'Categories', url: `${site.url}/categories/` },
+	]),
+];
+---
+
+<BaseLayout title="Categories: browse Ailico by topic" description={description} canonical="/categories/" jsonLd={schema} padTop>
+	<div class="container-page page">
+		<Breadcrumb items={[{ name: 'Home', href: '/' }, { name: 'Categories' }]} />
+		<header class="header">
+			<p class="eyebrow">Topics</p>
+			<h1 class="title">{title}</h1>
+			<p class="intro">Pick a subject to see every guide, comparison and review we have published on it.</p>
+		</header>
+
+		<ul class="grid">
+			{
+				categories.map(({ category, posts: list }) => (
+					<li class="card card-interactive item">
+						<h2 class="name">
+							<a href={categoryPath(category.id)}>{category.data.name}</a>
+						</h2>
+						<p class="desc">{category.data.description}</p>
+						<ul class="latest">
+							{list.slice(0, 3).map((post) => (
+								<li>
+									<a class="post" href={postPath(post.id)}>
+										{post.data.title}
+									</a>
+								</li>
+							))}
+						</ul>
+						<a class="more" href={categoryPath(category.id)} aria-hidden="true" tabindex="-1">
+							{list.length} {list.length === 1 ? 'article' : 'articles'}
+							<Icon name="arrow-right" size={16} />
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</BaseLayout>
+
+<style>
+	.page {
+		padding-bottom: clamp(3rem, 6vw, 5.5rem);
+	}
+	.header {
+		max-width: 44rem;
+		margin-block: 1.5rem 2.5rem;
+	}
+	.title {
+		margin-top: 0.75rem;
+		font-family: var(--font-display);
+		font-weight: 500;
+		font-size: var(--text-h1);
+		line-height: var(--text-h1--line-height);
+		letter-spacing: var(--text-h1--letter-spacing);
+	}
+	.intro {
+		margin-top: 1rem;
+		font-size: var(--text-lede);
+		line-height: var(--text-lede--line-height);
+		color: var(--color-ink-muted);
+	}
+	.grid {
+		display: grid;
+		gap: 1.25rem;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+	}
+	.item {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+		padding: 1.5rem;
+	}
+	.name {
+		font-family: var(--font-display);
+		font-weight: 500;
+		font-size: var(--text-h3);
+		line-height: 1.2;
+	}
+	.name a {
+		color: var(--color-ink);
+		text-decoration: none;
+	}
+	.name a:hover {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+	.desc {
+		font-size: var(--text-small);
+		line-height: 1.55;
+		color: var(--color-ink-muted);
+	}
+	.latest {
+		display: grid;
+		gap: 0.5rem;
+		padding-top: 0.75rem;
+		border-top: 1px solid var(--color-line);
+	}
+	.post {
+		font-size: var(--text-small);
+		color: var(--color-ink);
+		text-decoration: none;
+		line-height: 1.4;
+	}
+	.post:hover {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+	.more {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.375rem;
+		margin-top: auto;
+		padding-top: 0.5rem;
+		font-size: var(--text-meta);
+		font-weight: 600;
+		color: var(--color-ink-muted);
+		text-decoration: none;
+	}
+</style>

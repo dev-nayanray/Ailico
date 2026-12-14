@@ -1,0 +1,92 @@
+---
+/**
+ * Human-readable sitemap: every page on the site, grouped. Search engines use
+ * /sitemap-index.xml; this page is for readers who prefer to scan a list.
+ */
+import ProseLayout from '../layouts/ProseLayout.astro';
+import { getCategories, getPublishedPosts, getPublishedTools } from '../utils/content.ts';
+import { collectTags } from '../utils/posts.ts';
+import { tagLabel } from '../utils/text.ts';
+import { categoryPath, postPath, tagPath, toolPath } from '../utils/url.ts';
+import { webpageSchema } from '../utils/schema.ts';
+import { site } from '../config/site.ts';
+
+const [posts, tools, allCategories] = await Promise.all([getPublishedPosts(), getPublishedTools(), getCategories()]);
+const categories = allCategories
+	.map((category) => ({ category, posts: posts.filter((post) => post.data.category.id === category.id) }))
+	.filter((entry) => entry.posts.length > 0);
+const tags = collectTags(posts);
+
+const pages = [
+	{ name: 'Home', href: '/' },
+	{ name: 'All articles', href: '/blog/' },
+	{ name: 'Reviews and comparisons', href: '/reviews/' },
+	{ name: 'AI tools directory', href: '/tools/' },
+	{ name: 'Categories', href: '/categories/' },
+	{ name: 'Search', href: '/search/' },
+	{ name: 'About', href: '/about/' },
+	{ name: 'Editorial policy', href: '/editorial-policy/' },
+	{ name: 'Contact', href: '/contact/' },
+];
+const legalPages = [
+	{ name: 'Privacy Policy', href: '/privacy-policy/' },
+	{ name: 'Cookie Policy', href: '/cookie-policy/' },
+	{ name: 'Terms of Use', href: '/terms/' },
+	{ name: 'Disclaimer', href: '/disclaimer/' },
+	{ name: 'Affiliate Disclosure', href: '/affiliate-disclosure/' },
+];
+const description = 'A complete list of the pages on Ailico: articles by category, the AI tools directory, topics and site information.';
+const schema = [webpageSchema(site, `${site.url}/sitemap/`, 'Sitemap', description)];
+---
+
+<ProseLayout
+	title="Sitemap"
+	description={description}
+	intro="Everything on the site in one list. New articles appear here automatically."
+	crumbs={[{ name: 'Home', href: '/' }, { name: 'Sitemap' }]}
+	jsonLd={schema}
+>
+	<h2>Main pages</h2>
+	<ul>{pages.map((page) => <li><a href={page.href}>{page.name}</a></li>)}</ul>
+
+	<h2>Articles by category</h2>
+	{
+		categories.map(({ category, posts: list }) => (
+			<>
+				<h3>
+					<a href={categoryPath(category.id)}>{category.data.name}</a>
+				</h3>
+				<ul>
+					{list.map((post) => (
+						<li>
+							<a href={postPath(post.id)}>{post.data.title}</a>
+						</li>
+					))}
+				</ul>
+			</>
+		))
+	}
+
+	<h2>AI tools</h2>
+	<ul>{tools.map((tool) => <li><a href={toolPath(tool.id)}>{tool.data.name}</a></li>)}</ul>
+
+	<h2>Topics</h2>
+	<p class="tags">
+		{tags.map(({ tag }) => <a href={tagPath(tag)}>{tagLabel(tag)}</a>)}
+	</p>
+
+	<h2>Site information</h2>
+	<ul>{legalPages.map((page) => <li><a href={page.href}>{page.name}</a></li>)}</ul>
+	<p>
+		Feed readers can follow new articles through the <a href="/rss.xml">RSS feed</a>. Search engines can use the
+		<a href="/sitemap-index.xml">XML sitemap</a>.
+	</p>
+</ProseLayout>
+
+<style>
+	.tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 1rem;
+	}
+</style>

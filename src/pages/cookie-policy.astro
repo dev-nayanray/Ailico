@@ -1,0 +1,84 @@
+---
+/**
+ * Cookie Policy. Like the privacy policy, it is generated from the real
+ * configuration: it only mentions Analytics or AdSense when they are switched on.
+ */
+import ProseLayout from '../layouts/ProseLayout.astro';
+import ConsentPreferencesButton from '../components/monetization/ConsentPreferencesButton.astro';
+import { ads, analytics, consentRequired } from '../config/integrations.ts';
+import { legal, site } from '../config/site.ts';
+import { webpageSchema } from '../utils/schema.ts';
+
+const hasAnalytics = Boolean(analytics.measurementId);
+const hasAds = Boolean(ads.publisherId);
+const description = 'Which cookies and similar technologies Ailico uses, why, and how to control them.';
+const schema = [webpageSchema(site, `${site.url}/cookie-policy/`, 'Cookie Policy', description)];
+---
+
+<ProseLayout
+	title="Cookie Policy"
+	description={description}
+	intro={consentRequired
+		? 'Ailico sets no cookies of its own. Third-party services only load after you agree.'
+		: 'Ailico currently sets no cookies at all.'}
+	crumbs={[{ name: 'Home', href: '/' }, { name: 'Cookie Policy' }]}
+	jsonLd={schema}
+	updated={legal.effectiveDate}
+>
+	<h2>What cookies are</h2>
+	<p>
+		Cookies are small files a website stores in your browser. Similar technologies, such as local storage, keep small
+		pieces of information on your device in the same way.
+	</p>
+
+	<h2>What this site stores</h2>
+	<p>{site.name} itself sets no cookies. It uses your browser's local storage for two preferences only:</p>
+	<ul>
+		<li><strong>Theme:</strong> whether you chose the light or dark colour scheme.</li>
+		{consentRequired && <li><strong>Consent:</strong> whether you accepted or declined optional cookies.</li>}
+	</ul>
+	<p>These stay on your device and are never sent to us or anyone else.</p>
+
+	<h2>Third-party cookies</h2>
+	{
+		consentRequired ? (
+			<>
+				<p>The following services are only loaded after you choose “Accept” in the consent banner:</p>
+				<ul>
+					{hasAnalytics && (
+						<li>
+							<strong>Google Analytics</strong> sets first-party cookies to count visits and understand how the site is
+							used.
+						</li>
+					)}
+					{hasAds && (
+						<li>
+							<strong>Google AdSense</strong> and its partners may set cookies to show and measure ads, including ads
+							based on your earlier visits to this or other websites.
+						</li>
+					)}
+				</ul>
+				<p>
+					You can change your choice at any time: <ConsentPreferencesButton />
+				</p>
+			</>
+		) : (
+			<p>
+				No analytics, advertising or other third-party services that set cookies are currently used. If that changes,
+				they will only load after you agree, and this page will be updated.
+			</p>
+		)
+	}
+
+	<h2>Controlling cookies</h2>
+	<p>
+		Every modern browser lets you view and delete cookies and block them for some or all sites. Blocking cookies does not
+		stop this site from working.
+	</p>
+
+	<h2>More information</h2>
+	<p>
+		The <a href="/privacy-policy/">privacy policy</a> explains what information is collected and your rights. Questions
+		are welcome through the <a href="/contact/">contact page</a>.
+	</p>
+</ProseLayout>

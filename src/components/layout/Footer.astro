@@ -24,7 +24,13 @@ const socialLabels: Record<SocialKey, string> = {
 // Only profiles that actually exist are rendered.
 const socials = (Object.keys(socialLabels) as SocialKey[]).filter((key) => socialLinks[key]);
 
-const explore = [...primaryNav, { label: 'Search', href: '/search/' }, { label: 'Contact', href: '/contact/' }];
+const explore = [
+	...primaryNav,
+	{ label: 'Editorial Policy', href: '/editorial-policy/' },
+	{ label: 'Search', href: '/search/' },
+	{ label: 'Contact', href: '/contact/' },
+	{ label: 'Sitemap', href: '/sitemap/' },
+];
 ---
 
 <footer class="site-footer">
@@ -110,9 +116,9 @@ const explore = [...primaryNav, { label: 'Search', href: '/search/' }, { label: 
 		line-height: 1;
 	}
 	.dot {
-		width: 0.42em;
-		height: 0.42em;
-		margin-left: 0.08em;
+		width: 0.24em;
+		height: 0.24em;
+		margin-left: 0.06em;
 		border-radius: 999px;
 		background: var(--color-highlight);
 		box-shadow: inset 0 0 0 1.5px var(--color-highlight-fg);
