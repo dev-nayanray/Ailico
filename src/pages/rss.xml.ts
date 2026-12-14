@@ -38,6 +38,6 @@ export const GET: APIRoute = async () => {
 		}),
 		xmlns: { atom: 'http://www.w3.org/2005/Atom' },
 		customData: `<language>${site.language}</language><atom:link href="${feedSelfUrl(SITE_URL)}" rel="self" type="application/rss+xml"/><copyright>Copyright ${new Date().getFullYear()} ${site.name}</copyright>`,
-		stylesheet: '/feed.xsl',
+		stylesheet: '/feed.css',
 	});
 };

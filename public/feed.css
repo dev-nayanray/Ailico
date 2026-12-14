@@ -1,0 +1,93 @@
+/*
+  Styles the RSS feed for people who open /rss.xml in a browser. Plain CSS is
+  used instead of XSLT, which browsers are removing. Feed readers ignore this file.
+  Hidden by default; only the parts worth reading are shown.
+*/
+rss {
+	display: block;
+	max-width: 42rem;
+	margin: 0 auto;
+	padding: 3rem 1.5rem;
+	font: 17px/1.6 system-ui, -apple-system, 'Segoe UI', sans-serif;
+	color: #16181d;
+	background: #fbfaf7;
+}
+:root {
+	background: #fbfaf7;
+}
+channel,
+item {
+	display: block;
+}
+channel > *,
+item > * {
+	display: none;
+}
+channel::before {
+	display: block;
+	content: 'RSS feed: copy this page’s address into a feed reader (for example Feedly, Inoreader, NetNewsWire or Reeder) to get new Ailico articles automatically.';
+	margin-bottom: 1.5rem;
+	padding: 0.875rem 1rem;
+	border: 1px solid #e2ded3;
+	border-radius: 10px;
+	background: #fff;
+	color: #49505e;
+	font-size: 0.95rem;
+}
+channel > title {
+	display: block;
+	font-size: 1.9rem;
+	line-height: 1.2;
+	font-weight: 700;
+	margin: 0 0 0.5rem;
+}
+channel > description {
+	display: block;
+	color: #49505e;
+	margin-bottom: 2rem;
+}
+channel > item {
+	display: block;
+	padding: 1rem 0;
+	border-top: 1px solid #e2ded3;
+}
+item > title {
+	display: block;
+	font-size: 1.15rem;
+	font-weight: 600;
+	color: #14396e;
+}
+item > description {
+	display: block;
+	margin-top: 0.25rem;
+	color: #49505e;
+	font-size: 0.95rem;
+}
+item > pubDate {
+	display: block;
+	margin-top: 0.25rem;
+	color: #6b7280;
+	font-size: 0.85rem;
+}
+@media (prefers-color-scheme: dark) {
+	:root,
+	rss {
+		background: #0d1015;
+		color: #e8e6e1;
+	}
+	channel::before {
+		background: #161a21;
+		border-color: #2a2f38;
+		color: #b5b9c2;
+	}
+	item > title {
+		color: #c9e0ff;
+	}
+	channel > description,
+	item > description {
+		color: #b5b9c2;
+	}
+	channel > item {
+		border-color: #2a2f38;
+	}
+}
