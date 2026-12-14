@@ -100,7 +100,7 @@ docs/              Configuration and deployment guides
 
 Run `npm run audit`. As of this commit it reports:
 
-1. **Legal facts** in `src/config/site.ts → legal`: `entityName`, `contactEmail` and `governingLaw` are empty. The legal and contact pages show a visible owner notice until they are filled in. Have the legal pages reviewed by a qualified person for your jurisdiction.
+1. **Legal facts** in `src/config/site.ts → legal`: `contactEmail` (info@ailico.top) and `governingLaw` (Bangladesh) are set; `entityName` is still empty. The legal pages show a visible owner notice until it is filled in. Have the legal pages reviewed by a qualified person for your jurisdiction.
 2. **21 `<VerifyNote>` markers** in articles. Check each claim against the source named in the note, edit the sentence if needed, and then remove the wrapper.
 3. **Tool listings** are marked `verified` with `lastVerified: 2026-12-14`. Before launch, a person should confirm each listing against the vendor's site, because the schema defines "verified" as checked by a human.
 4. **Social profiles** in `site.ts → socialLinks` are empty, so none are shown. Add them only once the accounts exist.
