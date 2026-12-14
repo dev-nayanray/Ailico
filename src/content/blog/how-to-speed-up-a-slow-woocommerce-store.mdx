@@ -1,0 +1,173 @@
+---
+title: "How to Speed Up a Slow WooCommerce Store: A Practical Checklist"
+description: Why WooCommerce stores slow down and how to fix it, from caching and images to background tasks, database clean-up and checkout pages, in the order that matters.
+category: wordpress
+author: ailico-editorial
+kind: guide
+publishedAt: 2026-12-15
+cover: ../../assets/covers/how-to-speed-up-a-slow-woocommerce-store.svg
+coverAlt: A navy shopping cart with a lime basket and blue and lime speed lines on a cream background
+tags: [woocommerce, wordpress, site-speed, ecommerce, performance]
+featured: false
+affiliateDisclosure: false
+---
+import { Callout, ComparisonTable } from '../../components/blog/editorial.ts';
+
+A slow WooCommerce store costs sales in a way a slow blog does not. Shoppers wait on product pages, wait again when they add to cart, and wait once more at checkout. Every one of those pauses is a chance to leave.
+
+The good news is that most slow stores are slow for a small number of reasons. This checklist walks through them in the order that usually gives the biggest improvement for the least effort, starting with measurement so you can tell what actually helped.
+
+<Callout variant="tip" title="Work on a copy first">
+Make a full backup, or better, test changes on a staging copy of your store. Several fixes below touch caching, background tasks and the database, and a store that breaks at checkout is worse than a store that is slow.
+</Callout>
+
+## Step 1: Measure before you change anything
+
+Guessing wastes time. Before you install anything, find out where the time goes.
+
+- **Run [PageSpeed Insights](https://pagespeed.web.dev/)** on three pages: the home page, a product page and a category page. Note the results for mobile, which is usually where shoppers feel the delay most.
+- **Install [Query Monitor](https://wordpress.org/plugins/query-monitor/)** on your staging site. It shows how long the server took to build a page, which plugins ran the slowest database queries, and which HTTP requests the page made.
+- **Check the cart and checkout by hand.** Add a product to the cart and time how long it takes to respond. These pages cannot be cached like the rest of the site, so they reveal server and plugin problems that the home page hides.
+
+Write the numbers down. After each change, measure the same pages again.
+
+There are two different kinds of slow, and they need different fixes:
+
+<ComparisonTable
+	caption="Two kinds of slow store and where to look"
+	columns={['Symptom', 'Likely cause', 'Start with']}
+	rows={[
+		{ label: 'Blank screen before anything appears', values: ['Slow server response', 'Hosting, PHP, caching, database'] },
+		{ label: 'Page appears but fills in slowly', values: ['Heavy front end', 'Images, scripts, fonts, theme'] },
+		{ label: 'Add to cart and checkout feel sluggish', values: ['Uncached dynamic requests', 'Plugins, object cache, background tasks'] },
+	]}
+/>
+
+## Step 2: Make sure your hosting can run a store
+
+A WooCommerce store does far more work per visit than a brochure site. Every logged-in customer, cart and checkout is built fresh by the server. Cheap shared hosting that is fine for a small blog often struggles here.
+
+Check three things with your host:
+
+1. **PHP version.** Use a current, supported version of PHP that your theme and plugins support. Newer PHP versions are generally faster and receive security fixes. Most hosts let you switch in the control panel.
+2. **Server resources.** Ask whether your plan limits CPU time or the number of PHP workers. A store that slows down only when several people shop at once is often running out of workers.
+3. **Server-level caching.** Many hosts built for WordPress include page caching and an object cache. If yours does, use it instead of adding a separate caching plugin on top.
+
+If your host cannot offer a current PHP version or an object cache, moving the store may do more than every other step combined. Our guide to [hosting for beginners](/blog/best-free-website-hosting-for-beginners/) explains the main hosting types.
+
+## Step 3: Set up page caching that respects the cart
+
+Page caching saves a finished copy of a page and serves it to the next visitor without rebuilding it. For product and category pages viewed by visitors who are not logged in, this is the single biggest speed gain.
+
+The catch is that some WooCommerce pages must never be cached, because they are different for every shopper:
+
+- the **cart** page;
+- the **checkout** page;
+- the **my account** pages.
+
+Most well-known caching plugins and host caches recognise WooCommerce and exclude these pages automatically. Check the settings anyway. If shoppers ever see someone else's cart, or an empty cart after adding a product, a cache is serving a page it should not.
+
+## Step 4: Add a persistent object cache
+
+Page caching does nothing for logged-in customers, the cart or the checkout. For those, an **object cache** helps. It stores the results of repeated database queries in memory, using software such as Redis or Memcached, so WordPress does not have to ask the database the same question over and over.
+
+To use one:
+
+1. Ask your host whether Redis or Memcached is available on your plan.
+2. Install the connector plugin your host recommends, or enable it in the host's control panel.
+3. Confirm it is working. Query Monitor and the **Site Health** screen in WordPress both report whether a persistent object cache is in use.
+
+On a busy store with many logged-in customers, this is often the fix that makes the cart and checkout feel quick again.
+
+## Step 5: Clear the background task backlog
+
+WooCommerce and many of its extensions use a queue called **Action Scheduler** for background jobs: sending emails, syncing stock, processing webhooks and more. When jobs fail or pile up, the queue grows and can slow the whole site.
+
+Go to **WooCommerce → Status → Scheduled Actions** and look at the **Pending**, **Past-due** and **Failed** tabs.
+
+- A long list of **past-due** actions means jobs are not running on time. This is often because WordPress's built-in scheduler only runs when someone visits the site.
+- Many **failed** actions from the same extension point to a plugin problem. Fix or replace that plugin rather than just deleting the entries.
+
+The usual fix for late jobs is to replace WordPress's visitor-triggered scheduler with a real server schedule:
+
+1. Add this line to `wp-config.php`, above the line that says to stop editing:
+
+   ```php
+   define( 'DISABLE_WP_CRON', true );
+   ```
+
+2. In your hosting control panel, create a cron job that requests `https://yourstore.com/wp-cron.php` every few minutes. Your host's documentation will show the exact command.
+
+Do both steps together. Disabling the built-in scheduler without adding a server cron job stops background tasks from running at all.
+
+## Step 6: Tidy the database
+
+Stores collect clutter: expired transients, old sessions, post revisions and leftover tables from plugins you removed long ago.
+
+Start with the safe built-in tools. Under **WooCommerce → Status → Tools** you can clear expired transients and remove expired customer sessions. Then check **Tools → Site Health** in WordPress, which warns you when the options loaded on every page grow too large.
+
+Two further steps help larger stores:
+
+- **Use High-Performance Order Storage (HPOS).** It stores orders in dedicated tables instead of the general posts table, which is designed to scale better. Newer stores use it by default. On an older store, check under **WooCommerce → Settings → Advanced → Features**, and confirm that your extensions are compatible before you switch.
+- **Remove leftover plugin data.** Deactivating a plugin often leaves its tables and settings behind. Only delete these if you are sure which plugin created them, and only after a backup.
+
+## Step 7: Fix images, the most common front-end problem
+
+Product photos are usually the heaviest thing on a store's pages.
+
+- **Upload images at the size they are shown.** A product photo straight from a camera or phone is far larger than any theme displays it.
+- **Use modern formats** such as WebP, which WordPress supports. Many image optimisation plugins and hosts can convert existing images for you.
+- **Set your WooCommerce image sizes** under **Appearance → Customize → WooCommerce → Product Images**, if your theme offers them, so thumbnails are not full-size photos scaled down in the browser.
+- **Keep lazy loading on** for images below the first screen, but make sure the main product image is not lazy-loaded, because it is what the shopper is waiting to see.
+
+## Step 8: Cut scripts, plugins and theme bloat
+
+Each plugin can add its own scripts, styles and database queries, often on every page, including pages where it does nothing.
+
+Work through your plugin list with three questions:
+
+1. **Is it still used?** Remove anything you installed to try once.
+2. **Does another plugin already do this?** Two plugins for the same job, such as two SEO plugins or two sliders, double the cost.
+3. **Does it load everywhere?** Query Monitor shows which scripts and styles each page loads. A booking widget that loads on every product page, for example, is worth limiting to the pages that use it.
+
+Our list of [essential plugins for small business websites](/blog/best-wordpress-plugins-for-small-business-websites/) covers how to keep the list short.
+
+Your theme matters too. Heavy multipurpose themes and page builders can add large amounts of code to every page. A lightweight theme that supports WooCommerce well is one of the most effective long-term improvements, though it is also the biggest change, so plan it rather than rushing it.
+
+## Step 9: Check cart and checkout requests
+
+Some speed problems only appear when shoppers interact with the store.
+
+- **Cart fragments.** Classic WooCommerce themes can refresh the mini cart with a background request, which appears in your browser's network panel as `wc-ajax=get_refreshed_fragments`. If it runs on every page for every visitor, it adds an uncached request to every page view. Check whether your theme or a plugin is triggering it where no mini cart is shown.
+- **Variable products.** Products with many variations load their combinations differently once they pass a set threshold, which is 30 variations by default. Very large variable products can make product pages slow. Splitting them into separate products, or simplifying options, can help.
+- **Checkout extras.** Address lookups, live shipping rates and fraud checks each call outside services. If checkout is slow, temporarily disable these on staging one at a time to find which one is responsible.
+
+## Step 10: Use a CDN for visitors far from your server
+
+A content delivery network (CDN) stores copies of your images, styles and scripts on servers around the world, so they reach shoppers from a nearby location. If your customers are spread across several countries, or your server is far from most of them, a CDN reduces the time it takes for pages to fill in. Many hosts include one, and several CDN providers offer free plans for small sites.
+
+## A quick order of work
+
+If you only have an afternoon, do this:
+
+1. Measure three pages and the checkout.
+2. Confirm your PHP version and turn on your host's page and object caching.
+3. Check that cart, checkout and account pages are excluded from the cache.
+4. Clear past-due and failed scheduled actions, and set up a real server cron.
+5. Compress and resize your largest product images.
+6. Remove one or two plugins you no longer need.
+7. Measure again.
+
+## Frequently asked questions
+
+### Will a caching plugin alone fix a slow WooCommerce store?
+
+It helps product and category pages for visitors who are not logged in. It does little for the cart, checkout and logged-in customers, which is why object caching, background tasks and plugins matter just as much.
+
+### Is WooCommerce itself slow?
+
+WooCommerce can run quickly, including on large stores, when the hosting, caching and plugins suit it. Most slow stores are slow because of an underpowered server, too many plugins, heavy images or a backlog of background tasks.
+
+### How often should I check my store's speed?
+
+After every major change, such as a new theme, a new plugin or a WooCommerce update, and otherwise every month or two. Problems like a growing task queue build up slowly and are easy to miss.

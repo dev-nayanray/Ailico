@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <rect width="1600" height="900" fill="#F4F1EA"/>
+  <!-- speed lines -->
+  <path d="M180 360 H520" stroke="#2F5D9E" stroke-width="34" stroke-linecap="round"/>
+  <path d="M240 460 H560" stroke="#CDF46D" stroke-width="34" stroke-linecap="round"/>
+  <path d="M300 560 H540" stroke="#2F5D9E" stroke-width="34" stroke-linecap="round"/>
+  <!-- shopping cart -->
+  <path d="M600 250 H700 L790 600 H1240 L1320 340 H760" fill="none" stroke="#0E2342" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="820" y="380" width="380" height="170" rx="28" fill="#CDF46D"/>
+  <circle cx="850" cy="700" r="56" fill="#0E2342"/>
+  <circle cx="1180" cy="700" r="56" fill="#0E2342"/>
+</svg>
