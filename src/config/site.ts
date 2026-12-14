@@ -74,11 +74,11 @@ export const legal = {
 	/** Legal name of the person or company that owns the site. */
 	entityName: '',
 	/** Address for privacy requests, e.g. "privacy@ailico.top". Must be a working mailbox. */
-	contactEmail: '',
+	contactEmail: 'info@ailico.top',
 	/** Date the legal pages were last reviewed, as YYYY-MM-DD. */
 	effectiveDate: '2026-12-14',
 	/** Law and courts that govern the Terms of Use, e.g. "England and Wales". */
-	governingLaw: '',
+	governingLaw: 'Bangladesh',
 } as const;
 
 /** Key used for the theme preference in localStorage. */
