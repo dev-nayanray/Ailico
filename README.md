@@ -93,7 +93,7 @@ docs/              Configuration and deployment guides
 - [AdSense](docs/adsense.md)
 - [Analytics, newsletter, contact form and consent](docs/analytics-forms-and-consent.md)
 - [Deployment to Cloudflare, custom domain DNS and Search Console](docs/deployment.md)
-- [Daily automated articles](docs/daily-articles.md): Claude writes, checks and publishes one article a day via GitHub Actions
+- [Daily automated articles](docs/daily-articles.md): a Cloudflare Worker has Claude write one article a day and commits it; Cloudflare Workers Builds checks and publishes it
 - [Testing report](docs/testing-report.md)
 
 ## Before launch: owner checklist

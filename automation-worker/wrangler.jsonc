@@ -1,0 +1,21 @@
+// Scheduled Worker that writes one article a day and commits it to GitHub.
+// Deploy:   npx wrangler deploy -c automation-worker/wrangler.jsonc
+// Secrets:  npx wrangler secret put ANTHROPIC_API_KEY -c automation-worker/wrangler.jsonc
+//           npx wrangler secret put GITHUB_TOKEN      -c automation-worker/wrangler.jsonc
+//           npx wrangler secret put RUN_TOKEN         -c automation-worker/wrangler.jsonc   (optional, for manual runs)
+{
+	"$schema": "../node_modules/wrangler/config-schema.json",
+	"name": "ailico-daily-article",
+	"main": "src/index.mjs",
+	"compatibility_date": "2026-12-01",
+	"compatibility_flags": ["nodejs_compat"],
+	"workers_dev": true,
+	"triggers": { "crons": ["17 6 * * *"] },
+	"observability": { "enabled": true },
+	"vars": {
+		"GITHUB_REPO": "dev-nayanray/Ailico",
+		"GITHUB_BRANCH": "main",
+		"ARTICLE_MODEL": "claude-opus-5-5",
+		"ARTICLE_EFFORT": "high"
+	}
+}

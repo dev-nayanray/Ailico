@@ -1,10 +1,8 @@
-# Checks and deploys the site whenever main changes (your own edits).
-# The daily-article workflow deploys its own commits.
+# Manual backup deploy. Normally Cloudflare Workers Builds checks, builds and
+# deploys the site on every push to main (see docs/deployment.md).
 name: Deploy
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch: {}
 
 concurrency:
