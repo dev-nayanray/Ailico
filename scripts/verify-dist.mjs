@@ -138,7 +138,8 @@ async function main() {
 	}
 
 	const files = await walk(DIST);
-	const htmlFiles = files.filter((file) => file.endsWith('.html'));
+	// Search engine ownership files (e.g. googleXXXX.html) are not site pages.
+	const htmlFiles = files.filter((file) => file.endsWith('.html') && !/[\\/]google[0-9a-f]+\.html$/.test(file));
 	const titles = new Map();
 	const descriptions = new Map();
 	const drafts = await readDrafts();
