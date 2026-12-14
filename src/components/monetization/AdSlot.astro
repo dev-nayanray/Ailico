@@ -1,0 +1,81 @@
+---
+/**
+ * AdSense ad unit. Renders nothing unless a publisher ID and the slot ID for this
+ * placement are both configured, so there are never fake ads or empty containers.
+ *
+ * Space is reserved with a min-height so that a rendered ad does not push the
+ * content below it down. The defaults are starting points for common formats;
+ * adjust them once real units exist and their rendered sizes are known.
+ */
+import { ads, type AdPlacement } from '../../config/integrations.ts';
+
+interface Props {
+	placement: AdPlacement;
+	/** Reserved height in pixels. Defaults to a sensible value per placement. */
+	minHeight?: number;
+	class?: string;
+}
+
+const RESERVED_HEIGHT: Record<AdPlacement, number> = {
+	articleTop: 120,
+	articleMiddle: 250,
+	articleBottom: 250,
+	sidebar: 600,
+};
+
+const { placement, minHeight = RESERVED_HEIGHT[placement], class: className } = Astro.props;
+const slot = ads.slots[placement];
+const enabled = Boolean(ads.publisherId && slot);
+---
+
+{
+	enabled && (
+		<div
+			class:list={['ad-slot', className]}
+			data-ad-placement={placement}
+			style={`min-height:${minHeight}px`}
+		>
+			<ins
+				class="adsbygoogle"
+				style="display:block"
+				data-ad-client={ads.publisherId}
+				data-ad-slot={slot}
+				data-ad-format="auto"
+				data-full-width-responsive="true"
+			/>
+			<span class="label" aria-hidden="true">
+				Advertisement
+			</span>
+		</div>
+	)
+}
+
+<style>
+	.ad-slot {
+		position: relative;
+		width: 100%;
+		margin-block: 2rem;
+	}
+	/* The label is only shown once a unit has rendered, so it never marks an empty box. */
+	.label {
+		position: absolute;
+		inset-inline-start: 0;
+		top: -1.125rem;
+		font-size: 0.6875rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--color-ink-faint);
+	}
+	.ad-slot:not(:has(ins iframe)) .label {
+		display: none;
+	}
+	/* Sidebar units are desktop only. */
+	.ad-slot[data-ad-placement='sidebar'] {
+		display: none;
+	}
+	@media (min-width: 64rem) {
+		.ad-slot[data-ad-placement='sidebar'] {
+			display: block;
+		}
+	}
+</style>

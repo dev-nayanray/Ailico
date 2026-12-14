@@ -1,0 +1,51 @@
+---
+/**
+ * Blog archive. Page 1 is /blog/; later pages are /blog/page/2/, /blog/page/3/…
+ * The `page` segment keeps paginated URLs clear of article URLs.
+ */
+import ArchiveLayout from '../../layouts/ArchiveLayout.astro';
+import { getPublishedPosts } from '../../utils/content.ts';
+import { toArchiveItems } from '../../utils/archives.ts';
+import { chunk, pageParam, pagePath } from '../../utils/paginate.ts';
+import { breadcrumbSchema, collectionPageSchema } from '../../utils/schema.ts';
+import { SITE_URL, pageSize, site } from '../../config/site.ts';
+
+const BASE = '/blog/';
+const TITLE = 'Articles';
+const DESCRIPTION =
+	'Every guide, comparison and tool roundup published on Ailico, newest first. Practical reads on AI tools, software and getting more done.';
+
+export async function getStaticPaths() {
+	const posts = await getPublishedPosts();
+	const items = await toArchiveItems(posts);
+	const pages = chunk(items, pageSize);
+	return pages.map((pageItems, index) => ({
+		params: { page: pageParam(index + 1) },
+		props: { items: pageItems, page: index + 1, totalPages: pages.length, total: items.length },
+	}));
+}
+
+const { items, page, totalPages, total } = Astro.props;
+const canonical = pagePath(BASE, page);
+const pageTitle = page > 1 ? `${TITLE}, page ${page}` : TITLE;
+const schema = [
+	collectionPageSchema(site, `${SITE_URL}${canonical.slice(1)}`, TITLE, DESCRIPTION),
+	breadcrumbSchema([{ name: 'Home', url: `${site.url}/` }, { name: TITLE, url: `${SITE_URL}${BASE.slice(1)}` }]),
+];
+---
+
+<ArchiveLayout
+	title={TITLE}
+	pageTitle={pageTitle}
+	description={DESCRIPTION}
+	eyebrow="The archive"
+	intro="Guides, comparisons and roundups on AI tools, software and better ways of working."
+	items={items}
+	page={page}
+	totalPages={totalPages}
+	total={total}
+	base={BASE}
+	canonical={canonical}
+	crumbs={[{ name: 'Home', href: '/' }, { name: TITLE }]}
+	jsonLd={schema}
+/>

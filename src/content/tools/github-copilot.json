@@ -1,0 +1,40 @@
+{
+	"name": "GitHub Copilot",
+	"tagline": "AI code completion and assistance inside your editor.",
+	"description": "GitHub Copilot is an AI coding assistant from GitHub and OpenAI. It suggests completions as you type, offers chat for explaining and refactoring code, and integrates with editors such as VS Code and JetBrains IDEs.",
+	"category": "developer-tools",
+	"website": "https://github.com/features/copilot",
+	"vendor": "GitHub",
+	"pricing": {
+		"model": "freemium",
+		"freePlan": true,
+		"summary": "A free plan offers a limited number of completions a month. Paid plans raise those limits, and verified students can access a separate Student plan."
+	},
+	"features": [
+		"Inline code completions",
+		"Chat for explaining and refactoring code",
+		"Support for many languages and editors",
+		"Help with pull requests"
+	],
+	"useCases": [
+		"Writing routine code faster",
+		"Learning an unfamiliar codebase",
+		"Generating tests",
+		"Reviewing changes"
+	],
+	"platforms": [
+		"web",
+		"windows",
+		"macos",
+		"linux"
+	],
+	"disclosure": "none",
+	"verifiedStatus": "verified",
+	"lastVerified": "2026-12-14",
+	"verificationNotes": "Official website and the presence or absence of a free plan were checked against the vendor’s pricing page on 14 Dec 2026. Feature lists come from public product material and were not individually tested.",
+	"editorialNotes": "Copilot is the most widely used AI coding assistant and a sensible default for developers who want completions without changing editor. Treat it as a fast, confident collaborator whose suggestions still need the same review as anyone else’s code.",
+	"alternatives": [
+		"chatgpt",
+		"claude"
+	]
+}

@@ -1,0 +1,38 @@
+{
+	"name": "Jasper",
+	"tagline": "An AI writing platform for marketing teams and on-brand content.",
+	"description": "Jasper is an AI writing assistant aimed at marketing and business content. It helps generate and edit copy for ads, blogs, social media and email, and includes controls for keeping output consistent with a brand’s voice.",
+	"category": "ai-writing",
+	"website": "https://www.jasper.ai/",
+	"vendor": "Jasper AI",
+	"pricing": {
+		"model": "free-trial",
+		"freePlan": false,
+		"summary": "No free plan. Jasper offers a 7-day free trial of its Pro plan; after that there are two paid plans, Pro and Business."
+	},
+	"features": [
+		"Templates for ads, blog posts and social copy",
+		"Brand voice controls",
+		"Campaign briefs and content planning",
+		"Team collaboration"
+	],
+	"useCases": [
+		"Ad and landing-page copy",
+		"Blog content at scale",
+		"Social media captions",
+		"Email campaigns"
+	],
+	"platforms": [
+		"web",
+		"browser-extension"
+	],
+	"disclosure": "none",
+	"verifiedStatus": "verified",
+	"lastVerified": "2026-12-14",
+	"verificationNotes": "Official website and the presence or absence of a free plan were checked against the vendor’s pricing page on 14 Dec 2026. Feature lists come from public product material and were not individually tested.",
+	"editorialNotes": "Jasper sits at the business end of AI writing: it is built for teams that produce marketing content on a schedule, with brand-voice controls and collaboration built in. There is no free plan, so it only makes sense for a team that will use it every week; the trial is the place to find out. We have not tested its output quality hands-on.",
+	"alternatives": [
+		"copy-ai",
+		"chatgpt"
+	]
+}

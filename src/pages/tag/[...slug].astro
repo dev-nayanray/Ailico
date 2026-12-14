@@ -1,0 +1,79 @@
+---
+/**
+ * Tag archive. One rest route serves /tag/<slug>/ and /tag/<slug>/page/<n>/.
+ * Tags come from article frontmatter; a tag only gets a page while at least one
+ * published article carries it.
+ */
+import ArchiveLayout from '../../layouts/ArchiveLayout.astro';
+import { getPublishedPosts } from '../../utils/content.ts';
+import { toArchiveItems } from '../../utils/archives.ts';
+import { collectTags } from '../../utils/posts.ts';
+import { chunk, pagePath, stripPaging } from '../../utils/paginate.ts';
+import { breadcrumbSchema, collectionPageSchema } from '../../utils/schema.ts';
+import { absoluteUrl, tagPath } from '../../utils/url.ts';
+import { tagLabel } from '../../utils/text.ts';
+import { SITE_URL, pageSize, site } from '../../config/site.ts';
+
+export async function getStaticPaths() {
+	const posts = await getPublishedPosts();
+	const items = await toArchiveItems(posts);
+	const paths: {
+		params: { slug: string };
+		props: { tag: string; items: typeof items; page: number; totalPages: number; total: number };
+	}[] = [];
+
+	for (const { tag } of collectTags(posts)) {
+		const list = items.filter((item) => item.post.data.tags.includes(tag));
+		if (list.length === 0) {
+			continue;
+		}
+		const pages = chunk(list, pageSize);
+		for (const [index, pageItems] of pages.entries()) {
+			const page = index + 1;
+			paths.push({
+				params: { slug: page === 1 ? tag : `${tag}/page/${page}` },
+				props: { tag, items: pageItems, page, totalPages: pages.length, total: list.length },
+			});
+		}
+	}
+	return paths;
+}
+
+const { tag, items, page, totalPages, total } = Astro.props;
+const base = tagPath(tag);
+const canonical = pagePath(base, page);
+const label = tagLabel(tag);
+const title = `${label} articles`;
+const pageTitle = page > 1 ? `${title}, page ${page}` : title;
+const description =
+	page > 1
+		? `More articles tagged ${label}, page ${page}, from Ailico.`
+		: `Ailico articles tagged ${label}: guides, comparisons and tool picks.`;
+const schema = [
+	collectionPageSchema(site, absoluteUrl(canonical, SITE_URL), title, description),
+	breadcrumbSchema([
+		{ name: 'Home', url: `${site.url}/` },
+		{ name: 'Articles', url: `${site.url}/blog/` },
+		{ name: label, url: absoluteUrl(base, SITE_URL) },
+	]),
+];
+if (stripPaging(Astro.params.slug) !== tag) {
+	throw new Error(`Tag route mismatch for "${Astro.params.slug}"`);
+}
+---
+
+<ArchiveLayout
+	title={title}
+	pageTitle={pageTitle}
+	description={description}
+	eyebrow="Tag"
+	intro={`Guides, comparisons and tool picks tagged ${label}.`}
+	items={items}
+	page={page}
+	totalPages={totalPages}
+	total={total}
+	base={base}
+	canonical={canonical}
+	crumbs={[{ name: 'Home', href: '/' }, { name: 'Articles', href: '/blog/' }, { name: label }]}
+	jsonLd={schema}
+/>

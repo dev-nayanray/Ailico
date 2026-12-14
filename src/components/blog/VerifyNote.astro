@@ -1,0 +1,53 @@
+---
+/**
+ * Marks a statement that still needs to be checked against a primary source.
+ *
+ * The flag is visible on the published page on purpose: a claim should not go
+ * live looking more certain than it is. `npm run audit` lists every use so
+ * nothing ships unnoticed. Remove the wrapper once the claim is verified.
+ */
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+	/** What has to be checked, e.g. "current free-plan limits on the pricing page". */
+	note: string;
+}
+
+const { note } = Astro.props;
+---
+
+<span class="verify">
+	<span class="text"><slot /></span>
+	<span class="flag" role="note">
+		<Icon name="info" size={14} />
+		<span>Needs verification: {note}</span>
+	</span>
+</span>
+
+<style>
+	.verify {
+		display: inline;
+	}
+	.text {
+		text-decoration: underline dotted;
+		text-decoration-color: var(--color-caution);
+		text-underline-offset: 0.2em;
+	}
+	.flag {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25rem;
+		margin-inline-start: 0.375rem;
+		padding: 0.05rem 0.5rem;
+		border-radius: 999px;
+		background: var(--color-caution-bg);
+		color: var(--color-caution);
+		font-size: 0.75rem;
+		font-weight: 500;
+		line-height: 1.5;
+		vertical-align: 0.1em;
+	}
+	.flag :global(svg) {
+		flex: 0 0 auto;
+	}
+</style>

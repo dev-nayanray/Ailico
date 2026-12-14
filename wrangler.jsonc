@@ -1,0 +1,20 @@
+// Optional: deploy to Cloudflare Workers (static assets) instead of Pages.
+// Cloudflare Pages needs no config file: build command `npm run build`, output `dist`.
+// See docs/deployment.md for both paths.
+{
+	"name": "ailico",
+	"compatibility_date": "2026-12-01",
+	// Custom domains: Cloudflare creates the DNS records and TLS certificates.
+	// www is redirected to the apex by a Redirect Rule (see docs/deployment.md).
+	"routes": [
+		{ "pattern": "ailico.top", "custom_domain": true },
+		{ "pattern": "www.ailico.top", "custom_domain": true }
+	],
+	"assets": {
+		"directory": "./dist",
+		// Serve dist/404.html with a 404 status for unknown paths.
+		"not_found_handling": "404-page",
+		// Matches Astro's trailingSlash: 'always' (e.g. /about -> /about/).
+		"html_handling": "force-trailing-slash"
+	}
+}

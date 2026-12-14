@@ -1,0 +1,39 @@
+{
+	"name": "Gemini",
+	"tagline": "Google’s AI assistant, connected to Search and the Workspace apps.",
+	"description": "Gemini is Google’s AI assistant. It answers questions, drafts text, analyses images and files, and connects with Google services such as Search, Gmail and Docs in supported regions and plans.",
+	"category": "ai-assistants",
+	"website": "https://gemini.google.com/",
+	"vendor": "Google",
+	"pricing": {
+		"model": "freemium",
+		"freePlan": true,
+		"summary": "A free tier is available. Paid Google AI plans (Plus, Pro, Ultra) add more capable models and deeper integration with Google apps. Availability varies by country."
+	},
+	"features": [
+		"Answers that can draw on Google Search",
+		"Image understanding and generation",
+		"Integration with Google Workspace apps",
+		"Summarising of email and documents"
+	],
+	"useCases": [
+		"Summarising email and documents",
+		"Research with web context",
+		"Editing images",
+		"Studying"
+	],
+	"platforms": [
+		"web",
+		"android",
+		"ios"
+	],
+	"disclosure": "none",
+	"verifiedStatus": "verified",
+	"lastVerified": "2026-12-14",
+	"verificationNotes": "Official website and the presence or absence of a free plan were checked against the vendor’s pricing page on 14 Dec 2026. Feature lists come from public product material and were not individually tested.",
+	"editorialNotes": "Gemini is the natural choice if you already work inside Google’s apps, because it meets you in Docs, Gmail and Sheets rather than in a separate tab. Which features you get depends on your country and plan, so check what applies to your account before upgrading.",
+	"alternatives": [
+		"chatgpt",
+		"claude"
+	]
+}

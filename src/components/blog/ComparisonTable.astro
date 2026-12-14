@@ -1,0 +1,79 @@
+---
+/**
+ * Comparison table for reviews and "X vs Y" articles.
+ *
+ * Accessible by construction: a caption, column headers with scope="col", row
+ * headers with scope="row", and a focusable scroll region for narrow screens.
+ */
+interface Props {
+	caption: string;
+	/** First column is the label column; the rest are the compared options. */
+	columns: readonly string[];
+	/** One row per criterion. `values` must have as many entries as `columns` minus one. */
+	rows: readonly { label: string; values: readonly string[] }[];
+	class?: string;
+}
+
+const { caption, columns, rows, class: className } = Astro.props;
+const id = `compare-${Math.random().toString(36).slice(2, 8)}`;
+const labelColumn = columns[0] ?? '';
+const optionColumns = columns.slice(1);
+---
+
+<div class="table-scroll compare" role="region" aria-labelledby={id} tabindex="0" class:list={className}>
+	<table>
+		<caption id={id}>{caption}</caption>
+		<thead>
+			<tr>
+				<th scope="col">{labelColumn}</th>
+				{optionColumns.map((column) => <th scope="col">{column}</th>)}
+			</tr>
+		</thead>
+		<tbody>
+			{
+				rows.map((row) => (
+					<tr>
+						<th scope="row">{row.label}</th>
+						{optionColumns.map((_, index) => (
+							<td>{row.values[index] ?? ''}</td>
+						))}
+					</tr>
+				))
+			}
+		</tbody>
+	</table>
+</div>
+
+<style>
+	.compare {
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius-card);
+	}
+	.compare table {
+		font-size: var(--text-small);
+		line-height: 1.55;
+		margin: 0;
+		min-width: min(40rem, 100%);
+	}
+	.compare :global(th[scope='col']) {
+		font-family: var(--font-display);
+		font-size: 1.0625rem;
+		font-weight: 500;
+		color: var(--color-ink);
+		white-space: nowrap;
+	}
+	.compare :global(th[scope='row']) {
+		font-weight: 600;
+		color: var(--color-ink);
+		white-space: nowrap;
+		width: 1%;
+	}
+	.compare :global(th),
+	.compare :global(td) {
+		padding: 0.875rem 1.125rem;
+	}
+	.compare :global(tr:last-child td),
+	.compare :global(tr:last-child th) {
+		border-bottom: 0;
+	}
+</style>

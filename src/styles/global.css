@@ -1,0 +1,601 @@
+/*
+ * Ailico design system
+ * --------------------
+ * Tokens are defined once. Semantic colors use light-dark(), which resolves from
+ * the `color-scheme` property: the page follows the visitor's system preference
+ * with no JavaScript, and a `data-theme` attribute on <html> overrides it.
+ *
+ * Requires a browser with CSS light-dark() support (Chrome/Edge 123+, Safari 17.5+,
+ * Firefox 120+), which matches Tailwind v4's supported browser range.
+ */
+
+@import 'tailwindcss';
+
+/*
+ * `static` emits every token, even ones only referenced from component <style>
+ * blocks, which Tailwind's unused-variable scan cannot see.
+ */
+@theme static {
+	/* ---- Typography ---- */
+	--font-sans: var(--font-schibsted);
+	--font-display: var(--font-petrona);
+	--font-mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+
+	--text-display: clamp(2.75rem, 1.45rem + 5.2vw, 5rem);
+	--text-display--line-height: 1.02;
+	--text-display--letter-spacing: -0.025em;
+	--text-display--font-weight: 500;
+
+	--text-h1: clamp(2.125rem, 1.5rem + 2.4vw, 3.375rem);
+	--text-h1--line-height: 1.08;
+	--text-h1--letter-spacing: -0.02em;
+	--text-h1--font-weight: 500;
+
+	--text-h2: clamp(1.625rem, 1.35rem + 1.1vw, 2.25rem);
+	--text-h2--line-height: 1.14;
+	--text-h2--letter-spacing: -0.015em;
+	--text-h2--font-weight: 500;
+
+	--text-h3: clamp(1.25rem, 1.18rem + 0.3vw, 1.4375rem);
+	--text-h3--line-height: 1.3;
+	--text-h3--letter-spacing: -0.005em;
+	--text-h3--font-weight: 600;
+
+	--text-lede: clamp(1.125rem, 1.06rem + 0.3vw, 1.3125rem);
+	--text-lede--line-height: 1.5;
+
+	--text-body: 1.0625rem;
+	--text-body--line-height: 1.65;
+
+	--text-small: 0.9375rem;
+	--text-small--line-height: 1.55;
+
+	--text-meta: 0.8125rem;
+	--text-meta--line-height: 1.4;
+
+	/* ---- Static palette (theme independent: cover art, dark bands) ---- */
+	--color-navy-950: #08182e;
+	--color-navy-900: #0e2342;
+	--color-navy-800: #17355f;
+	--color-navy-700: #224982;
+	--color-blue-300: #9cc2ff;
+	--color-lime-400: #cdf46d;
+	--color-lime-300: #ddf9a0;
+
+	/* ---- Semantic colors (light, dark) ---- */
+	--color-bg: light-dark(#fbfaf7, #0d1015);
+	--color-bg-muted: light-dark(#f3f1ea, #141921);
+	--color-surface: light-dark(#ffffff, #171c25);
+	--color-surface-hover: light-dark(#f7f5ef, #1f2530);
+	--color-ink: light-dark(#16181d, #f1efea);
+	--color-ink-muted: light-dark(#49505e, #b6bbc6);
+	--color-ink-faint: light-dark(#5c6373, #9299a8);
+	--color-line: light-dark(#e6e2d8, #28303c);
+	--color-line-strong: light-dark(#cdc8ba, #3d4656);
+	--color-accent: light-dark(#0e2342, #e9ecf3);
+	--color-accent-hover: light-dark(#17355f, #ffffff);
+	--color-accent-fg: light-dark(#ffffff, #0d1015);
+	--color-link: light-dark(#14396e, #a9c9ff);
+	--color-highlight: #cdf46d;
+	--color-highlight-soft: light-dark(#e9f8c4, #2a3a1c);
+	--color-highlight-fg: #08182e;
+	--color-dark-bg: #0e2342;
+	--color-dark-fg: #f3f1ea;
+	--color-dark-fg-muted: #b7c1d5;
+	--color-dark-line: rgba(243, 241, 234, 0.18);
+	--color-positive: light-dark(#1a6a45, #8cdcb2);
+	--color-negative: light-dark(#a2312a, #ffa79e);
+	--color-caution: light-dark(#7a4f00, #f0c25a);
+	--color-caution-bg: light-dark(#fbf1d9, #2a2212);
+	--color-focus: light-dark(#0e2342, #cdf46d);
+	--color-code-bg: light-dark(#f3f1ea, #11151c);
+
+	/* ---- Shape ---- */
+	--radius-card: 18px;
+	--radius-control: 10px;
+
+	--shadow-card: 0 1px 2px light-dark(rgba(22, 24, 29, 0.04), rgba(0, 0, 0, 0.35)),
+		0 12px 28px -16px light-dark(rgba(22, 24, 29, 0.16), rgba(0, 0, 0, 0.6));
+}
+
+@layer base {
+	:root {
+		color-scheme: light dark;
+	}
+	:root[data-theme='light'] {
+		color-scheme: light;
+	}
+	:root[data-theme='dark'] {
+		color-scheme: dark;
+	}
+
+	html {
+		background-color: var(--color-bg);
+		color: var(--color-ink);
+		font-family: var(--font-sans);
+		font-size: 100%;
+		-webkit-text-size-adjust: 100%;
+		text-rendering: optimizeLegibility;
+		-webkit-font-smoothing: antialiased;
+		scroll-padding-top: 5.5rem;
+	}
+
+	body {
+		font-size: var(--text-body);
+		line-height: var(--text-body--line-height);
+		min-height: 100svh;
+		display: flex;
+		flex-direction: column;
+	}
+
+	::selection {
+		background: var(--color-highlight);
+		color: var(--color-highlight-fg);
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--color-focus);
+		outline-offset: 3px;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4 {
+		text-wrap: balance;
+	}
+
+	p,
+	li,
+	figcaption {
+		text-wrap: pretty;
+	}
+
+	/* The skip link moves focus to <main>; it is not an interactive control, so
+	   the focus ring is not drawn around the whole page body. */
+	#main:focus-visible {
+		outline: none;
+	}
+
+	a,
+	button,
+	summary,
+	label {
+		-webkit-tap-highlight-color: transparent;
+	}
+
+	button {
+		font: inherit;
+		color: inherit;
+		cursor: pointer;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		html {
+			scroll-behavior: smooth;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		*,
+		*::before,
+		*::after {
+			animation-duration: 0.01ms !important;
+			animation-iteration-count: 1 !important;
+			transition-duration: 0.01ms !important;
+			scroll-behavior: auto !important;
+		}
+	}
+}
+
+/* ---- Layout helpers ---- */
+@utility container-page {
+	width: 100%;
+	max-width: 76rem;
+	margin-inline: auto;
+	padding-inline: clamp(1.25rem, 4vw, 2rem);
+}
+
+@utility container-narrow {
+	width: 100%;
+	max-width: 44rem;
+	margin-inline: auto;
+	padding-inline: clamp(1.25rem, 4vw, 2rem);
+}
+
+@utility eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.625rem;
+	font-size: 0.75rem;
+	font-weight: 600;
+	line-height: 1.2;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--color-ink-muted);
+}
+
+@utility tabular {
+	font-variant-numeric: tabular-nums;
+}
+
+@layer components {
+	.skip-link {
+		position: absolute;
+		left: 1rem;
+		top: -100%;
+		z-index: 100;
+		padding: 0.75rem 1rem;
+		background: var(--color-accent);
+		color: var(--color-accent-fg);
+		border-radius: var(--radius-control);
+		font-weight: 600;
+		text-decoration: none;
+	}
+	.skip-link:focus {
+		top: 1rem;
+	}
+
+	/* ---- Buttons ---- */
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem;
+		min-height: 2.75rem;
+		padding: 0 1.25rem;
+		border: 1px solid transparent;
+		border-radius: var(--radius-control);
+		font-size: var(--text-small);
+		font-weight: 600;
+		line-height: 1;
+		text-decoration: none;
+		white-space: nowrap;
+		transition:
+			background-color 0.15s ease,
+			color 0.15s ease,
+			border-color 0.15s ease,
+			transform 0.15s ease;
+	}
+	.btn:active {
+		transform: translateY(1px);
+	}
+	.btn-primary {
+		background: var(--color-accent);
+		color: var(--color-accent-fg);
+	}
+	.btn-primary:hover {
+		background: var(--color-accent-hover);
+	}
+	.btn-secondary {
+		border-color: var(--color-line-strong);
+		color: var(--color-ink);
+		background: transparent;
+	}
+	.btn-secondary:hover {
+		border-color: var(--color-ink);
+		background: var(--color-surface-hover);
+	}
+	.btn-highlight {
+		background: var(--color-highlight);
+		color: var(--color-highlight-fg);
+	}
+	.btn-highlight:hover {
+		background: var(--color-lime-300);
+	}
+	/* For use on the always-dark navy band. */
+	.btn-on-dark {
+		background: var(--color-highlight);
+		color: var(--color-highlight-fg);
+	}
+	.btn-on-dark:hover {
+		background: var(--color-lime-300);
+	}
+	.btn-sm {
+		min-height: 2.25rem;
+		padding: 0 0.875rem;
+		font-size: var(--text-meta);
+	}
+
+	/* ---- Surfaces ---- */
+	.card {
+		background: var(--color-surface);
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius-card);
+		transition:
+			border-color 0.2s ease,
+			box-shadow 0.2s ease,
+			transform 0.2s ease;
+	}
+	.card-interactive:hover {
+		border-color: var(--color-line-strong);
+		box-shadow: var(--shadow-card);
+	}
+
+	.pill {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.375rem;
+		min-height: 1.75rem;
+		padding: 0.125rem 0.625rem;
+		border: 1px solid var(--color-line);
+		border-radius: 999px;
+		font-size: var(--text-meta);
+		font-weight: 600;
+		line-height: 1.2;
+		text-decoration: none;
+		color: var(--color-ink-muted);
+		background: transparent;
+		white-space: nowrap;
+		transition:
+			color 0.15s ease,
+			border-color 0.15s ease,
+			background-color 0.15s ease;
+	}
+	a.pill:hover,
+	.pill:hover {
+		color: var(--color-ink);
+		border-color: var(--color-line-strong);
+		background: var(--color-surface-hover);
+	}
+	.pill-accent {
+		background: var(--color-highlight);
+		border-color: var(--color-highlight);
+		color: var(--color-highlight-fg);
+	}
+	.pill-dark {
+		background: var(--color-navy-900);
+		border-color: var(--color-navy-900);
+		color: var(--color-dark-fg);
+	}
+
+	/* ---- Article typography ---- */
+	.prose {
+		font-size: clamp(1.0625rem, 1.04rem + 0.12vw, 1.125rem);
+		line-height: 1.75;
+		color: var(--color-ink);
+	}
+	.prose > :first-child {
+		margin-top: 0;
+	}
+	.prose > :last-child {
+		margin-bottom: 0;
+	}
+	.prose h2 {
+		font-family: var(--font-display);
+		font-weight: 500;
+		font-size: clamp(1.75rem, 1.45rem + 1vw, 2.25rem);
+		line-height: 1.16;
+		letter-spacing: -0.015em;
+		margin-top: 3rem;
+		margin-bottom: 1rem;
+		scroll-margin-top: 5.5rem;
+	}
+	.prose h3 {
+		font-weight: 600;
+		font-size: 1.25rem;
+		line-height: 1.3;
+		margin-top: 2.25rem;
+		margin-bottom: 0.75rem;
+		scroll-margin-top: 5.5rem;
+	}
+	.prose h4 {
+		font-weight: 600;
+		font-size: 1.0625rem;
+		line-height: 1.4;
+		margin-top: 1.75rem;
+		margin-bottom: 0.5rem;
+		scroll-margin-top: 5.5rem;
+	}
+	.prose p {
+		margin-top: 1.1em;
+		margin-bottom: 1.1em;
+	}
+	/* Buttons inside articles (e.g. ProductCard) keep their own colours. */
+	.prose a:not(.btn) {
+		color: var(--color-link);
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.18em;
+		transition: text-decoration-thickness 0.12s ease;
+	}
+	.prose a:not(.btn):hover {
+		text-decoration-thickness: 2px;
+	}
+	.prose strong {
+		font-weight: 600;
+	}
+	.prose ul,
+	.prose ol {
+		margin-top: 1.25em;
+		margin-bottom: 1.25em;
+		padding-left: 1.5rem;
+	}
+	.prose ul {
+		list-style: disc;
+	}
+	.prose ol {
+		list-style: decimal;
+	}
+	.prose li {
+		margin-top: 0.45em;
+		margin-bottom: 0.45em;
+		padding-left: 0.25rem;
+	}
+	.prose li::marker {
+		color: var(--color-ink-faint);
+	}
+	.prose li > ul,
+	.prose li > ol {
+		margin-top: 0.35em;
+		margin-bottom: 0.35em;
+	}
+	.prose blockquote {
+		margin-top: 2rem;
+		margin-bottom: 2rem;
+		padding: 0.25rem 0 0.25rem 1.5rem;
+		border-left: 3px solid var(--color-highlight);
+		font-family: var(--font-display);
+		font-style: italic;
+		font-weight: 500;
+		font-size: 1.375rem;
+		line-height: 1.4;
+	}
+	.prose blockquote p {
+		margin-top: 0.4rem;
+		margin-bottom: 0.4rem;
+	}
+	.prose img {
+		margin-top: 2rem;
+		margin-bottom: 2rem;
+		border-radius: var(--radius-card);
+	}
+	.prose figcaption {
+		margin-top: 0.75rem;
+		text-align: center;
+		font-size: var(--text-small);
+		color: var(--color-ink-muted);
+	}
+	.prose hr {
+		margin-top: 3rem;
+		margin-bottom: 3rem;
+		border: 0;
+		border-top: 1px solid var(--color-line);
+	}
+	.prose code {
+		font-family: var(--font-mono);
+		font-size: 0.9em;
+	}
+	.prose :not(pre) > code {
+		background: var(--color-code-bg);
+		border: 1px solid var(--color-line);
+		border-radius: 6px;
+		padding: 0.1em 0.4em;
+	}
+	.prose pre {
+		margin-top: 1.75rem;
+		margin-bottom: 1.75rem;
+		padding: 1.125rem 1.25rem;
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius-card);
+		font-size: 0.9375rem;
+		line-height: 1.65;
+		tab-size: 2;
+	}
+	.prose pre code {
+		display: block;
+		background: none;
+		border: 0;
+		padding: 0;
+		font-size: inherit;
+		white-space: inherit;
+	}
+	.prose table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: var(--text-small);
+		line-height: 1.5;
+	}
+	.prose th,
+	.prose td {
+		text-align: left;
+		vertical-align: top;
+		padding: 0.75rem 1rem 0.75rem 0;
+		border-bottom: 1px solid var(--color-line);
+	}
+	.prose th:last-child,
+	.prose td:last-child {
+		padding-right: 0;
+	}
+	.prose thead th {
+		font-weight: 600;
+		border-bottom: 2px solid var(--color-line-strong);
+	}
+	.prose caption {
+		caption-side: top;
+		text-align: left;
+		padding-bottom: 0.5rem;
+		font-size: var(--text-small);
+		color: var(--color-ink-muted);
+	}
+	.prose mark {
+		background: var(--color-highlight);
+		color: var(--color-highlight-fg);
+		padding: 0.05em 0.2em;
+		border-radius: 3px;
+	}
+	.table-scroll {
+		margin-top: 1.75rem;
+		margin-bottom: 1.75rem;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+	}
+	.table-scroll:focus-visible {
+		outline: 2px solid var(--color-focus);
+		outline-offset: 4px;
+	}
+
+	/* ---- Header ---- */
+	.site-header {
+		position: sticky;
+		top: 0;
+		z-index: 50;
+		background: var(--color-bg);
+		border-bottom: 1px solid var(--color-line);
+	}
+	.icon-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 2.5rem;
+		height: 2.5rem;
+		border: 1px solid transparent;
+		border-radius: var(--radius-control);
+		color: var(--color-ink);
+		background: transparent;
+		text-decoration: none;
+		transition:
+			background-color 0.15s ease,
+			border-color 0.15s ease;
+	}
+	.icon-btn:hover {
+		background: var(--color-surface-hover);
+		border-color: var(--color-line);
+	}
+}
+
+/*
+ * Progressive enhancement, no flash:
+ * - Controls that need a handler (menu and theme buttons) ship with `hidden` in the
+ *   markup; the script removes it. Without JavaScript they simply never appear.
+ * - The primary navigation is always visible without JavaScript. The inline head
+ *   script adds `.js` to <html> before the body is parsed, so Header.astro can
+ *   collapse it on small screens without it flashing open first.
+ */
+
+/* ---- Motion ---- */
+@media (prefers-reduced-motion: no-preference) {
+	.rise {
+		animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+	}
+	.rise-1 {
+		animation-delay: 0.06s;
+	}
+	.rise-2 {
+		animation-delay: 0.12s;
+	}
+	.rise-3 {
+		animation-delay: 0.18s;
+	}
+}
+
+@keyframes rise {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}

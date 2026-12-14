@@ -1,0 +1,36 @@
+{
+	"name": "Zapier",
+	"tagline": "Connect thousands of apps and automate repetitive workflows without code.",
+	"description": "Zapier automates tasks by connecting web apps. When something happens in one app, a sequence of actions runs in others. It supports thousands of integrations, multi-step workflows, and built-in AI steps.",
+	"category": "automation",
+	"website": "https://zapier.com/",
+	"vendor": "Zapier",
+	"pricing": {
+		"model": "freemium",
+		"freePlan": true,
+		"summary": "The free plan includes 100 tasks a month. Paid plans (Professional, Team, Enterprise) raise the task limit and add multi-step workflows."
+	},
+	"features": [
+		"Multi-step workflows across apps",
+		"Thousands of app integrations",
+		"Filters, branching paths and formatting",
+		"Built-in AI steps"
+	],
+	"useCases": [
+		"Lead follow-up",
+		"Moving data between apps",
+		"Scheduling social posts",
+		"Notifications and alerts"
+	],
+	"platforms": [
+		"web"
+	],
+	"disclosure": "none",
+	"verifiedStatus": "verified",
+	"lastVerified": "2026-12-14",
+	"verificationNotes": "Official website and the presence or absence of a free plan were checked against the vendor’s pricing page on 14 Dec 2026. Feature lists come from public product material and were not individually tested.",
+	"editorialNotes": "Zapier is the connective tissue between tools that do not talk to each other. It is best for small, well-defined automations, such as moving a form response into a CRM, and it gets expensive at high volume, so start on the free plan and automate one task at a time.",
+	"alternatives": [
+		"notion"
+	]
+}

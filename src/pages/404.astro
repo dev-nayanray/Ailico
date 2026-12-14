@@ -1,0 +1,116 @@
+---
+/**
+ * Custom 404. Static hosts serve dist/404.html for any unknown address.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/ui/Icon.astro';
+import { primaryNav, site } from '../config/site.ts';
+
+Astro.response.status = 404;
+---
+
+<BaseLayout
+	title="Page not found"
+	description="That page does not exist on Ailico. Search the site or head back to the home page."
+	noindex
+>
+	<section class="container-page notfound">
+		<p class="code" aria-hidden="true">404</p>
+		<h1 class="title">This page has moved, or never existed.</h1>
+		<p class="lede">
+			The address may be mistyped, or the page may have been removed. Search for what you were after, or start from
+			one of the main sections.
+		</p>
+
+		<form class="search" role="search" action="/search/" method="get">
+			<label for="notfound-q">Search {site.name}</label>
+			<div class="row">
+				<input id="notfound-q" type="search" name="q" placeholder="What were you looking for?" />
+				<button type="submit" class="btn btn-primary">
+					<Icon name="search" size={18} />
+					Search
+				</button>
+			</div>
+		</form>
+
+		<ul class="links">
+			<li>
+				<a class="btn btn-highlight" href="/">
+					<Icon name="arrow-left" size={18} />
+					Go to the home page
+				</a>
+			</li>
+			{
+				primaryNav.map((item) => (
+					<li>
+						<a class="btn btn-secondary" href={item.href}>
+							{item.label}
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+</BaseLayout>
+
+<style>
+	.notfound {
+		max-width: 40rem;
+		padding-block: clamp(3rem, 8vw, 6rem);
+	}
+	.code {
+		font-family: var(--font-display);
+		font-weight: 500;
+		font-size: clamp(4rem, 2rem + 9vw, 8rem);
+		line-height: 0.9;
+		letter-spacing: -0.04em;
+		color: var(--color-highlight);
+		-webkit-text-stroke: 1.5px var(--color-highlight-fg);
+	}
+	.title {
+		margin-top: 1rem;
+		font-family: var(--font-display);
+		font-weight: 500;
+		font-size: var(--text-h1);
+		line-height: var(--text-h1--line-height);
+		letter-spacing: var(--text-h1--letter-spacing);
+	}
+	.lede {
+		margin-top: 1rem;
+		font-size: var(--text-lede);
+		line-height: var(--text-lede--line-height);
+		color: var(--color-ink-muted);
+	}
+	.search {
+		margin-top: 2rem;
+	}
+	.search label {
+		display: block;
+		margin-bottom: 0.5rem;
+		font-size: var(--text-meta);
+		font-weight: 600;
+		color: var(--color-ink-muted);
+	}
+	.row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+	.row input {
+		flex: 1 1 14rem;
+		min-height: 2.875rem;
+		padding: 0 1.125rem;
+		border: 1px solid var(--color-line-strong);
+		border-radius: var(--radius-control);
+		background: var(--color-surface);
+		color: var(--color-ink);
+		font: inherit;
+		font-size: var(--text-small);
+	}
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin-top: 1.5rem;
+	}
+</style>

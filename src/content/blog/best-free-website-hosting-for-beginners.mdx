@@ -1,0 +1,109 @@
+---
+title: Best Free Website Hosting for Beginners
+description: Which free website hosting options are worth using, what each suits, and the trade-offs to know before you put a personal or business site on a free plan.
+category: hosting
+author: ailico-editorial
+kind: roundup
+publishedAt: 2026-11-16
+cover: ../../assets/covers/best-free-website-hosting-for-beginners.svg
+coverAlt: A stack of server units next to a lime globe with navy latitude lines
+tags: [web-hosting, free-tools, beginners, static-sites]
+featured: false
+affiliateDisclosure: false
+---
+import { Callout, ComparisonTable, ProsCons, VerifyNote } from '../../components/blog/editorial.ts';
+
+"Free hosting" covers two very different things. One is a **website builder with a free plan**: easy to start with, but usually showing the platform's branding and restricting your domain. The other is a **static site host**: free and fast for sites made of plain files, but it expects you to be comfortable with a little technical setup.
+
+Both can be excellent for the right project. This guide explains which kind suits you and introduces reputable options in each group.
+
+<Callout variant="warning" title="Free plans have limits">
+Every free plan below has usage limits or restrictions, and they can change. Before launching anything important, read the current plan details and fair-use terms on the provider's site.
+</Callout>
+
+## Which kind of free hosting do you need?
+
+<ComparisonTable
+	caption="Website builders compared with static site hosts"
+	columns={['Question', 'Website builder free plan', 'Static site host']}
+	rows={[
+		{ label: 'Technical skill needed', values: ['None', 'Some: files, Git or a build tool'] },
+		{ label: 'Custom domain on free plan', values: ['Often not included', 'Usually supported'] },
+		{ label: 'Platform branding', values: ['Usually shown', 'Not shown'] },
+		{ label: 'Good for', values: ['First sites, quick personal pages', 'Portfolios, docs, blogs built with a site generator'] },
+		{ label: 'Databases and logins', values: ['Provided by the platform', 'Not included by default'] },
+	]}
+/>
+
+## Static site hosts
+
+Static hosts serve pre-built HTML, CSS, JavaScript and images. They are fast and secure because there is no server-side software to hack. You can build the site with a static site generator, such as Astro, Hugo, Eleventy or Jekyll, or simply upload hand-written HTML.
+
+### Cloudflare Pages
+
+[Cloudflare Pages](https://pages.cloudflare.com/) deploys a site from a Git repository or a direct upload, serves it over Cloudflare's global network, and supports custom domains with HTTPS. Every push to a branch can create a preview deployment, which is useful for checking changes before they go live. (Ailico itself is built as a static site designed for this kind of host.)
+
+<VerifyNote note="current Cloudflare Pages free-plan build and site limits">The free plan includes a monthly build allowance and limits on project size.</VerifyNote>
+
+### Netlify
+
+[Netlify](https://www.netlify.com/) offers Git-based deployments, preview deployments and a simple interface for connecting a domain. It also provides extras such as form handling for static sites. <VerifyNote note="current Netlify free-plan bandwidth, build and usage limits">The free plan includes monthly usage allowances, beyond which a paid plan is needed.</VerifyNote>
+
+### GitHub Pages
+
+[GitHub Pages](https://pages.github.com/) hosts a site directly from a GitHub repository. It is a common choice for personal pages, project documentation and portfolios. <VerifyNote note="GitHub Pages usage limits and terms on commercial use">GitHub's documentation describes usage limits and notes that Pages is not intended for running an online business or e-commerce site.</VerifyNote>
+
+### Vercel
+
+[Vercel](https://vercel.com/) focuses on modern JavaScript frameworks and also hosts static sites with Git-based previews. <VerifyNote note="whether Vercel's Hobby plan still restricts use to non-commercial projects">Its free Hobby plan has historically been intended for personal, non-commercial use.</VerifyNote>
+
+## Website builders with free plans
+
+If you do not want to deal with files or Git, a builder's free plan is the quickest way to get a page online.
+
+- **[WordPress.com](https://wordpress.com/)** offers a free plan for simple blogs and sites on a WordPress.com address.
+- **[Wix](https://www.wix.com/)** lets you build and publish a site for free on a Wix-branded address.
+- **[Google Sites](https://sites.google.com/)** is a simple, free option for basic pages and internal team sites, using a Google account.
+
+These are well suited to trying out an idea, building a personal page, or learning how websites work. For a business, the branding and address limitations usually mean upgrading or moving once the site matters.
+
+If you are deciding on a builder for the longer term, read [WordPress vs Webflow vs Wix](/blog/wordpress-vs-webflow-vs-wix/).
+
+## What to avoid
+
+Be cautious with "free hosting" companies that offer unlimited everything with no clear business model. Common problems include adverts inserted into your pages, poor security, slow servers, and sites deleted without warning. The providers above are established companies whose free plans support their paid products.
+
+## Pros and cons of free hosting
+
+<ProsCons
+	pros={[
+		'No cost while you learn or test an idea',
+		'Static hosts are fast and secure by design',
+		'Easy to upgrade or move once the site grows',
+	]}
+	cons={[
+		'Usage limits and restrictions on commercial use',
+		'Builder free plans show branding and lack custom domains',
+		'Limited or no support compared with paid plans',
+	]}
+/>
+
+## A sensible path for beginners
+
+1. **Just want to learn or publish a simple page?** Start with a builder's free plan.
+2. **Comfortable with a little technical setup?** Build a static site and host it on Cloudflare Pages, Netlify or GitHub Pages.
+3. **Running a business site?** Register your own domain from day one, even if hosting is free. It is the part you keep when you change hosts.
+
+## Frequently asked questions
+
+### Can I use my own domain with free hosting?
+
+With most static site hosts, yes. With website builders, connecting your own domain usually requires a paid plan. You still pay separately for the domain itself.
+
+### Is free hosting good for SEO?
+
+Search engines do not penalise a site for being on free hosting. Speed, reliability, content quality and a professional domain matter more. A fast static site on a reputable host can perform very well.
+
+### Can I run WordPress on free hosting?
+
+Self-hosted WordPress needs a server with PHP and a database, which static hosts do not provide. WordPress.com's free plan is the simplest free way to use WordPress.

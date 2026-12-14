@@ -1,0 +1,49 @@
+---
+/**
+ * The article's summary verdict with pros and cons. Rendered from frontmatter
+ * (`verdict`) only when it exists, so there is never an empty verdict box.
+ */
+import ProsCons from './ProsCons.astro';
+
+interface Props {
+	summary: string;
+	pros: readonly string[];
+	cons: readonly string[];
+	title?: string;
+}
+
+const { summary, pros, cons, title = 'The short version' } = Astro.props;
+---
+
+<aside class="verdict card" aria-label="Verdict">
+	<p class="label">{title}</p>
+	<p class="summary">{summary}</p>
+	<ProsCons pros={pros} cons={cons} />
+</aside>
+
+<style>
+	.verdict {
+		margin-block: 2rem;
+		padding: 1.5rem clamp(1.125rem, 3vw, 2rem);
+		border-inline-start: 4px solid var(--color-highlight);
+	}
+	.label {
+		font-size: 0.6875rem;
+		font-weight: 600;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--color-ink-faint);
+	}
+	.summary {
+		margin-top: 0.625rem;
+		font-family: var(--font-display);
+		font-size: 1.1875rem;
+		line-height: 1.5;
+	}
+	.verdict :global(.proscons) {
+		margin-block: 1.25rem;
+	}
+	.verdict :global(.col) {
+		background: var(--color-bg);
+	}
+</style>

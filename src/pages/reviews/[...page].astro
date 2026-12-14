@@ -1,0 +1,52 @@
+---
+/**
+ * Software reviews archive: every article that evaluates software (reviews,
+ * comparisons and best-of roundups). /reviews/ and /reviews/page/2/…
+ */
+import ArchiveLayout from '../../layouts/ArchiveLayout.astro';
+import { getPostsByKind } from '../../utils/content.ts';
+import { toArchiveItems } from '../../utils/archives.ts';
+import { chunk, pageParam, pagePath } from '../../utils/paginate.ts';
+import { breadcrumbSchema, collectionPageSchema } from '../../utils/schema.ts';
+import { REVIEW_KINDS } from '../../config/taxonomies.ts';
+import { SITE_URL, pageSize, site } from '../../config/site.ts';
+
+const BASE = '/reviews/';
+const TITLE = 'Reviews & comparisons';
+const DESCRIPTION =
+	'Software reviews, side-by-side comparisons and best-of roundups from Ailico, with clear pros, cons and advice on who each option suits.';
+
+export async function getStaticPaths() {
+	const posts = await getPostsByKind(...REVIEW_KINDS);
+	const items = await toArchiveItems(posts);
+	const pages = chunk(items, pageSize);
+	return pages.map((pageItems, index) => ({
+		params: { page: pageParam(index + 1) },
+		props: { items: pageItems, page: index + 1, totalPages: pages.length, total: items.length },
+	}));
+}
+
+const { items, page, totalPages, total } = Astro.props;
+const canonical = pagePath(BASE, page);
+const pageTitle = page > 1 ? `${TITLE}, page ${page}` : TITLE;
+const schema = [
+	collectionPageSchema(site, `${SITE_URL}${canonical.slice(1)}`, TITLE, DESCRIPTION),
+	breadcrumbSchema([{ name: 'Home', url: `${site.url}/` }, { name: TITLE, url: `${SITE_URL}${BASE.slice(1)}` }]),
+];
+---
+
+<ArchiveLayout
+	title={TITLE}
+	pageTitle={pageTitle}
+	description={DESCRIPTION}
+	eyebrow="Software, assessed"
+	intro="Reviews, head-to-head comparisons and best-of lists, with the trade-offs spelled out."
+	items={items}
+	page={page}
+	totalPages={totalPages}
+	total={total}
+	base={BASE}
+	canonical={canonical}
+	crumbs={[{ name: 'Home', href: '/' }, { name: TITLE }]}
+	jsonLd={schema}
+/>

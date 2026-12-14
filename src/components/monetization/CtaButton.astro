@@ -1,0 +1,60 @@
+---
+/**
+ * Call-to-action link. Internal by default; external when the href is absolute.
+ * An affiliate destination gets rel="sponsored" and a visible tag.
+ */
+import Icon from '../ui/Icon.astro';
+import { isAffiliate, outboundRel, resolveOutboundUrl, type AffiliateConfig } from '../../utils/affiliate.ts';
+
+interface Props {
+	href: string;
+	affiliateUrl?: string | undefined;
+	variant?: 'primary' | 'secondary' | 'highlight';
+	size?: 'md' | 'sm';
+	class?: string;
+}
+
+const {
+	href,
+	affiliateUrl,
+	variant = 'primary',
+	size = 'md',
+	class: className,
+} = Astro.props;
+
+const affiliate: AffiliateConfig = { url: affiliateUrl };
+const isExternal = /^[a-z][a-z0-9+.-]*:/i.test(href);
+const isSponsored = isAffiliate(affiliate);
+const destination = resolveOutboundUrl(href, affiliate);
+const linkClass = `btn btn-${variant}${size === 'sm' ? ' btn-sm' : ''}`;
+---
+
+<a
+	class:list={[linkClass, className]}
+	href={destination}
+	target={isExternal ? '_blank' : undefined}
+	rel={isExternal ? outboundRel(affiliate) : undefined}
+>
+	<slot />
+	{isExternal && <Icon name="external" size={16} />}
+	{isExternal && <span class="sr-only">(opens in a new tab)</span>}
+</a>
+{
+	isSponsored && (
+		<span class="sponsored">
+			Affiliate link
+			<span class="sr-only">
+				: we may earn a commission if you sign up, at no extra cost to you. See the affiliate disclosure.
+			</span>
+		</span>
+	)
+}
+
+<style>
+	.sponsored {
+		display: block;
+		margin-top: 0.5rem;
+		font-size: var(--text-meta);
+		color: var(--color-ink-faint);
+	}
+</style>

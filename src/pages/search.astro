@@ -1,0 +1,253 @@
+---
+/**
+ * Search page. The form works as a plain GET to this URL; the result list is
+ * filled in by src/scripts/search.ts from a static index built at build time.
+ * The page is marked noindex: result lists add nothing to a search engine.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/ui/Icon.astro';
+import { getCategories, getPublishedPosts } from '../utils/content.ts';
+import { collectTags } from '../utils/posts.ts';
+import { tagLabel } from '../utils/text.ts';
+import { webpageSchema } from '../utils/schema.ts';
+import { searchPath } from '../utils/url.ts';
+import { site } from '../config/site.ts';
+
+const posts = await getPublishedPosts();
+const categories = await getCategories();
+// Starting points that are guaranteed to match existing content.
+const suggestions = [
+	...categories.filter((category) => posts.some((post) => post.data.category.id === category.id)).map((c) => c.data.name),
+	...collectTags(posts)
+		.slice(0, 5)
+		.map(({ tag }) => tagLabel(tag)),
+].slice(0, 8);
+
+const schema = [webpageSchema(site, `${site.url}/search/`, 'Search', 'Search Ailico articles, guides and AI tool listings.')];
+---
+
+<BaseLayout
+	title="Search"
+	description="Search Ailico for articles, guides, comparisons and AI tools."
+	noindex
+	jsonLd={schema}
+	padTop
+>
+	<div class="container-page search" data-search>
+		<header class="header">
+			<h1 class="title">Search</h1>
+			<p class="intro">Look through every article, guide and tool listing on {site.name}.</p>
+		</header>
+
+		<form class="form" role="search" action="/search/" method="get" data-search-form>
+			<label for="q">Search articles and tools</label>
+			<div class="row">
+				<input
+					id="q"
+					type="search"
+					name="q"
+					autocomplete="off"
+					spellcheck="false"
+					aria-controls="search-results"
+					placeholder="Try “AI writing”, “hosting” or a tool name"
+				/>
+				<button type="submit" class="btn btn-primary">
+					<Icon name="search" size={18} />
+					Search
+				</button>
+			</div>
+		</form>
+
+		<p class="status" data-search-status aria-live="polite"></p>
+
+		<section class="suggestions" data-search-idle>
+			<h2 class="sub-title">Try a topic</h2>
+			<ul class="chips">
+				{
+					suggestions.map((term) => (
+						<li>
+							<a class="pill" href={searchPath(term)}>
+								{term}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</section>
+
+		<p class="status" data-search-loading hidden>
+			Searching…
+		</p>
+
+		<h2 class="sub-title sr-only" id="search-results-title">
+			Results
+		</h2>
+		<ol class="results" id="search-results" data-search-results aria-labelledby="search-results-title" hidden></ol>
+
+		<div class="empty" data-search-empty hidden>
+			<h2 class="sub-title">No results</h2>
+			<p data-search-empty-text>
+				Nothing matched. Try fewer or different words, or browse the archive instead.
+			</p>
+			<div class="links">
+				<a class="btn btn-secondary" href="/blog/">Browse articles</a>
+				<a class="btn btn-secondary" href="/tools/">Browse AI tools</a>
+			</div>
+		</div>
+
+		<noscript>
+			<p class="status nojs">
+				Keyword search needs JavaScript. You can still browse the
+				<a href="/blog/">article archive</a> and the <a href="/tools/">tools directory</a>.
+			</p>
+		</noscript>
+	</div>
+</BaseLayout>
+
+<script>
+	import '../scripts/search.ts';
+</script>
+
+<style>
+	.search {
+		max-width: 52rem;
+		padding-block: 1.5rem clamp(3rem, 6vw, 5.5rem);
+	}
+	.header {
+		margin-bottom: 1.75rem;
+	}
+	.title {
+		font-family: var(--font-display);
+		font-weight: 500;
+		font-size: var(--text-h1);
+		line-height: var(--text-h1--line-height);
+		letter-spacing: var(--text-h1--letter-spacing);
+	}
+	.intro {
+		margin-top: 0.75rem;
+		font-size: var(--text-lede);
+		line-height: var(--text-lede--line-height);
+		color: var(--color-ink-muted);
+	}
+	.form label {
+		display: block;
+		margin-bottom: 0.5rem;
+		font-size: var(--text-meta);
+		font-weight: 600;
+		color: var(--color-ink-muted);
+	}
+	.row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+	.row input {
+		flex: 1 1 16rem;
+		min-height: 2.875rem;
+		padding: 0 1.125rem;
+		border: 1px solid var(--color-line-strong);
+		border-radius: var(--radius-control);
+		background: var(--color-surface);
+		color: var(--color-ink);
+		font: inherit;
+		font-size: var(--text-body);
+	}
+	.row input::placeholder {
+		color: var(--color-ink-faint);
+	}
+	.row input:focus {
+		border-color: var(--color-ink);
+	}
+	.status {
+		margin-top: 1rem;
+		font-size: var(--text-small);
+		color: var(--color-ink-muted);
+	}
+	.status a {
+		color: var(--color-link);
+		text-underline-offset: 0.18em;
+	}
+	.sub-title {
+		font-family: var(--font-display);
+		font-weight: 500;
+		font-size: var(--text-h3);
+		line-height: 1.3;
+	}
+	.suggestions {
+		margin-top: 2.5rem;
+	}
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin-top: 1rem;
+	}
+	.results {
+		display: grid;
+		gap: 1rem;
+		margin-top: 1.5rem;
+		padding: 0;
+		list-style: none;
+	}
+	.results :global(article) {
+		position: relative;
+		padding: 1.125rem 1.25rem;
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius-card);
+		background: var(--color-surface);
+		transition: border-color 0.15s ease;
+	}
+	.results :global(article:hover) {
+		border-color: var(--color-line-strong);
+	}
+	.results :global(.result-title) {
+		font-family: var(--font-display);
+		font-weight: 500;
+		font-size: 1.1875rem;
+		line-height: 1.3;
+	}
+	.results :global(.result-title a) {
+		color: var(--color-ink);
+		text-decoration: none;
+	}
+	.results :global(.result-title a::after) {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+	.results :global(article:has(a:focus-visible)) {
+		outline: 2px solid var(--color-focus);
+		outline-offset: 3px;
+	}
+	.results :global(a:focus-visible) {
+		outline: none;
+	}
+	.results :global(.result-desc) {
+		margin-top: 0.375rem;
+		font-size: var(--text-small);
+		line-height: 1.55;
+		color: var(--color-ink-muted);
+	}
+	.results :global(.result-meta) {
+		margin-top: 0.625rem;
+		font-size: var(--text-meta);
+		color: var(--color-ink-faint);
+	}
+	.empty {
+		margin-top: 2rem;
+		padding: 1.5rem;
+		border: 1px dashed var(--color-line-strong);
+		border-radius: var(--radius-card);
+	}
+	.empty p {
+		margin-top: 0.5rem;
+		font-size: var(--text-small);
+		color: var(--color-ink-muted);
+	}
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin-top: 1rem;
+	}
+</style>

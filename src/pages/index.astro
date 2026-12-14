@@ -1,0 +1,539 @@
+---
+/**
+ * Home page. Every section below is fed from the content collections and the
+ * site config; nothing here is hard-coded per article.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleCard from '../components/blog/ArticleCard.astro';
+import ToolCard from '../components/tools/ToolCard.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import NewsletterSignup from '../components/blog/NewsletterSignup.astro';
+import Icon from '../components/ui/Icon.astro';
+import {
+	getCategories,
+	getPublishedPosts,
+	getPublishedTools,
+	isToolVerified,
+	pickFeatured,
+} from '../utils/content.ts';
+import { countByKey } from '../utils/posts.ts';
+import { readingTimeMinutes } from '../utils/text.ts';
+import { formatDate, toIsoDateTime } from '../utils/dates.ts';
+import { organizationSchema, webpageSchema, websiteSchema } from '../utils/schema.ts';
+import { homepage, site } from '../config/site.ts';
+
+const posts = await getPublishedPosts();
+const categories = await getCategories();
+const tools = await getPublishedTools();
+
+// 4. Featured article: the newest post flagged `featured`, else the newest post.
+const featured = pickFeatured(posts);
+const featuredCategory = featured
+	? categories.find((category) => category.id === featured.data.category.id)
+	: undefined;
+
+// 5. Latest articles: newest first, without repeating the featured one.
+const latest = posts.filter((post) => post.id !== featured?.id).slice(0, homepage.latest);
+
+// 6. Category navigation with live post counts. Only categories with articles,
+// because an empty category does not get an archive page.
+const postsPerCategory = countByKey(posts, (post) => post.data.category.id);
+const topicCategories = categories.filter((category) => (postsPerCategory.get(category.id) ?? 0) > 0);
+
+// 7. AI tools discovery: the first tool of each category, in category order, for a spread.
+const firstByCategory = new Map<string, (typeof tools)[number]>();
+for (const tool of tools) {
+	if (!firstByCategory.has(tool.data.category)) {
+		firstByCategory.set(tool.data.category, tool);
+	}
+}
+const homeTools = [...firstByCategory.values()].slice(0, homepage.tools);
+
+// 8. Software comparisons.
+const comparisons = posts
+	.filter((post) => post.data.kind === 'comparison' && post.id !== featured?.id)
+	.slice(0, homepage.comparisons);
+
+// 9. Guides. Chosen by the editor (kind + date) until real traffic data exists.
+const guides = posts
+	.filter((post) => (post.data.kind === 'guide' || post.data.kind === 'roundup') && post.id !== featured?.id)
+	.slice(0, homepage.guides);
+
+const categoryHref = (id: string) => `/category/${id}/`;
+const categoryName = (id: string) => categories.find((category) => category.id === id)?.data.name ?? '';
+
+const schema = [
+	organizationSchema(site),
+	websiteSchema(site),
+	webpageSchema(site, `${site.url}/`, site.title, site.description),
+];
+---
+
+<BaseLayout
+	title={site.name}
+	description={site.description}
+	canonical="/"
+	italicDisplay
+	jsonLd={schema}
+>
+	<!-- 1–4. Hero with search and the featured article -->
+	<section class="hero">
+		<div class="container-page hero-grid">
+			<div class="hero-copy rise">
+				<p class="eyebrow">{site.tagline}</p>
+				<h1 class="headline">Find Better AI Tools. <em>Work Smarter.</em></h1>
+				<p class="lede">
+					Practical guides, honest comparisons and carefully chosen software, researched and plainly explained
+					for freelancers, developers, students and small teams.
+				</p>
+				<form class="hero-search" action="/search/" method="get" role="search">
+					<label class="sr-only" for="home-search">Search articles and tools</label>
+					<input
+						id="home-search"
+						type="search"
+						name="q"
+						placeholder="Try “AI writing” or “web hosting”"
+					/>
+					<button type="submit" class="btn btn-primary">
+						<Icon name="search" size={18} />
+						Search
+					</button>
+				</form>
+				<div class="hero-actions">
+					<a class="btn btn-highlight" href="/tools/">
+						Explore AI tools
+						<Icon name="arrow-right" size={18} />
+					</a>
+					<a class="link-quiet" href="/blog/">Browse all articles</a>
+				</div>
+			</div>
+
+			{
+				featured && featuredCategory && (
+					<div class="hero-featured rise rise-1">
+						<p class="eyebrow featured-label">
+							<span class="dot" aria-hidden="true" />
+							Featured
+						</p>
+						<ArticleCard
+							post={featured}
+							categoryName={featuredCategory.data.name}
+							categoryHref={categoryHref(featuredCategory.id)}
+							variant="feature"
+							headingLevel={2}
+							priority
+						/>
+					</div>
+				)
+			}
+		</div>
+	</section>
+
+	<!-- 6. Category navigation -->
+	<section class="topics" aria-labelledby="topics-title">
+		<div class="container-page">
+			<h2 id="topics-title" class="sr-only">
+				Browse by category
+			</h2>
+			<ul class="topic-row">
+				{
+					topicCategories.map((category) => {
+						const count = postsPerCategory.get(category.id) ?? 0;
+						return (
+							<li>
+								<a class="topic" href={categoryHref(category.id)}>
+									<span class="topic-name">{category.data.name}</span>
+									<span class="topic-count">
+										{count} {count === 1 ? 'article' : 'articles'}
+									</span>
+								</a>
+							</li>
+						);
+					})
+				}
+			</ul>
+		</div>
+	</section>
+
+	<!-- 5. Latest articles -->
+	{
+		latest.length > 0 && (
+			<section class="section" aria-labelledby="latest-title">
+				<div class="container-page">
+					<SectionHeader
+						id="latest-title"
+						eyebrow="Latest"
+						title="New articles and guides"
+						href="/blog/"
+						linkLabel="All articles"
+					/>
+					<div class="grid grid-3">
+						{latest.map((post) => (
+							<ArticleCard
+								post={post}
+								categoryName={categoryName(post.data.category.id)}
+								categoryHref={categoryHref(post.data.category.id)}
+							/>
+						))}
+					</div>
+				</div>
+			</section>
+		)
+	}
+
+	<!-- 7. AI tools discovery -->
+	{
+		homeTools.length > 0 && (
+			<section class="section band" aria-labelledby="tools-title">
+				<div class="container-page">
+					<div class="split">
+						<SectionHeader
+							id="tools-title"
+							eyebrow="AI tools directory"
+							title="Tools worth a closer look"
+							description="A hand-picked directory of AI assistants, writing tools, design apps and automation. Each listing explains what a tool is for and says whether its details have been checked recently."
+							href="/tools/"
+							linkLabel="Browse the directory"
+						/>
+						<div class="tool-grid">
+							{homeTools.map((tool) => (
+								<ToolCard tool={tool} verified={isToolVerified(tool)} />
+							))}
+						</div>
+					</div>
+				</div>
+			</section>
+		)
+	}
+
+	<!-- 8. Software comparisons -->
+	{
+		comparisons.length > 0 && (
+			<section class="section dark" aria-labelledby="compare-title">
+				<div class="container-page">
+					<SectionHeader
+						id="compare-title"
+						eyebrow="Comparisons"
+						title="Choosing between tools? Start here."
+						description="Side-by-side comparisons that focus on the differences that matter in real work, instead of spec-sheet trivia."
+						href="/reviews/"
+						linkLabel="All reviews and comparisons"
+						onDark
+					/>
+					<div class:list={['grid', comparisons.length > 1 ? 'grid-2' : 'grid-1']}>
+						{comparisons.map((post) => (
+							<ArticleCard
+								post={post}
+								categoryName={categoryName(post.data.category.id)}
+								categoryHref={categoryHref(post.data.category.id)}
+								variant="row"
+								onDark
+							/>
+						))}
+					</div>
+				</div>
+			</section>
+		)
+	}
+
+	<!-- 9. Guides -->
+	{
+		guides.length > 0 && (
+			<section class="section" aria-labelledby="guides-title">
+				<div class="container-page">
+					<SectionHeader
+						id="guides-title"
+						eyebrow="Guides"
+						title="Popular guides"
+						href="/blog/"
+						linkLabel="View all guides"
+					/>
+					<ol class="guide-list">
+						{guides.map((post, index) => (
+							<li>
+								<a class="guide" href={`/blog/${post.id}/`}>
+									<span class="number" aria-hidden="true">
+										{String(index + 1).padStart(2, '0')}
+									</span>
+									<span class="guide-body">
+										<span class="guide-title">{post.data.title}</span>
+										<span class="guide-desc">{post.data.description}</span>
+									</span>
+									<span class="guide-meta">
+										<span>{categoryName(post.data.category.id)}</span>
+										<span aria-hidden="true">·</span>
+										<time datetime={toIsoDateTime(post.data.publishedAt)}>{formatDate(post.data.publishedAt)}</time>
+										<span aria-hidden="true">·</span>
+										<span>{post.body ? readingTimeMinutes(post.body) : 0} min read</span>
+									</span>
+									<Icon name="arrow-right" size={22} class="guide-arrow" />
+								</a>
+							</li>
+						))}
+					</ol>
+				</div>
+			</section>
+		)
+	}
+
+	<!-- 10. Newsletter -->
+	<section class="section" aria-labelledby="newsletter-title">
+		<div class="container-page">
+			<NewsletterSignup variant="band" id="newsletter-title" />
+		</div>
+	</section>
+</BaseLayout>
+
+<style>
+	.hero {
+		padding-block: clamp(2.5rem, 6vw, 5.5rem) clamp(2rem, 4vw, 3.5rem);
+	}
+	.hero-grid {
+		display: grid;
+		gap: 2.5rem;
+		align-items: center;
+	}
+	.headline {
+		margin-top: 1rem;
+		font-family: var(--font-display);
+		font-weight: 500;
+		font-size: var(--text-display);
+		line-height: var(--text-display--line-height);
+		letter-spacing: var(--text-display--letter-spacing);
+	}
+	/* A flat highlighter mark behind the italic phrase. */
+	.headline em {
+		font-style: italic;
+		background-image: linear-gradient(transparent 68%, var(--color-highlight) 68%, var(--color-highlight) 94%, transparent 94%);
+	}
+	.lede {
+		margin-top: 1.25rem;
+		max-width: 34rem;
+		font-size: var(--text-lede);
+		line-height: var(--text-lede--line-height);
+		color: var(--color-ink-muted);
+	}
+	.hero-search {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin-top: 1.75rem;
+		max-width: 32rem;
+	}
+	.hero-search input {
+		flex: 1 1 14rem;
+		min-height: 2.875rem;
+		padding: 0 1.125rem;
+		border: 1px solid var(--color-line-strong);
+		border-radius: var(--radius-control);
+		background: var(--color-surface);
+		color: var(--color-ink);
+		font: inherit;
+		font-size: var(--text-small);
+		transition: border-color 0.15s ease;
+	}
+	.hero-search input::placeholder {
+		color: var(--color-ink-faint);
+	}
+	.hero-search input:focus {
+		border-color: var(--color-ink);
+	}
+	.hero-actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem 1.5rem;
+		margin-top: 1.25rem;
+	}
+	.link-quiet {
+		color: var(--color-ink);
+		text-decoration: underline;
+		text-decoration-color: var(--color-line-strong);
+		text-underline-offset: 0.25em;
+		font-size: var(--text-small);
+		font-weight: 600;
+		transition: text-decoration-color 0.15s ease;
+	}
+	.link-quiet:hover {
+		text-decoration-color: var(--color-ink);
+	}
+	.featured-label {
+		margin-bottom: 0.875rem;
+	}
+	.dot {
+		width: 0.5rem;
+		height: 0.5rem;
+		border-radius: 999px;
+		background: var(--color-highlight);
+		box-shadow: inset 0 0 0 1.5px var(--color-highlight-fg);
+	}
+
+	/* Topic strip */
+	.topics {
+		border-block: 1px solid var(--color-line);
+		background: var(--color-bg-muted);
+	}
+	.topic-row {
+		display: flex;
+		gap: 0.625rem;
+		margin: 0;
+		padding-block: 0.875rem;
+		padding-inline: 0;
+		overflow-x: auto;
+		scroll-snap-type: x proximity;
+		scrollbar-width: none;
+		list-style: none;
+	}
+	.topic-row::-webkit-scrollbar {
+		display: none;
+	}
+	.topic-row li {
+		flex: 0 0 auto;
+		scroll-snap-align: start;
+	}
+	.topic {
+		display: inline-flex;
+		align-items: baseline;
+		gap: 0.5rem;
+		padding: 0.5rem 1rem;
+		border: 1px solid var(--color-line);
+		border-radius: 999px;
+		background: var(--color-surface);
+		color: var(--color-ink);
+		text-decoration: none;
+		font-size: var(--text-small);
+		font-weight: 500;
+		white-space: nowrap;
+		transition:
+			border-color 0.15s ease,
+			box-shadow 0.15s ease;
+	}
+	.topic:hover {
+		border-color: var(--color-line-strong);
+		box-shadow: var(--shadow-card);
+	}
+	.topic-count {
+		font-size: var(--text-meta);
+		color: var(--color-ink-faint);
+		font-variant-numeric: tabular-nums;
+	}
+
+	/* Section rhythm: light, muted, dark, light. */
+	.section {
+		padding-block: clamp(3rem, 6vw, 5.5rem);
+	}
+	.band {
+		background: var(--color-bg-muted);
+	}
+	.dark {
+		background: var(--color-dark-bg);
+	}
+	.grid {
+		display: grid;
+		gap: 1.5rem;
+	}
+	.split {
+		display: grid;
+		gap: 2.5rem;
+	}
+	.split :global(.section-header) {
+		margin-bottom: 0;
+	}
+	.tool-grid {
+		display: grid;
+		gap: 1rem;
+	}
+
+	/* Guide list with large editorial numerals. */
+	.guide-list {
+		display: grid;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		border-top: 1px solid var(--color-line);
+	}
+	.guide {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr) auto;
+		align-items: center;
+		gap: 0.375rem 1.25rem;
+		padding: 1.5rem 0.5rem;
+		border-bottom: 1px solid var(--color-line);
+		color: inherit;
+		text-decoration: none;
+		transition: background-color 0.15s ease;
+	}
+	.guide:hover {
+		background: var(--color-surface);
+	}
+	.guide:hover .guide-arrow {
+		transform: translateX(0.25rem);
+	}
+	.number {
+		grid-row: 1 / span 2;
+		font-family: var(--font-display);
+		font-weight: 500;
+		font-size: clamp(2rem, 1.5rem + 1.6vw, 3rem);
+		line-height: 1;
+		color: var(--color-ink-faint);
+		font-variant-numeric: tabular-nums lining-nums;
+	}
+	.guide-body {
+		display: grid;
+		gap: 0.375rem;
+	}
+	.guide-title {
+		font-family: var(--font-display);
+		font-weight: 500;
+		font-size: var(--text-h3);
+		line-height: var(--text-h3--line-height);
+		letter-spacing: -0.01em;
+	}
+	.guide-desc {
+		font-size: var(--text-small);
+		line-height: 1.55;
+		color: var(--color-ink-muted);
+	}
+	.guide-meta {
+		grid-column: 2;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		font-size: var(--text-meta);
+		color: var(--color-ink-faint);
+	}
+	.guide-arrow {
+		grid-column: 3;
+		grid-row: 1 / span 2;
+		color: var(--color-ink-faint);
+		transition: transform 0.2s ease;
+	}
+
+	@media (min-width: 48rem) {
+		.grid-2 {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.grid-3 {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.tool-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@media (min-width: 64rem) {
+		.hero-grid {
+			grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+			column-gap: 4rem;
+		}
+		.split {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+			align-items: center;
+			column-gap: 4rem;
+		}
+	}
+	@media (min-width: 80rem) {
+		.grid-3 {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+</style>

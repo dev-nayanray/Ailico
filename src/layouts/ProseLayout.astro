@@ -1,0 +1,68 @@
+---
+/**
+ * Layout for text pages: about, contact and the legal pages. A short header with
+ * breadcrumbs, then the page body in a comfortable reading column.
+ */
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumb from '../components/seo/Breadcrumb.astro';
+
+interface Props {
+	title: string;
+	description: string;
+	/** Optional introduction between the heading and the body. */
+	intro?: string;
+	canonical?: string;
+	crumbs: readonly { name: string; href?: string | undefined }[];
+	jsonLd?: readonly unknown[];
+	updated?: string;
+}
+
+const { title, description, intro, canonical, crumbs, jsonLd, updated } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} jsonLd={jsonLd} padTop>
+	<div class="container-narrow page">
+		<Breadcrumb items={crumbs} />
+		<header class="header">
+			<h1 class="title">{title}</h1>
+			{intro && <p class="intro">{intro}</p>}
+			{
+				updated && (
+					<p class="updated">
+						Last updated <time datetime={updated}>{updated}</time>
+					</p>
+				)
+			}
+		</header>
+		<div class="prose">
+			<slot />
+		</div>
+	</div>
+</BaseLayout>
+
+<style>
+	.page {
+		padding-block: 1.5rem clamp(3rem, 6vw, 5.5rem);
+	}
+	.header {
+		margin-block: 1.5rem 2.5rem;
+	}
+	.title {
+		font-family: var(--font-display);
+		font-weight: 500;
+		font-size: var(--text-h1);
+		line-height: var(--text-h1--line-height);
+		letter-spacing: var(--text-h1--letter-spacing);
+	}
+	.intro {
+		margin-top: 1rem;
+		font-size: var(--text-lede);
+		line-height: var(--text-lede--line-height);
+		color: var(--color-ink-muted);
+	}
+	.updated {
+		margin-top: 1rem;
+		font-size: var(--text-meta);
+		color: var(--color-ink-faint);
+	}
+</style>

@@ -1,0 +1,36 @@
+{
+	"name": "Midjourney",
+	"tagline": "AI image generation known for painterly, high-quality results.",
+	"description": "Midjourney generates images from text prompts. It is used for concept art, illustration, mood boards and marketing visuals, and is reached through its website and through Discord.",
+	"category": "ai-image-design",
+	"website": "https://www.midjourney.com/",
+	"vendor": "Midjourney",
+	"pricing": {
+		"model": "paid",
+		"freePlan": false,
+		"summary": "Subscription only, with no free plan. Midjourney offers four tiers: Basic, Standard, Pro and Mega. Check the commercial-use terms that apply to your tier."
+	},
+	"features": [
+		"Text-to-image generation",
+		"Style references and image prompts",
+		"Variations and upscaling",
+		"Web interface plus Discord"
+	],
+	"useCases": [
+		"Concept art",
+		"Illustration-style marketing visuals",
+		"Mood boards",
+		"Blog header artwork"
+	],
+	"platforms": [
+		"web"
+	],
+	"disclosure": "none",
+	"verifiedStatus": "verified",
+	"lastVerified": "2026-12-14",
+	"verificationNotes": "Official website and the presence or absence of a free plan were checked against the vendor’s pricing page on 14 Dec 2026. Feature lists come from public product material and were not individually tested.",
+	"editorialNotes": "Midjourney is included because it has a strong reputation for visually striking, painterly imagery, which makes it a popular pick for editorial illustrations and concept work. It is subscription-only, so it only pays off if you need images regularly, and you should read the usage rights for your tier before using output commercially.",
+	"alternatives": [
+		"canva"
+	]
+}

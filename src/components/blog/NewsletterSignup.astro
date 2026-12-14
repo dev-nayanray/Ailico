@@ -1,0 +1,187 @@
+---
+/**
+ * Newsletter signup. When a provider endpoint is configured it is a real form
+ * posted straight to that provider. Until then it is honest: it says there is no
+ * newsletter and offers the RSS feed instead of a form that goes nowhere.
+ */
+import Icon from '../ui/Icon.astro';
+import { newsletter } from '../../config/integrations.ts';
+
+interface Props {
+	variant?: 'band' | 'inline';
+	title?: string;
+	/** Heading level that fits the page outline where the block is placed. */
+	as?: 'h2' | 'h3';
+	/** Id for the heading, so an enclosing section can reference it with aria-labelledby. */
+	id?: string;
+}
+
+const {
+	variant = 'band',
+	title = 'One useful email, when there is something worth sending.',
+	as: Tag = 'h2',
+	id,
+} = Astro.props;
+
+const hasForm = Boolean(newsletter.formAction);
+const fieldId = `newsletter-email-${variant}`;
+---
+
+<div class:list={['newsletter', variant]}>
+	<div class="copy">
+		<p class="eyebrow">Newsletter</p>
+		<Tag class="title" id={id}>
+			{title}
+		</Tag>
+		<p class="text">
+			{
+				hasForm
+					? 'New guides, comparisons and tool picks. No spam, and you can unsubscribe with one click.'
+					: 'There is no email newsletter yet. The quickest way to keep up with new articles is the RSS feed.'
+			}
+		</p>
+	</div>
+
+	{
+		hasForm ? (
+			<form class="form" action={newsletter.formAction} method="post">
+				<label for={fieldId}>Email address</label>
+				<div class="row">
+					<input
+						id={fieldId}
+						type="email"
+						name={newsletter.emailField}
+						autocomplete="email"
+						required
+						placeholder="you@example.com"
+					/>
+					<button type="submit" class="btn btn-primary">
+						Subscribe
+					</button>
+				</div>
+				<!-- Honeypot: hidden from people, tempting for bots. -->
+				<div class="hp" aria-hidden="true">
+					<label for={`${fieldId}-hp`}>Leave this field empty</label>
+					<input id={`${fieldId}-hp`} type="text" name="website" tabindex={-1} autocomplete="off" />
+				</div>
+				<p class="note">
+					Delivered by {newsletter.providerName || 'our email provider'}. Your address is only used to send the
+					newsletter. See the <a href="/privacy-policy/">Privacy Policy</a>.
+				</p>
+			</form>
+		) : (
+			<div class="fallback">
+				<a class="btn btn-secondary" href="/rss.xml">
+					<Icon name="rss" size={18} />
+					Subscribe by RSS
+				</a>
+				<p class="note">Need a feed reader? <a href="/about/#rss">What is RSS?</a></p>
+			</div>
+		)
+	}
+</div>
+
+<style>
+	.newsletter {
+		display: grid;
+		gap: 1.5rem;
+	}
+	.title {
+		font-family: var(--font-display);
+		font-weight: 500;
+		font-size: var(--text-h2);
+		line-height: var(--text-h2--line-height);
+		letter-spacing: var(--text-h2--letter-spacing);
+		margin-top: 0.75rem;
+		text-wrap: balance;
+	}
+	.text {
+		margin-top: 0.75rem;
+		max-width: 34rem;
+		font-size: var(--text-small);
+		line-height: 1.6;
+		color: var(--color-ink-muted);
+	}
+	a {
+		color: var(--color-link);
+		text-underline-offset: 0.18em;
+	}
+
+	.band {
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius-card);
+		background: var(--color-surface);
+		padding: clamp(1.5rem, 4vw, 3rem);
+	}
+	.band .title {
+		max-width: 24ch;
+	}
+	.inline {
+		border-top: 1px solid var(--color-line);
+		padding-top: 2rem;
+	}
+	.inline .title {
+		font-size: var(--text-h3);
+		font-family: var(--font-sans);
+		font-weight: 600;
+	}
+
+	.form {
+		display: grid;
+		gap: 0.5rem;
+		align-content: start;
+	}
+	label {
+		font-size: var(--text-meta);
+		font-weight: 600;
+	}
+	.row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+	input[type='email'] {
+		flex: 1 1 14rem;
+		min-height: 2.75rem;
+		padding: 0 1rem;
+		border: 1px solid var(--color-line-strong);
+		border-radius: var(--radius-control);
+		background: var(--color-bg);
+		color: var(--color-ink);
+		font: inherit;
+		font-size: var(--text-small);
+	}
+	input[type='email']::placeholder {
+		color: var(--color-ink-faint);
+	}
+	.hp {
+		position: absolute;
+		left: -9999px;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+	}
+	.note {
+		font-size: var(--text-meta);
+		color: var(--color-ink-faint);
+	}
+	.note a {
+		color: inherit;
+		text-decoration: underline;
+		text-underline-offset: 0.18em;
+	}
+	.fallback {
+		display: grid;
+		gap: 0.75rem;
+		justify-items: start;
+		align-content: start;
+	}
+
+	@media (min-width: 64rem) {
+		.newsletter {
+			grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+			align-items: center;
+			column-gap: 3rem;
+		}
+	}
+</style>

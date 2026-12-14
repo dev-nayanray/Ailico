@@ -1,0 +1,93 @@
+---
+/**
+ * Links to the next (newer) and previous (older) article. Each side is rendered
+ * only when that article exists.
+ */
+import Icon from '../ui/Icon.astro';
+import type { Post } from '../../utils/content.ts';
+import { postPath } from '../../utils/url.ts';
+
+interface Props {
+	prev?: Post | undefined;
+	next?: Post | undefined;
+}
+
+const { prev, next } = Astro.props;
+---
+
+{
+	(prev || next) && (
+		<nav class="prevnext" aria-label="More articles">
+			{prev ? (
+				<a class="link" href={postPath(prev.id)} rel="prev">
+					<span class="dir">
+						<Icon name="arrow-left" size={16} />
+						Older article
+					</span>
+					<span class="title">{prev.data.title}</span>
+				</a>
+			) : (
+				<span class="empty" aria-hidden="true" />
+			)}
+			{next ? (
+				<a class="link align-end" href={postPath(next.id)} rel="next">
+					<span class="dir">
+						Newer article
+						<Icon name="arrow-right" size={16} />
+					</span>
+					<span class="title">{next.data.title}</span>
+				</a>
+			) : (
+				<span class="empty" aria-hidden="true" />
+			)}
+		</nav>
+	)
+}
+
+<style>
+	.prevnext {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 0.75rem;
+		margin-top: 3rem;
+	}
+	.link {
+		display: grid;
+		gap: 0.375rem;
+		padding: 1rem 1.125rem;
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius-card);
+		color: var(--color-ink);
+		text-decoration: none;
+		transition:
+			border-color 0.15s ease,
+			background-color 0.15s ease;
+	}
+	.link:hover {
+		border-color: var(--color-line-strong);
+		background: var(--color-surface);
+	}
+	.align-end {
+		text-align: right;
+		justify-items: end;
+	}
+	.dir {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.375rem;
+		font-size: var(--text-meta);
+		font-weight: 600;
+		color: var(--color-ink-faint);
+	}
+	.title {
+		font-family: var(--font-display);
+		font-size: var(--text-body);
+		font-weight: 500;
+		line-height: 1.35;
+	}
+	@media (min-width: 48rem) {
+		.prevnext {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+</style>

@@ -1,0 +1,146 @@
+---
+/**
+ * Contact page. Shows a real, working channel only: a form when a provider
+ * endpoint is configured, otherwise the published email address. When neither
+ * exists it says so, instead of pretending with a form that goes nowhere.
+ */
+import ProseLayout from '../layouts/ProseLayout.astro';
+import OwnerNote from '../components/ui/OwnerNote.astro';
+import { contactForm } from '../config/integrations.ts';
+import { legal, site } from '../config/site.ts';
+import { webpageSchema } from '../utils/schema.ts';
+
+const hasForm = Boolean(contactForm.formAction);
+const hasEmail = legal.contactEmail.length > 0;
+const noChannel = !hasForm && !hasEmail;
+
+const schema = [webpageSchema(site, `${site.url}/contact/`, 'Contact Ailico', 'How to get in touch with Ailico.')];
+---
+
+<ProseLayout
+	title="Contact"
+	description="How to get in touch with Ailico with a question, a correction or feedback."
+	intro="Questions, corrections and suggestions for tools to cover are all welcome."
+	crumbs={[{ name: 'Home', href: '/' }, { name: 'Contact' }]}
+	jsonLd={schema}
+>
+	{
+		hasForm ? (
+			<form class="contact-form" action={contactForm.formAction} method="post">
+				{Object.entries(contactForm.hiddenFields).map(([name, value]) => (
+					<input type="hidden" name={name} value={value} />
+				))}
+				<div class="field">
+					<label for="contact-name">Name</label>
+					<input id="contact-name" name="name" type="text" autocomplete="name" />
+				</div>
+				<div class="field">
+					<label for="contact-email">
+						Email address <span class="hint">(required, so we can reply)</span>
+					</label>
+					<input id="contact-email" name="email" type="email" autocomplete="email" required />
+				</div>
+				<div class="field">
+					<label for="contact-subject">Subject</label>
+					<input id="contact-subject" name="subject" type="text" />
+				</div>
+				<div class="field">
+					<label for="contact-message">Message</label>
+					<textarea id="contact-message" name="message" rows="7" required />
+				</div>
+				<div class="hp" aria-hidden="true">
+					<label for="contact-hp">Leave this field empty</label>
+					<input id="contact-hp" type="text" name="website" tabindex={-1} autocomplete="off" />
+				</div>
+				<button type="submit" class="btn btn-primary">
+					Send message
+				</button>
+				<p class="fine">
+					This form is processed by {contactForm.providerName || 'our form provider'}. Your message and email
+					address are used only to reply. See the <a href="/privacy-policy/">Privacy Policy</a>.
+				</p>
+			</form>
+		) : hasEmail ? (
+			<p>
+				The simplest way to reach {site.name} is by email:
+				<a href={`mailto:${legal.contactEmail}`}>{legal.contactEmail}</a>.
+			</p>
+		) : (
+			<>
+				<OwnerNote missing={noChannel}>
+					<p>
+						No contact channel is configured yet. Add a real address to <code>legal.contactEmail</code> in{' '}
+						<code>src/config/site.ts</code>, or set <code>PUBLIC_CONTACT_FORM_ACTION</code> to connect a
+						contact form. See <code>docs/analytics-forms-and-consent.md</code>.
+					</p>
+				</OwnerNote>
+				<p>
+					A direct contact channel is still being set up. In the meantime, new articles appear first in the{' '}
+					<a href="/rss.xml">RSS feed</a>.
+				</p>
+			</>
+		)
+	}
+
+	<h2>Sending a correction</h2>
+	<p>To help us fix something quickly, include:</p>
+	<ul>
+		<li>the address of the page;</li>
+		<li>what is wrong or out of date;</li>
+		<li>a source for the correct information, such as the official pricing or documentation page.</li>
+	</ul>
+</ProseLayout>
+
+<style>
+	.contact-form {
+		display: grid;
+		gap: 1rem;
+		margin-block: 0.5rem 1.5rem;
+		padding: 1.5rem;
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius-card);
+		background: var(--color-surface);
+	}
+	.field {
+		display: grid;
+		gap: 0.375rem;
+	}
+	label {
+		font-size: var(--text-meta);
+		font-weight: 600;
+	}
+	.hint {
+		font-weight: 400;
+		color: var(--color-ink-faint);
+	}
+	input[type='text'],
+	input[type='email'],
+	textarea {
+		width: 100%;
+		min-height: 2.75rem;
+		padding: 0.5rem 0.875rem;
+		border: 1px solid var(--color-line-strong);
+		border-radius: var(--radius-control);
+		background: var(--color-bg);
+		color: var(--color-ink);
+		font: inherit;
+		font-size: var(--text-small);
+	}
+	textarea {
+		min-height: 9rem;
+		resize: vertical;
+		line-height: 1.55;
+	}
+	.hp {
+		position: absolute;
+		left: -9999px;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+	}
+	.fine {
+		font-size: var(--text-meta);
+		line-height: 1.55;
+		color: var(--color-ink-faint);
+	}
+</style>

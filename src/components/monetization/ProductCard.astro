@@ -1,0 +1,124 @@
+---
+/**
+ * "Recommended product" card inside an article. Reads name, tagline, website and
+ * any affiliate configuration from the tool's directory entry, so there is a
+ * single source of truth for each product.
+ */
+import Icon from '../ui/Icon.astro';
+import ToolBadge from '../tools/ToolBadge.astro';
+import { getEntry } from 'astro:content';
+import {
+	isAffiliate,
+	outboundRel,
+	resolveOutboundUrl,
+	type AffiliateConfig,
+} from '../../utils/affiliate.ts';
+import { toolPath } from '../../utils/url.ts';
+
+interface Props {
+	slug: string;
+	/** Short recommendation such as "Best for long-form drafting". */
+	label?: string;
+	/** One or two sentences of context, shown on the card. */
+	note?: string;
+	/** Opt in to the tool's affiliate URL for this placement. */
+	affiliate?: boolean;
+	headingLevel?: 3 | 4;
+}
+
+const { slug, label, note, affiliate: useAffiliate = false, headingLevel = 3 } = Astro.props;
+const Tag = headingLevel === 3 ? 'h3' : 'h4';
+
+const tool = await getEntry('tools', slug);
+if (!tool) {
+	throw new Error(`ProductCard: there is no tool named "${slug}" in src/content/tools.`);
+}
+
+const affiliate: AffiliateConfig | undefined = useAffiliate ? tool.data.affiliate : undefined;
+const isSponsored = isAffiliate(affiliate);
+const href = resolveOutboundUrl(tool.data.website, affiliate);
+---
+
+<article class="product-card card">
+	<div class="head">
+		<ToolBadge name={tool.data.name} category={tool.data.category} logo={tool.data.logo} />
+		<div class="names">
+			<Tag class="name">{tool.data.name}</Tag>
+			<p class="tagline">{tool.data.tagline}</p>
+		</div>
+	</div>
+	{label && <p class="label">{label}</p>}
+	{note && <p class="note">{note}</p>}
+	<div class="actions">
+		<a class="btn btn-primary" href={href} target="_blank" rel={outboundRel(affiliate)}>
+			Visit {tool.data.name}
+			<Icon name="external" size={16} />
+			<span class="sr-only">(opens in a new tab)</span>
+		</a>
+		<a class="listing" href={toolPath(tool.id)}>Our listing</a>
+	</div>
+	{
+		isSponsored && (
+			<p class="disclosure">
+				Affiliate link: we may earn a commission if you sign up, at no extra cost to you.{' '}
+				<a href="/affiliate-disclosure/">How that works</a>.
+			</p>
+		)
+	}
+</article>
+
+<style>
+	.product-card {
+		display: grid;
+		gap: 0.875rem;
+		margin-block: 2rem;
+		padding: 1.25rem;
+	}
+	.head {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: 0.875rem;
+		align-items: center;
+	}
+	.name {
+		font-family: var(--font-display);
+		font-weight: 500;
+		font-size: 1.25rem;
+		line-height: 1.2;
+	}
+	.tagline {
+		margin-top: 0.125rem;
+		font-size: var(--text-small);
+		color: var(--color-ink-muted);
+	}
+	.label {
+		font-size: var(--text-small);
+		font-weight: 600;
+	}
+	.note {
+		font-size: var(--text-small);
+		line-height: 1.6;
+		color: var(--color-ink-muted);
+	}
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem 1.25rem;
+	}
+	.listing {
+		font-size: var(--text-small);
+		font-weight: 500;
+		color: var(--color-link);
+		text-underline-offset: 0.18em;
+	}
+	.disclosure {
+		font-size: var(--text-meta);
+		line-height: 1.5;
+		color: var(--color-ink-muted);
+	}
+	.disclosure a {
+		color: var(--color-link);
+		text-underline-offset: 0.18em;
+	}
+</style>

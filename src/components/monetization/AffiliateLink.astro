@@ -1,0 +1,64 @@
+---
+/**
+ * Outbound link. Passes `affiliateUrl` only when a real affiliate relationship
+ * exists: the link then gets rel="sponsored", and a visible "Affiliate link" tag
+ * so the commercial relationship is disclosed at the link itself, not only in a
+ * footer. Without an affiliate URL it is a plain, safe external link.
+ */
+import Icon from '../ui/Icon.astro';
+import { isAffiliate, outboundRel, resolveOutboundUrl, type AffiliateConfig } from '../../utils/affiliate.ts';
+
+interface Props {
+	/** The official, non-affiliate URL. Always the fallback. */
+	href: string;
+	affiliateUrl?: string | undefined;
+	affiliateNetwork?: string | undefined;
+	class?: string;
+}
+
+const { href, affiliateUrl, affiliateNetwork, class: className } = Astro.props;
+const affiliate: AffiliateConfig = { url: affiliateUrl, network: affiliateNetwork };
+const destination = resolveOutboundUrl(href, affiliate);
+const isSponsored = isAffiliate(affiliate);
+---
+
+<a
+	class:list={['outbound', className]}
+	href={destination}
+	target="_blank"
+	rel={outboundRel(affiliate)}
+	data-affiliate={isSponsored ? 'true' : undefined}
+>
+	<slot />
+	<span class="sr-only">(opens in a new tab)</span>
+	{
+		isSponsored ? (
+			<span class="tag">Affiliate link{affiliateNetwork ? ` · ${affiliateNetwork}` : ''}</span>
+		) : (
+			<Icon name="external" size={14} class="external" />
+		)
+	}
+</a>
+
+<style>
+	.external {
+		display: inline-block;
+		margin-inline-start: 0.2em;
+		vertical-align: -0.12em;
+		color: var(--color-ink-faint);
+	}
+	.tag {
+		display: inline-flex;
+		align-items: center;
+		margin-inline-start: 0.4em;
+		padding: 0 0.5rem;
+		border: 1px solid var(--color-line-strong);
+		border-radius: 999px;
+		color: var(--color-ink-muted);
+		font-size: 0.6875rem;
+		font-weight: 500;
+		line-height: 1.5;
+		vertical-align: 0.12em;
+		white-space: nowrap;
+	}
+</style>

@@ -1,0 +1,314 @@
+---
+/**
+ * AI tools directory. Every tool is in the static HTML, so the page works and is
+ * crawlable without scripting. Search and filters are an enhancement applied by
+ * src/scripts/tools-filter.ts, which keeps its state in the URL.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/seo/Breadcrumb.astro';
+import ToolCard from '../../components/tools/ToolCard.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { getPublishedTools, isToolVerified } from '../../utils/content.ts';
+import { breadcrumbSchema, collectionPageSchema } from '../../utils/schema.ts';
+import { PLATFORM_LABELS, PRICING_LABELS, PRICING_MODELS, TOOL_CATEGORIES } from '../../config/taxonomies.ts';
+import { SITE_URL, site } from '../../config/site.ts';
+
+const TITLE = 'AI Tools Directory';
+const DESCRIPTION =
+	'A searchable directory of AI tools for writing, research, design, video and automation. Filter by category and pricing, and see which listings have been checked recently.';
+
+const tools = await getPublishedTools();
+const counts = new Map<string, number>();
+for (const tool of tools) {
+	counts.set(tool.data.category, (counts.get(tool.data.category) ?? 0) + 1);
+}
+const categories = TOOL_CATEGORIES.filter((category) => (counts.get(category.slug) ?? 0) > 0);
+
+// Lower-cased text the client-side search matches against. Alternative names make
+// a tool findable by what it competes with.
+const namesById = new Map(tools.map((tool) => [tool.id, tool.data.name]));
+const searchText = tools.map((tool) =>
+	[
+		tool.data.name,
+		tool.data.tagline,
+		tool.data.vendor ?? '',
+		TOOL_CATEGORIES.find((category) => category.slug === tool.data.category)?.name ?? '',
+		...tool.data.useCases,
+		...tool.data.features,
+		...tool.data.alternatives.map((ref) => namesById.get(ref.id) ?? ''),
+		PRICING_LABELS[tool.data.pricing.model],
+		...tool.data.platforms.map((platform) => PLATFORM_LABELS[platform]),
+	]
+		.join(' ')
+		.toLowerCase(),
+);
+
+const schema = [
+	collectionPageSchema(site, `${SITE_URL}/tools/`, TITLE, DESCRIPTION),
+	breadcrumbSchema([{ name: 'Home', url: `${site.url}/` }, { name: TITLE, url: `${SITE_URL}/tools/` }]),
+];
+---
+
+<BaseLayout title={TITLE} description={DESCRIPTION} canonical="/tools/" jsonLd={schema} padTop>
+	<div class="container-page directory">
+		<Breadcrumb items={[{ name: 'Home', href: '/' }, { name: 'AI Tools' }]} />
+
+		<header class="header">
+			<p class="eyebrow">Directory</p>
+			<h1 class="title">AI tools, sorted by what you need</h1>
+			<p class="intro">
+				A curated directory rather than an exhaustive database: fewer tools, with plain explanations of what
+				each one is for and how it is priced. Listings say when they were last checked.
+			</p>
+			<p class="count">{tools.length} tools</p>
+		</header>
+
+		<form class="filters" data-tools-filter hidden aria-label="Filter tools">
+			<div class="field">
+				<label for="tool-q">Search by name or use case</label>
+				<input id="tool-q" type="search" name="q" placeholder="e.g. transcription, images, coding" autocomplete="off" />
+			</div>
+
+			<fieldset class="field">
+				<legend>Category</legend>
+				<div class="chips">
+					<input type="radio" name="category" id="cat-all" value="all" checked />
+					<label for="cat-all">All</label>
+					{
+						categories.map((category) => (
+							<>
+								<input
+									type="radio"
+									name="category"
+									id={`cat-${category.slug}`}
+									value={category.slug}
+								/>
+								<label for={`cat-${category.slug}`}>
+									{category.name}
+									<span class="chip-count">{counts.get(category.slug)}</span>
+								</label>
+							</>
+						))
+					}
+				</div>
+			</fieldset>
+
+			<fieldset class="field">
+				<legend>Pricing</legend>
+				<div class="chips">
+					<input type="radio" name="pricing" id="price-any" value="any" checked />
+					<label for="price-any">Any pricing</label>
+					<input type="radio" name="pricing" id="price-free-plan" value="free-plan" />
+					<label for="price-free-plan">Has a free plan</label>
+					{
+						PRICING_MODELS.map((model) => (
+							<>
+								<input type="radio" name="pricing" id={`price-${model}`} value={model} />
+								<label for={`price-${model}`}>{PRICING_LABELS[model]}</label>
+							</>
+						))
+					}
+				</div>
+			</fieldset>
+		</form>
+
+		<p class="status" data-filter-status aria-live="polite">
+			{tools.length} tools
+		</p>
+
+		{
+			tools.length > 0 ? (
+				<ul class="grid">
+					{tools.map((tool, index) => (
+						<li
+							data-tool
+							data-category={tool.data.category}
+							data-pricing={tool.data.pricing.model}
+							data-free-plan={tool.data.pricing.freePlan ? 'true' : 'false'}
+							data-text={searchText[index]}
+						>
+							<ToolCard tool={tool} verified={isToolVerified(tool)} headingLevel={2} />
+						</li>
+					))}
+				</ul>
+			) : (
+				<p class="empty">The directory is empty for now. New tools are being added.</p>
+			)
+		}
+
+		<div class="empty" data-filter-empty hidden>
+			<p>
+				<strong>No tools match those filters.</strong> Try a broader search, or clear the filters to see
+				everything.
+			</p>
+			<button type="button" class="btn btn-secondary" data-filter-reset>
+				Clear filters
+				<Icon name="close" size={16} />
+			</button>
+		</div>
+	</div>
+</BaseLayout>
+
+<script>
+	import '../../scripts/tools-filter.ts';
+</script>
+
+<style>
+	.directory {
+		padding-block: 1.5rem clamp(3rem, 6vw, 5.5rem);
+	}
+	.header {
+		max-width: 46rem;
+		margin-top: 1.5rem;
+		margin-bottom: 2.5rem;
+	}
+	.title {
+		margin-top: 0.75rem;
+		font-family: var(--font-display);
+		font-weight: 500;
+		font-size: var(--text-h1);
+		line-height: var(--text-h1--line-height);
+		letter-spacing: var(--text-h1--letter-spacing);
+	}
+	.intro {
+		margin-top: 1rem;
+		font-size: var(--text-lede);
+		line-height: var(--text-lede--line-height);
+		color: var(--color-ink-muted);
+	}
+	.count {
+		margin-top: 1rem;
+		font-size: var(--text-meta);
+		font-weight: 600;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--color-ink-faint);
+	}
+
+	.filters {
+		display: grid;
+		gap: 1.25rem;
+		margin-bottom: 1.25rem;
+		padding: 1.25rem;
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius-card);
+		background: var(--color-surface);
+	}
+	.field {
+		margin: 0;
+		padding: 0;
+		border: 0;
+		min-width: 0;
+	}
+	label,
+	legend {
+		display: block;
+		margin-bottom: 0.5rem;
+		padding: 0;
+		font-size: var(--text-meta);
+		font-weight: 600;
+		color: var(--color-ink-muted);
+	}
+	input[type='search'] {
+		width: 100%;
+		min-height: 2.75rem;
+		padding: 0 1rem;
+		border: 1px solid var(--color-line-strong);
+		border-radius: var(--radius-control);
+		background: var(--color-bg);
+		color: var(--color-ink);
+		font: inherit;
+		font-size: var(--text-small);
+	}
+	input[type='search']::placeholder {
+		color: var(--color-ink-faint);
+	}
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+	/* Radio inputs are visually hidden but stay in the tab order and accessible. */
+	.chips input {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+	.chips label {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.375rem;
+		margin: 0;
+		min-height: 2.25rem;
+		padding: 0.25rem 0.875rem;
+		border: 1px solid var(--color-line);
+		border-radius: 999px;
+		color: var(--color-ink-muted);
+		font-size: var(--text-small);
+		font-weight: 500;
+		cursor: pointer;
+		user-select: none;
+		transition:
+			color 0.15s ease,
+			border-color 0.15s ease,
+			background-color 0.15s ease;
+	}
+	.chips label:hover {
+		color: var(--color-ink);
+		border-color: var(--color-line-strong);
+	}
+	.chips input:checked + label {
+		background: var(--color-accent);
+		border-color: var(--color-accent);
+		color: var(--color-accent-fg);
+	}
+	.chips input:focus-visible + label {
+		outline: 2px solid var(--color-focus);
+		outline-offset: 3px;
+	}
+	.chip-count {
+		font-size: var(--text-meta);
+		opacity: 0.75;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.status {
+		margin-bottom: 1.25rem;
+		font-size: var(--text-meta);
+		color: var(--color-ink-faint);
+	}
+	.grid {
+		display: grid;
+		gap: 1rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.empty {
+		padding: 2rem;
+		border: 1px dashed var(--color-line-strong);
+		border-radius: var(--radius-card);
+		color: var(--color-ink-muted);
+		font-size: var(--text-small);
+	}
+	.empty strong {
+		color: var(--color-ink);
+	}
+	.empty .btn {
+		margin-top: 1rem;
+	}
+
+	@media (min-width: 48rem) {
+		.grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@media (min-width: 80rem) {
+		.grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+</style>

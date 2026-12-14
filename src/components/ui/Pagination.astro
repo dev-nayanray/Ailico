@@ -1,0 +1,159 @@
+---
+/**
+ * Pagination for archives. Page 1 lives at the base URL (e.g. /blog/), later
+ * pages at /blog/2/, /blog/3/ and so on, so each page has a single stable URL.
+ */
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+	currentPage: number;
+	totalPages: number;
+	/** Directory route of the archive, with trailing slash. */
+	base: string;
+	label: string;
+}
+
+const { currentPage, totalPages, base, label } = Astro.props;
+
+const pageUrl = (page: number) => (page === 1 ? base : `${base}${page}/`);
+
+/** A window of page numbers with gaps, e.g. 1 … 4 5 6 … 12. */
+function pageList(current: number, total: number): (number | 'gap')[] {
+	const wanted = new Set<number>([1, total, current - 1, current, current + 1]);
+	const sorted = [...wanted].filter((page) => page >= 1 && page <= total).sort((a, b) => a - b);
+	const list: (number | 'gap')[] = [];
+	sorted.forEach((page, index) => {
+		if (index > 0 && page - (sorted[index - 1] as number) > 1) {
+			list.push('gap');
+		}
+		list.push(page);
+	});
+	return list;
+}
+
+const pages = totalPages > 1 ? pageList(currentPage, totalPages) : [];
+---
+
+{
+	totalPages > 1 && (
+		<nav class="pagination" aria-label={label}>
+			{currentPage > 1 ? (
+				<a class="step" href={pageUrl(currentPage - 1)} rel="prev">
+					<Icon name="arrow-left" size={18} />
+					<span>Previous</span>
+				</a>
+			) : (
+				<span class="step" aria-disabled="true" data-disabled>
+					<Icon name="arrow-left" size={18} />
+					<span>Previous</span>
+				</span>
+			)}
+
+			<ol class="pages">
+				{
+					pages.map((page) =>
+						page === 'gap' ? (
+							<li aria-hidden="true">…</li>
+						) : (
+							<li>
+								<a href={pageUrl(page)} aria-label={`Page ${page}`} aria-current={page === currentPage ? 'page' : undefined}>
+									{page}
+								</a>
+							</li>
+						),
+					)
+				}
+			</ol>
+
+			{currentPage < totalPages ? (
+				<a class="step" href={pageUrl(currentPage + 1)} rel="next">
+					<span>Next</span>
+					<Icon name="arrow-right" size={18} />
+				</a>
+			) : (
+				<span class="step" aria-disabled="true" data-disabled>
+					<span>Next</span>
+					<Icon name="arrow-right" size={18} />
+				</span>
+			)}
+		</nav>
+	)
+}
+
+<style>
+	.pagination {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem;
+		margin-top: 3rem;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--color-line);
+	}
+	.step {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		min-height: 2.5rem;
+		padding: 0 1rem;
+		border: 1px solid var(--color-line-strong);
+		border-radius: var(--radius-control);
+		color: var(--color-ink);
+		text-decoration: none;
+		font-size: var(--text-small);
+		font-weight: 600;
+		transition:
+			background-color 0.15s ease,
+			border-color 0.15s ease;
+	}
+	a.step:hover {
+		background: var(--color-surface-hover);
+		border-color: var(--color-ink);
+	}
+	.step[data-disabled] {
+		opacity: 0.45;
+	}
+	.pages {
+		display: flex;
+		align-items: center;
+		gap: 0.125rem;
+	}
+	.pages a {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 2.5rem;
+		height: 2.5rem;
+		padding: 0 0.5rem;
+		border-radius: var(--radius-control);
+		color: var(--color-ink-muted);
+		text-decoration: none;
+		font-size: var(--text-small);
+		font-weight: 500;
+		font-variant-numeric: tabular-nums;
+		transition:
+			color 0.15s ease,
+			background-color 0.15s ease;
+	}
+	.pages a:hover {
+		color: var(--color-ink);
+		background: var(--color-surface-hover);
+	}
+	.pages a[aria-current='page'] {
+		background: var(--color-accent);
+		color: var(--color-accent-fg);
+		font-weight: 600;
+	}
+	.pages li[aria-hidden] {
+		padding: 0 0.25rem;
+		color: var(--color-ink-faint);
+	}
+	@media (max-width: 47.99rem) {
+		.pages {
+			order: 3;
+			width: 100%;
+			justify-content: center;
+		}
+	}
+</style>

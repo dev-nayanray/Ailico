@@ -1,0 +1,42 @@
+{
+	"name": "Grammarly",
+	"tagline": "Grammar, clarity and tone checking as you write, across apps and browsers.",
+	"description": "Grammarly checks spelling, grammar, clarity and tone while you type in browsers, desktop apps and documents. Paid tiers add fuller rewriting suggestions, tone adjustments and generative AI writing help.",
+	"category": "ai-writing",
+	"website": "https://www.grammarly.com/",
+	"vendor": "Grammarly",
+	"pricing": {
+		"model": "freemium",
+		"freePlan": true,
+		"summary": "A free plan covers spelling and grammar checking. Paid plans (Pro, Enterprise) add advanced suggestions and generative AI features."
+	},
+	"features": [
+		"Real-time grammar and spelling checks",
+		"Clarity and conciseness suggestions",
+		"Tone detection",
+		"Generative rewriting and drafting"
+	],
+	"useCases": [
+		"Polishing client emails",
+		"Checking blog posts",
+		"Keeping tone consistent",
+		"Editing academic writing"
+	],
+	"platforms": [
+		"web",
+		"browser-extension",
+		"windows",
+		"macos",
+		"ios",
+		"android"
+	],
+	"disclosure": "none",
+	"verifiedStatus": "verified",
+	"lastVerified": "2026-12-14",
+	"verificationNotes": "Official website and the presence or absence of a free plan were checked against the vendor’s pricing page on 14 Dec 2026. Feature lists come from public product material and were not individually tested.",
+	"editorialNotes": "Grammarly is less an AI writer than a safety net: it catches the typos and tangled sentences that make careful work look careless. The free plan is genuinely useful on its own, which makes it an easy first tool for any freelancer who writes for clients.",
+	"alternatives": [
+		"chatgpt",
+		"copy-ai"
+	]
+}

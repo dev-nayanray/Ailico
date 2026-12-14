@@ -1,0 +1,65 @@
+# Writes, checks and publishes one new article every day.
+#
+# Needs repository secrets: ANTHROPIC_API_KEY, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID.
+# Nothing is committed or deployed unless generation, type checks, unit tests,
+# the production build and dist verification all pass. A failed run sends the
+# repository owner GitHub's standard failure email; the site stays as it was.
+name: Daily article
+
+on:
+  schedule:
+    - cron: '17 6 * * *' # 06:17 UTC daily (off the hour: GitHub delays top-of-hour runs)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - run: npm ci
+
+      - name: Generate article with Claude
+        id: article
+        run: node scripts/automation/generate-daily-article.mjs
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+
+      - name: Type check
+        run: npm run check
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      - name: Verify build
+        run: npm run verify
+
+      - name: Commit article
+        run: |
+          git config user.name "ailico-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/content/blog src/assets/covers scripts/automation/topics.json public/images/og
+          git commit -m "Daily article: ${{ steps.article.outputs.title }}"
+          git push
+
+      - name: Deploy to Cloudflare
+        run: npx -y wrangler@4 deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

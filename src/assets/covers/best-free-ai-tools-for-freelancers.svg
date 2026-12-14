@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <rect width="1600" height="900" fill="#0E2342"/>
+  <!-- back-left card -->
+  <g transform="rotate(-14 640 470)">
+    <rect x="430" y="190" width="420" height="560" rx="32" fill="#D9D3C4"/>
+    <rect x="484" y="256" width="70" height="70" rx="35" fill="#0E2342"/>
+    <rect x="484" y="372" width="250" height="26" rx="13" fill="#0E2342"/>
+    <rect x="484" y="428" width="310" height="18" rx="9" fill="#7E8AA3"/>
+    <rect x="484" y="468" width="280" height="18" rx="9" fill="#7E8AA3"/>
+    <rect x="484" y="508" width="300" height="18" rx="9" fill="#7E8AA3"/>
+  </g>
+  <!-- back-right card -->
+  <g transform="rotate(14 960 470)">
+    <rect x="750" y="190" width="420" height="560" rx="32" fill="#D9D3C4"/>
+    <rect x="804" y="256" width="70" height="70" rx="35" fill="#0E2342"/>
+    <rect x="804" y="372" width="250" height="26" rx="13" fill="#0E2342"/>
+    <rect x="804" y="428" width="310" height="18" rx="9" fill="#7E8AA3"/>
+    <rect x="804" y="468" width="280" height="18" rx="9" fill="#7E8AA3"/>
+    <rect x="804" y="508" width="300" height="18" rx="9" fill="#7E8AA3"/>
+  </g>
+  <!-- front card -->
+  <rect x="590" y="170" width="420" height="560" rx="32" fill="#CDF46D"/>
+  <rect x="644" y="236" width="70" height="70" rx="35" fill="#0E2342"/>
+  <rect x="644" y="352" width="250" height="26" rx="13" fill="#0E2342"/>
+  <rect x="644" y="408" width="312" height="18" rx="9" fill="#0E2342"/>
+  <rect x="644" y="448" width="280" height="18" rx="9" fill="#0E2342"/>
+  <rect x="644" y="488" width="300" height="18" rx="9" fill="#0E2342"/>
+  <rect x="644" y="528" width="200" height="18" rx="9" fill="#0E2342"/>
+  <rect x="644" y="610" width="150" height="52" rx="26" fill="#0E2342"/>
+</svg>

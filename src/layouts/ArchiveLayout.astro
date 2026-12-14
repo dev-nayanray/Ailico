@@ -1,0 +1,133 @@
+---
+/**
+ * Shared archive layout for the blog index, reviews, categories and tags.
+ * Pages compute their list and hand it over; pagination, heading and metadata
+ * live here so all archives behave the same way.
+ */
+import BaseLayout from './BaseLayout.astro';
+import ArticleCard from '../components/blog/ArticleCard.astro';
+import Breadcrumb from '../components/seo/Breadcrumb.astro';
+import Pagination from '../components/ui/Pagination.astro';
+import type { CardItem } from '../utils/content.ts';
+
+interface Props {
+	title: string;
+	/** Page <title>, used instead of the heading when the two should differ. */
+	pageTitle?: string;
+	description: string;
+	eyebrow?: string;
+	/** Optional introduction shown under the heading. */
+	intro?: string;
+	items: readonly CardItem[];
+	page: number;
+	totalPages: number;
+	total: number;
+	/** Directory route of the archive, with trailing slash. */
+	base: string;
+	canonical: string;
+	crumbs: readonly { name: string; href?: string | undefined }[];
+	jsonLd: readonly unknown[];
+}
+
+const {
+	title,
+	pageTitle,
+	description,
+	eyebrow,
+	intro,
+	items,
+	page,
+	totalPages,
+	total,
+	base,
+	canonical,
+	crumbs,
+	jsonLd,
+} = Astro.props;
+
+const countLabel = `${total} ${total === 1 ? 'article' : 'articles'}`;
+---
+
+<BaseLayout title={pageTitle ?? title} description={description} canonical={canonical} jsonLd={jsonLd} padTop>
+	<div class="container-page archive">
+		<Breadcrumb items={crumbs} />
+		<header class="header">
+			{eyebrow && <p class="eyebrow">{eyebrow}</p>}
+			<h1 class="title">{title}</h1>
+			{intro && <p class="intro">{intro}</p>}
+			<p class="count">{countLabel}</p>
+		</header>
+
+		{
+			items.length > 0 ? (
+				<div class="grid">
+					{items.map((item) => (
+						<ArticleCard
+							post={item.post}
+							categoryName={item.categoryName}
+							categoryHref={item.categoryHref}
+							headingLevel={2}
+						/>
+					))}
+				</div>
+			) : (
+				<p class="empty">There are no articles here yet.</p>
+			)
+		}
+
+		<Pagination currentPage={page} totalPages={totalPages} base={base} label={`Pages of ${title.toLowerCase()}`} />
+	</div>
+</BaseLayout>
+
+<style>
+	.archive {
+		padding-block: 1.5rem clamp(3rem, 6vw, 5.5rem);
+	}
+	.header {
+		max-width: 44rem;
+		margin-top: 1.5rem;
+		margin-bottom: 2.5rem;
+	}
+	.title {
+		margin-top: 0.75rem;
+		font-family: var(--font-display);
+		font-weight: 500;
+		font-size: var(--text-h1);
+		line-height: var(--text-h1--line-height);
+		letter-spacing: var(--text-h1--letter-spacing);
+	}
+	.intro {
+		margin-top: 1rem;
+		font-size: var(--text-lede);
+		line-height: var(--text-lede--line-height);
+		color: var(--color-ink-muted);
+	}
+	.count {
+		margin-top: 1rem;
+		font-size: var(--text-meta);
+		font-weight: 600;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--color-ink-faint);
+	}
+	.grid {
+		display: grid;
+		gap: 1.5rem;
+	}
+	.empty {
+		padding: 2rem;
+		border: 1px dashed var(--color-line-strong);
+		border-radius: var(--radius-card);
+		color: var(--color-ink-muted);
+	}
+	@media (min-width: 48rem) {
+		.grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@media (min-width: 80rem) {
+		.grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+</style>

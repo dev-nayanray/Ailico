@@ -1,0 +1,129 @@
+---
+/**
+ * Terms of Use. The general terms are complete. Facts only the owner can supply
+ * (legal entity, governing law, contact address) are shown as marked notices
+ * until they are filled in, rather than being guessed.
+ */
+import ProseLayout from '../layouts/ProseLayout.astro';
+import OwnerNote from '../components/ui/OwnerNote.astro';
+import { legal, site } from '../config/site.ts';
+import { webpageSchema } from '../utils/schema.ts';
+
+const owner = legal.entityName || 'the owner of this website';
+const schema = [webpageSchema(site, `${site.url}/terms/`, 'Terms of Use', 'The terms that apply when you use Ailico.')];
+---
+
+<ProseLayout
+	title="Terms of Use"
+	description="The terms that apply when you use Ailico: what the content is for, how it may be reused, how third-party and affiliate links work, and the limits of our responsibility."
+	intro="These terms govern your use of this website. By using it you agree to them. They are written in plain language on purpose."
+	crumbs={[{ name: 'Home', href: '/' }, { name: 'Terms of Use' }]}
+	jsonLd={schema}
+	updated={legal.effectiveDate}
+>
+	<h2>1. Who we are</h2>
+	<p>
+		{site.url} is published by {owner}. Questions about these terms can be sent through the{' '}
+		<a href="/contact/">contact page</a>.
+	</p>
+	{
+		!legal.entityName && (
+			<OwnerNote missing>
+				<p>
+					Add the legal name of the site owner to <code>legal.entityName</code> in <code>src/config/site.ts</code>
+					so the terms name a real party.
+				</p>
+			</OwnerNote>
+		)
+	}
+
+	<h2>2. What this site is for</h2>
+	<p>
+		{site.name} publishes articles, comparisons and a directory of software tools for general information. Nothing on
+		the site is professional, legal, financial or technical advice for your specific situation, and it is not a
+		recommendation to buy any particular product.
+	</p>
+
+	<h2>3. Accuracy and availability</h2>
+	<p>
+		The software world moves quickly. Prices, features and plan limits change without notice, and articles can be out
+		of date even soon after publishing. We work to keep information accurate and we show when a tool listing was last
+		checked, but we do not promise that anything on the site is complete, current or free of mistakes. Always confirm
+		details with the product's official website before you buy.
+	</p>
+	<p>
+		We may change, move or remove content, or stop publishing, at any time without notice.
+	</p>
+
+	<h2>4. Acceptable use</h2>
+	<p>You may read, link to and share the site freely. Please do not:</p>
+	<ul>
+		<li>use it to break any law or anyone's rights;</li>
+		<li>interfere with the site's operation, overload it, or try to access it by automated means at a volume that burdens it;</li>
+		<li>misrepresent {site.name} or your relationship with it.</li>
+	</ul>
+
+	<h2>5. Intellectual property</h2>
+	<p>
+		The articles, illustrations and design of this site belong to {owner} and are protected by copyright. Product
+		names, logos and trademarks that appear belong to their respective owners; they are used for identification only
+		and do not imply endorsement or affiliation.
+	</p>
+	<p>
+		You are welcome to quote short passages with a visible link back to the original page. Please do not republish
+		whole articles elsewhere without written permission, which you can request through the{' '}
+		<a href="/contact/">contact page</a>.
+	</p>
+
+	<h2>6. Third-party links and affiliate links</h2>
+	<p>
+		The site links to other websites, including product websites, that we do not control. We are not responsible for
+		their content, security or privacy practices.
+	</p>
+	<p>
+		Some of these links are affiliate links: if you buy through one, we may earn a commission. It does not change the
+		price you pay, and it does not influence what we write. Affiliate links are labelled. See the{' '}
+		<a href="/affiliate-disclosure/">Affiliate Disclosure</a>.
+	</p>
+
+	<h2>7. No warranty and limit of liability</h2>
+	<p>
+		The site is provided “as is” and “as available”, without warranties of any kind, to the maximum extent permitted by
+		law. To the same extent, {owner} is not liable for any loss or damage, direct or indirect, arising from your use
+		of, or reliance on, the site or its content. Nothing here excludes liability that cannot lawfully be excluded,
+		including for death or personal injury caused by negligence, or for fraud.
+	</p>
+
+	<h2>8. Changes to these terms</h2>
+	<p>
+		We may update these terms. The date at the top of the page shows when they last changed, and continued use of the
+		site after an update means you accept the revised terms.
+	</p>
+
+	<h2>9. Governing law</h2>
+	{
+		legal.governingLaw ? (
+			<p>These terms are governed by the law of {legal.governingLaw}, and the courts there have exclusive jurisdiction.</p>
+		) : (
+			<>
+				<OwnerNote missing>
+					<p>
+						Decide which law and courts apply and add it to <code>legal.governingLaw</code> in{' '}
+						<code>src/config/site.ts</code>. Consider having a lawyer review this page.
+					</p>
+				</OwnerNote>
+				<p>The law that applies to these terms has not yet been specified by the site owner.</p>
+			</>
+		)
+	}
+</ProseLayout>
+
+<style>
+	:global(code) {
+		font-size: 0.9em;
+		background: var(--color-code-bg);
+		border: 1px solid var(--color-line);
+		border-radius: 6px;
+		padding: 0.1em 0.4em;
+	}
+</style>

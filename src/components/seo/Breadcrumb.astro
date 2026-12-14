@@ -1,0 +1,67 @@
+---
+/**
+ * Breadcrumb trail. The current page is plain text marked aria-current; the
+ * separators are hidden from assistive technology.
+ */
+interface Crumb {
+	name: string;
+	/** Omit on the last item, which is the current page. */
+	href?: string | undefined;
+}
+
+interface Props {
+	items: readonly Crumb[];
+}
+
+const { items } = Astro.props;
+---
+
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+	<ol>
+		{
+			items.map((item, index) => (
+				<li>
+					{index > 0 && (
+						<span class="sep" aria-hidden="true">
+							/
+						</span>
+					)}
+					{item.href ? (
+						<a href={item.href}>{item.name}</a>
+					) : (
+						<span aria-current="page">{item.name}</span>
+					)}
+				</li>
+			))
+		}
+	</ol>
+</nav>
+
+<style>
+	ol {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.25rem 0.5rem;
+		font-size: var(--text-meta);
+		line-height: 1.4;
+	}
+	.sep {
+		color: var(--color-ink-faint);
+	}
+	a {
+		color: var(--color-ink-muted);
+		text-decoration: none;
+		transition: color 0.15s ease;
+	}
+	a:hover {
+		color: var(--color-ink);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+	[aria-current='page'] {
+		color: var(--color-ink);
+		font-weight: 500;
+		overflow-wrap: anywhere;
+	}
+</style>

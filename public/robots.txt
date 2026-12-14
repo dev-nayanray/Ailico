@@ -1,0 +1,9 @@
+# Ailico — https://ailico.top
+# Everything is crawlable. The search page is excluded from indexing with a
+# <meta name="robots" content="noindex"> tag instead of a Disallow rule, so
+# crawlers can still see that instruction.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://ailico.top/sitemap-index.xml

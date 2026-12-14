@@ -1,0 +1,194 @@
+---
+/**
+ * Table of contents built from the article's h2 and h3 headings.
+ *
+ * Two presentations of the same data: a sticky list for the article sidebar, and
+ * a native disclosure for narrow screens. Only one is displayed at any width, so
+ * assistive technology sees a single table of contents. Not rendered when there
+ * are too few headings to be useful.
+ */
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+	headings: readonly MarkdownHeading[];
+	variant: 'sidebar' | 'inline';
+	class?: string;
+}
+
+interface Entry {
+	slug: string;
+	text: string;
+	children: Entry[];
+}
+
+const { headings, variant, class: className } = Astro.props;
+
+const entries: Entry[] = [];
+for (const heading of headings) {
+	if (heading.depth < 2 || heading.depth > 3 || !heading.slug) {
+		continue;
+	}
+	if (heading.depth === 2 || entries.length === 0) {
+		entries.push({ slug: heading.slug, text: heading.text, children: [] });
+	} else {
+		entries[entries.length - 1]?.children.push({ slug: heading.slug, text: heading.text, children: [] });
+	}
+}
+
+const show = entries.length >= (variant === 'sidebar' ? 3 : 4);
+const titleId = `toc-title-${variant}`;
+---
+
+{
+	show && (
+		<nav class:list={['toc', `toc-${variant}`, className]} aria-labelledby={titleId}>
+			{variant === 'inline' ? (
+				<details>
+					<summary>
+						<span id={titleId}>On this page</span>
+					</summary>
+					<ol>
+						{entries.map((entry) => (
+							<li>
+								<a href={`#${entry.slug}`}>{entry.text}</a>
+								{entry.children.length > 0 && (
+									<ol>
+										{entry.children.map((child) => (
+											<li>
+												<a href={`#${child.slug}`}>{child.text}</a>
+											</li>
+										))}
+									</ol>
+								)}
+							</li>
+						))}
+					</ol>
+				</details>
+			) : (
+				<>
+					<p class="title" id={titleId}>
+						On this page
+					</p>
+					<ol>
+						{entries.map((entry) => (
+							<li>
+								<a href={`#${entry.slug}`}>{entry.text}</a>
+								{entry.children.length > 0 && (
+									<ol>
+										{entry.children.map((child) => (
+											<li>
+												<a href={`#${child.slug}`}>{child.text}</a>
+											</li>
+										))}
+									</ol>
+								)}
+							</li>
+						))}
+					</ol>
+				</>
+			)}
+		</nav>
+	)
+}
+
+<style>
+	.toc {
+		font-size: var(--text-meta);
+		line-height: 1.45;
+	}
+	ol {
+		display: grid;
+		gap: 0.375rem;
+	}
+	/* Nested headings are indented one step. */
+	ol ol {
+		margin-top: 0.375rem;
+		padding-left: 0.875rem;
+	}
+	a {
+		display: block;
+		color: var(--color-ink-muted);
+		text-decoration: none;
+		transition: color 0.15s ease;
+	}
+	a:hover {
+		color: var(--color-ink);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	/* Sidebar: stays in view while reading on wide screens. */
+	.toc-sidebar {
+		display: none;
+	}
+	.title {
+		font-size: 0.6875rem;
+		font-weight: 600;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--color-ink-faint);
+		margin-bottom: 0.75rem;
+	}
+	.toc-sidebar ol {
+		border-inline-start: 1px solid var(--color-line);
+		padding-inline-start: 1rem;
+	}
+	.toc-sidebar ol ol {
+		border: 0;
+		padding-inline-start: 0.75rem;
+	}
+	@media (min-width: 64rem) {
+		.toc-sidebar {
+			display: block;
+			position: sticky;
+			top: 6rem;
+			max-height: calc(100vh - 8rem);
+			overflow-y: auto;
+		}
+	}
+
+	/* Inline: a native disclosure, keyboard accessible without scripting. */
+	details {
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius-card);
+		background: var(--color-surface);
+		padding: 0.875rem 1.125rem;
+	}
+	summary {
+		cursor: pointer;
+		font-size: var(--text-small);
+		font-weight: 600;
+		color: var(--color-ink);
+		list-style: none;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+	summary::-webkit-details-marker {
+		display: none;
+	}
+	summary::after {
+		content: '';
+		width: 0.5rem;
+		height: 0.5rem;
+		margin-inline-end: 0.25rem;
+		border-inline-end: 1.5px solid currentColor;
+		border-block-end: 1.5px solid currentColor;
+		transform: rotate(45deg);
+		transition: transform 0.15s ease;
+	}
+	details[open] summary::after {
+		transform: rotate(-135deg) translate(-0.125rem, -0.125rem);
+	}
+	details[open] summary {
+		margin-bottom: 0.75rem;
+	}
+	details ol {
+		font-size: var(--text-body);
+	}
+	@media (min-width: 64rem) {
+		.toc-inline {
+			display: none;
+		}
+	}
+</style>

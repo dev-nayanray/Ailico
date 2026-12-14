@@ -1,0 +1,78 @@
+---
+/**
+ * Consent banner. Rendered, and its script included, only when Google Analytics
+ * or AdSense is configured. Without either, this component outputs nothing and
+ * the site sets no storage and loads no third-party script.
+ */
+import { ads, analytics, consentRequired } from '../../config/integrations.ts';
+import consentScript from '../../scripts/consent.js?raw';
+
+const purposes: string[] = [];
+if (analytics.measurementId) {
+	purposes.push('use Google Analytics to understand how the site is used');
+}
+if (ads.publisherId) {
+	purposes.push('show Google AdSense ads');
+}
+const purpose = purposes.join(' and ');
+const config = JSON.stringify({ ga: analytics.measurementId, ads: ads.publisherId });
+---
+
+{
+	consentRequired && (
+		<>
+			<script type="application/json" data-consent-config set:html={config} />
+			<aside class="banner" data-consent-banner hidden aria-label="Privacy preferences">
+				<div class="container-page inner">
+					<p>
+						<strong>Privacy preferences.</strong> With your permission, Ailico would like to {purpose}. You
+						can accept or decline, and change your mind later from the footer. Details are in the
+						<a href="/privacy-policy/">Privacy Policy</a>.
+					</p>
+					<div class="actions">
+						<button type="button" class="btn btn-primary btn-sm" data-consent-accept>Accept</button>
+						<button type="button" class="btn btn-secondary btn-sm" data-consent-decline>Decline</button>
+					</div>
+				</div>
+			</aside>
+			<script is:inline set:html={consentScript} />
+		</>
+	)
+}
+
+<style>
+	.banner {
+		position: fixed;
+		inset-inline: 0;
+		bottom: 0;
+		z-index: 60;
+		background: var(--color-surface);
+		border-top: 1px solid var(--color-line-strong);
+		box-shadow: 0 -12px 32px -16px light-dark(rgba(22, 24, 29, 0.2), rgba(0, 0, 0, 0.6));
+	}
+	.inner {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem 2rem;
+		padding-block: 1rem;
+	}
+	p {
+		max-width: 46rem;
+		font-size: var(--text-small);
+		line-height: 1.55;
+	}
+	strong {
+		font-weight: 600;
+	}
+	a {
+		color: var(--color-link);
+		text-underline-offset: 0.18em;
+	}
+	.actions {
+		display: flex;
+		gap: 0.5rem;
+		flex: 0 0 auto;
+	}
+</style>

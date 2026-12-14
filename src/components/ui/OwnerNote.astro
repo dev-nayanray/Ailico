@@ -1,0 +1,49 @@
+---
+/**
+ * A notice for the site owner, shown on the page until a required fact is filled
+ * in. It is visible in production on purpose, so a page cannot quietly go live
+ * with an invented legal name, address or jurisdiction.
+ */
+interface Props {
+	/** Shown only while the required fact is missing. */
+	missing: boolean;
+}
+
+const { missing } = Astro.props;
+---
+
+{
+	missing && (
+		<aside class="owner-note" role="note" aria-label="Notice for the site owner">
+			<p class="label">Before publishing</p>
+			<div class="body">
+				<slot />
+			</div>
+		</aside>
+	)
+}
+
+<style>
+	.owner-note {
+		margin-block: 1.5rem;
+		padding: 1rem 1.25rem;
+		border: 1px dashed var(--color-caution);
+		border-radius: var(--radius-control);
+		background: var(--color-caution-bg);
+	}
+	.label {
+		font-size: var(--text-meta);
+		font-weight: 600;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--color-caution);
+	}
+	.body {
+		margin-top: 0.375rem;
+		font-size: var(--text-small);
+		line-height: 1.6;
+	}
+	.body :global(p) {
+		margin: 0.375rem 0;
+	}
+</style>

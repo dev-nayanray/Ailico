@@ -1,0 +1,278 @@
+---
+/**
+ * Privacy Policy. The sections about analytics, advertising and forms are
+ * rendered only when those features are actually enabled in the build, so the
+ * policy always describes what the site really does. With nothing configured it
+ * is a short, true statement that the site does not track anyone.
+ */
+import ProseLayout from '../layouts/ProseLayout.astro';
+import OwnerNote from '../components/ui/OwnerNote.astro';
+import { ads, analytics, consentRequired, contactForm, newsletter } from '../config/integrations.ts';
+import { legal, site } from '../config/site.ts';
+import { webpageSchema } from '../utils/schema.ts';
+
+const hasAnalytics = Boolean(analytics.measurementId);
+const hasAds = Boolean(ads.publisherId);
+const hasNewsletter = Boolean(newsletter.formAction);
+const hasContactForm = Boolean(contactForm.formAction);
+const hasForms = hasNewsletter || hasContactForm;
+const hasThirdParty = hasAnalytics || hasAds || hasForms;
+const owner = legal.entityName || 'the owner of this website';
+
+const schema = [webpageSchema(site, `${site.url}/privacy-policy/`, 'Privacy Policy', 'What information Ailico collects, how it is used, and the choices you have.')];
+---
+
+<ProseLayout
+	title="Privacy Policy"
+	description="What information Ailico collects, how cookies and local storage are used, which third parties are involved, and the choices you have."
+	intro={`This page explains what information ${site.name} collects, why, and what you can do about it. The summary below is the whole policy in brief; the rest adds detail.`}
+	crumbs={[{ name: 'Home', href: '/' }, { name: 'Privacy Policy' }]}
+	jsonLd={schema}
+	updated={legal.effectiveDate}
+>
+	<h2>The short version</h2>
+	<ul>
+		<li>{site.name} is a static website. There are no user accounts and it runs no server-side tracking of its own.</li>
+		{!hasAnalytics && <li>We do not use Google Analytics or any other analytics or audience-measurement service.</li>}
+		{!hasAds && <li>We do not show advertising, so no advertising cookies are set.</li>}
+		{!hasForms && <li>We do not operate any forms, so we never ask for your name or email address.</li>}
+		<li>
+			The only things stored in your browser are a theme preference and, where applicable, your privacy choice
+			(see <a href="#local-storage">Local storage</a>). They stay on your device and are never sent to us.
+		</li>
+		<li>Some outbound links are affiliate links. They take you to third-party websites with their own privacy policies.</li>
+	</ul>
+
+	<h2>Who we are</h2>
+	{
+		legal.entityName ? (
+			<p>
+				{site.name} ({site.url}) is owned and operated by <strong>{legal.entityName}</strong>.
+			</p>
+		) : (
+			<>
+				<OwnerNote missing>
+					<p>
+						Add the legal name of the site owner to <code>legal.entityName</code> in{' '}
+						<code>src/config/site.ts</code>.
+					</p>
+				</OwnerNote>
+				<p>
+					{site.name} ({site.url}) is owned and operated by {owner}.
+				</p>
+			</>
+		)
+	}
+
+	<h2>What we collect</h2>
+
+	<h3>Information you give us</h3>
+	{
+		hasForms ? (
+			<>
+				<p>We only receive personal information when you choose to send it:</p>
+				<ul>
+					{hasNewsletter && (
+						<li>
+							<strong>Newsletter.</strong> Your email address, which is used solely to send the newsletter. It
+							is processed by {newsletter.providerName || 'our email provider'} on our behalf.
+						</li>
+					)}
+					{hasContactForm && (
+						<li>
+							<strong>Contact form.</strong> The name, email address and message you type, which are used only to
+							reply. The form is processed by {contactForm.providerName || 'our form provider'}.
+						</li>
+					)}
+				</ul>
+				<p>We do not sell or rent this information, and we do not use it for advertising.</p>
+			</>
+		) : (
+			<p>Nothing. The site has no forms, accounts or sign-in, so there is no way to send us personal information through it.</p>
+		)
+	}
+
+	<h3>Information collected automatically</h3>
+	{
+		hasAnalytics ? (
+			<p>
+				<strong>Analytics.</strong> We use Google Analytics 4 to understand which pages are read and how visitors
+				reach the site. It sets first-party cookies to tell visitors apart and measure visits. Google says IP
+				addresses are not logged by Google Analytics 4 and are only used to derive an approximate location before
+				being discarded. It only loads after you accept, and you can change your choice at any time from
+				“Privacy preferences” in the footer.
+			</p>
+		) : (
+			<p>None. No analytics service runs on this site.</p>
+		)
+	}
+	{
+		hasAds && (
+			<p>
+				<strong>Advertising.</strong> Pages may show ads served by Google AdSense. Google and its partners may use
+				cookies to serve ads based on your earlier visits to this or other websites. You can opt out of
+				personalised advertising at{' '}
+				<a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">
+					Google Ads Settings
+					<span class="sr-only">(opens in a new tab)</span>
+				</a>{' '}
+							<a href="https://youradchoices.com" target="_blank" rel="noopener noreferrer">youradchoices.com</a>.
+			</p>
+		)
+	}
+
+	<h3 id="local-storage">Local storage on your device</h3>
+	<p>
+		Local storage is a small space in your browser. We use it for two things, and nothing else. Clearing your
+		browser's site data removes both.
+	</p>
+	<ul>
+		<li><strong>Theme.</strong> Remembers whether you chose the light or dark theme.</li>
+		{
+			consentRequired && (
+				<li>
+					<strong>Privacy choice.</strong> Remembers whether you accepted or declined analytics and advertising, so
+					we do not ask on every page.
+				</li>
+			)
+		}
+	</ul>
+	<p>These preferences are not used for tracking and are never transmitted to us or to anyone else.</p>
+
+	<h2>Cookies</h2>
+	{
+		hasThirdParty ? (
+			<p>
+				{site.name} itself sets no cookies. Third-party services described above may set cookies and similar
+				technologies, and only where you have accepted or where the law allows. The table below lists who is
+				involved.
+			</p>
+		) : (
+			<p>This website sets no cookies of any kind.</p>
+		)
+	}
+
+	{
+		hasThirdParty && (
+			<>
+				<h2>Third-party services</h2>
+				<div class="table-scroll" role="region" aria-label="Third-party services" tabindex="0">
+					<table>
+						<caption>Services that may process data when you use this site</caption>
+						<thead>
+							<tr>
+								<th scope="col">Service</th>
+								<th scope="col">Purpose</th>
+								<th scope="col">Privacy policy</th>
+							</tr>
+						</thead>
+						<tbody>
+							{hasAnalytics && (
+								<tr>
+									<th scope="row">Google Analytics 4</th>
+									<td>Audience measurement</td>
+									<td>
+										<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
+											policies.google.com/privacy
+										</a>
+									</td>
+								</tr>
+							)}
+							{hasAds && (
+								<tr>
+									<th scope="row">Google AdSense</th>
+									<td>Advertising</td>
+									<td>
+										<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
+											policies.google.com/privacy
+										</a>
+									</td>
+								</tr>
+							)}
+							{hasNewsletter && (
+								<tr>
+									<th scope="row">{newsletter.providerName || 'Email provider'}</th>
+									<td>Sending the newsletter</td>
+									<td>
+										<a href={new URL(newsletter.formAction).origin} target="_blank" rel="noopener noreferrer">
+											{new URL(newsletter.formAction).hostname}
+										</a>
+									</td>
+								</tr>
+							)}
+							{hasContactForm && (
+								<tr>
+									<th scope="row">{contactForm.providerName || 'Form provider'}</th>
+									<td>Delivering contact-form messages</td>
+									<td>
+										<a href={new URL(contactForm.formAction).origin} target="_blank" rel="noopener noreferrer">
+											{new URL(contactForm.formAction).hostname}
+										</a>
+									</td>
+								</tr>
+							)}
+						</tbody>
+					</table>
+				</div>
+			</>
+		)
+	}
+
+	<h2>Affiliate links</h2>
+	<p>
+		Some links to other websites are affiliate links, which means we may earn a commission if you buy something there.
+		The link itself does not give us any information about you. The destination website has its own privacy policy.
+		See the <a href="/affiliate-disclosure/">Affiliate Disclosure</a>.
+	</p>
+
+	<h2>Your choices and rights</h2>
+	<p>
+		Depending on where you live, you may have rights over personal information, such as to access, correct, delete or
+		export it, to object to its use, or to withdraw consent. Because we collect so little, most of these rights apply
+		to little or nothing, but we will honour every request that applies.
+	</p>
+	{
+		legal.contactEmail ? (
+			<p>
+				To exercise a right or ask a question about privacy, email{' '}
+				<a href={`mailto:${legal.contactEmail}`}>{legal.contactEmail}</a>.
+			</p>
+		) : (
+			<OwnerNote missing>
+				<p>
+					Add a working address for privacy requests to <code>legal.contactEmail</code> in{' '}
+					<code>src/config/site.ts</code>.
+				</p>
+			</OwnerNote>
+		)
+	}
+	<p>
+		You can also control cookies and similar technologies through your browser settings, and stop personalised
+		advertising through the links above. Blocking them does not affect reading the site.
+	</p>
+
+	<h2>Children</h2>
+	<p>{site.name} is a general-audience publication. It is not directed at children and does not knowingly collect information from anyone under 16.</p>
+
+	<h2>Changes to this policy</h2>
+	<p>
+		If we add a feature that changes what is collected, this policy will be updated first and the date at the top
+		will change.
+	</p>
+
+	<h2>Contact</h2>
+	<p>Privacy questions can be sent through the <a href="/contact/">contact page</a>.</p>
+</ProseLayout>
+
+<style>
+	:global(.table-scroll) {
+		margin-block: 1.25rem;
+	}
+	:global(code) {
+		font-size: 0.9em;
+		background: var(--color-code-bg);
+		border: 1px solid var(--color-line);
+		border-radius: 6px;
+		padding: 0.1em 0.4em;
+	}
+</style>

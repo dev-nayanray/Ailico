@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <rect width="1600" height="900" fill="#F4F1EA"/>
+  <!-- browser frame -->
+  <rect x="250" y="170" width="1100" height="560" rx="40" fill="#0E2342"/>
+  <circle cx="320" cy="230" r="14" fill="#F4F1EA"/>
+  <circle cx="365" cy="230" r="14" fill="#F4F1EA"/>
+  <circle cx="410" cy="230" r="14" fill="#CDF46D"/>
+  <!-- plugin blocks -->
+  <rect x="320" y="300" width="300" height="170" rx="28" fill="#CDF46D"/>
+  <rect x="650" y="300" width="300" height="170" rx="28" fill="#F4F1EA"/>
+  <rect x="980" y="300" width="300" height="170" rx="28" fill="#2F5D9E"/>
+  <rect x="320" y="500" width="300" height="170" rx="28" fill="#2F5D9E"/>
+  <rect x="650" y="500" width="300" height="170" rx="28" fill="#CDF46D"/>
+  <!-- empty slot, dashed: the one you add next -->
+  <rect x="980" y="500" width="300" height="170" rx="28" fill="none" stroke="#F4F1EA" stroke-width="8" stroke-dasharray="22 18"/>
+  <path d="M1130 545 V625 M1090 585 H1170" stroke="#F4F1EA" stroke-width="16" stroke-linecap="round"/>
+</svg>

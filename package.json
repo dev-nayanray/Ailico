@@ -1,0 +1,41 @@
+{
+  "name": "ailico",
+  "version": "0.1.0",
+  "description": "Ailico — AI. Software. Smarter Work. An editorial platform for AI tools, software reviews and practical guides.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0",
+    "npm": ">=9.6.5"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "prebuild": "node scripts/generate-og.mjs",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "node --test --experimental-strip-types \"tests/**/*.test.ts\"",
+    "verify": "node scripts/verify-dist.mjs",
+    "audit": "node scripts/audit-content.mjs",
+    "assets:og": "node scripts/generate-og.mjs",
+    "links": "node scripts/check-external-links.mjs",
+    "ci": "npm run check && npm test && npm run build && npm run verify",
+    "article:generate": "node scripts/automation/generate-daily-article.mjs",
+    "article:dry-run": "node scripts/automation/generate-daily-article.mjs --dry-run"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "8.0.3",
+    "@astrojs/rss": "4.0.20",
+    "@astrojs/sitemap": "3.7.4",
+    "@tailwindcss/vite": "4.3.5",
+    "astro": "7.3.8",
+    "tailwindcss": "4.3.5"
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "1.20.0",
+    "@astrojs/check": "0.9.12",
+    "@types/node": "22.20.8",
+    "sharp": "0.35.6",
+    "typescript": "6.0.3"
+  }
+}

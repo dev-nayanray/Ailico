@@ -1,0 +1,41 @@
+{
+	"name": "Claude",
+	"tagline": "An AI assistant focused on careful writing, analysis and long documents.",
+	"description": "Claude is Anthropic’s AI assistant. It handles conversational questions, long-form writing, analysis of long documents and coding, and is offered as a web app with desktop and mobile apps, plus an API for developers.",
+	"category": "ai-assistants",
+	"website": "https://claude.ai/",
+	"vendor": "Anthropic",
+	"pricing": {
+		"model": "freemium",
+		"freePlan": true,
+		"summary": "A free plan is open to everyone. Paid individual plans raise usage limits and add more of Claude’s capabilities; Team and Enterprise plans exist for organisations."
+	},
+	"features": [
+		"Analysis and summarising of long documents",
+		"Drafting and editing long-form writing",
+		"Coding and code-review assistance",
+		"Projects for organising work by topic"
+	],
+	"useCases": [
+		"Analysing reports and briefs",
+		"Writing articles and reports",
+		"Reviewing code",
+		"Synthesising research"
+	],
+	"platforms": [
+		"web",
+		"windows",
+		"macos",
+		"ios",
+		"android"
+	],
+	"disclosure": "none",
+	"verifiedStatus": "verified",
+	"lastVerified": "2026-12-14",
+	"verificationNotes": "Official website and the presence or absence of a free plan were checked against the vendor’s pricing page on 14 Dec 2026. Feature lists come from public product material and were not individually tested.",
+	"editorialNotes": "Claude is the assistant most often chosen for longer, more structured writing and for working through lengthy source material. If your work involves reports, briefs or documents that run to dozens of pages, it is the one most worth comparing with ChatGPT. This listing describes publicly documented capabilities; we have not published hands-on benchmark results.",
+	"alternatives": [
+		"chatgpt",
+		"gemini"
+	]
+}

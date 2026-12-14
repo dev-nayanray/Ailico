@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <rect width="1600" height="900" fill="#F4F1EA"/>
+  <!-- bars: competition per keyword, one low bar highlighted -->
+  <rect x="230" y="270" width="120" height="460" rx="24" fill="#0E2342"/>
+  <rect x="390" y="350" width="120" height="380" rx="24" fill="#0E2342"/>
+  <rect x="550" y="590" width="120" height="140" rx="24" fill="#CDF46D"/>
+  <rect x="710" y="300" width="120" height="430" rx="24" fill="#0E2342"/>
+  <rect x="870" y="420" width="120" height="310" rx="24" fill="#2F5D9E"/>
+  <!-- magnifier over the low bar -->
+  <circle cx="1170" cy="380" r="170" fill="none" stroke="#0E2342" stroke-width="44"/>
+  <circle cx="1170" cy="380" r="70" fill="#CDF46D"/>
+  <path d="M1290 500 L1400 640" stroke="#0E2342" stroke-width="56" stroke-linecap="round"/>
+</svg>

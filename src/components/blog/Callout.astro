@@ -1,0 +1,77 @@
+---
+/**
+ * Callout box for notes, tips and caveats. The label is always text, so the kind
+ * of callout is not conveyed by color alone.
+ */
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+	variant?: 'note' | 'tip' | 'warning';
+	title?: string;
+	class?: string;
+}
+
+const { variant = 'note', title, class: className } = Astro.props;
+
+const defaults: Record<'note' | 'tip' | 'warning', string> = {
+	note: 'Worth knowing',
+	tip: 'Practical tip',
+	warning: 'Check before you rely on this',
+};
+const label = title ?? defaults[variant];
+const id = `callout-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<aside class:list={['callout', variant, className]} role="note" aria-labelledby={id}>
+	<p class="label" id={id}>
+		<Icon name={variant === 'warning' ? 'info' : variant === 'tip' ? 'check' : 'info'} size={16} />
+		{label}
+	</p>
+	<div class="body">
+		<slot />
+	</div>
+</aside>
+
+<style>
+	.callout {
+		margin-block: 1.75rem;
+		padding: 1rem 1.25rem 1.125rem;
+		border: 1px solid var(--color-line);
+		border-inline-start: 3px solid var(--color-accent);
+		border-radius: 0 var(--radius-control) var(--radius-control) 0;
+		background: var(--color-surface);
+	}
+	.label {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-size: var(--text-meta);
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+	}
+	.body {
+		margin-top: 0.5rem;
+		font-size: var(--text-small);
+		line-height: 1.65;
+	}
+	.body :global(p) {
+		margin: 0.5rem 0;
+	}
+	.body > :global(:first-child) {
+		margin-top: 0;
+	}
+	.body > :global(:last-child) {
+		margin-bottom: 0;
+	}
+	.tip {
+		border-inline-start-color: var(--color-highlight);
+	}
+	.warning {
+		border-inline-start-color: var(--color-caution);
+		background: var(--color-caution-bg);
+	}
+	.warning .label {
+		color: var(--color-caution);
+	}
+</style>

@@ -1,0 +1,132 @@
+---
+/**
+ * About page: what the site is, how it is produced, who writes it, and how to
+ * follow it. Authors and categories come from the content collections.
+ */
+import ProseLayout from '../layouts/ProseLayout.astro';
+import Icon from '../components/ui/Icon.astro';
+import { getAuthors, getCategories, getPublishedPosts } from '../utils/content.ts';
+import { countByKey } from '../utils/posts.ts';
+import { organizationSchema, webpageSchema } from '../utils/schema.ts';
+import { site } from '../config/site.ts';
+
+const [authors, categories, posts] = await Promise.all([getAuthors(), getCategories(), getPublishedPosts()]);
+const postsPerCategory = countByKey(posts, (post) => post.data.category.id);
+const listedCategories = categories.filter((category) => (postsPerCategory.get(category.id) ?? 0) > 0);
+
+const schema = [
+	{ ...webpageSchema(site, `${site.url}/about/`, 'About Ailico', 'What Ailico is, how its articles and tool listings are produced, and who writes them.'), '@type': 'AboutPage' },
+	organizationSchema(site),
+];
+---
+
+<ProseLayout
+	title="About Ailico"
+	description="What Ailico is, how its articles and AI tool listings are produced, the standards behind them, and who writes them."
+	intro={`${site.name} is a publication about AI tools, software and better ways of working. The tagline is the whole idea: ${site.tagline}`}
+	crumbs={[{ name: 'Home', href: '/' }, { name: 'About' }]}
+	jsonLd={schema}
+>
+	<h2>What we publish</h2>
+	<p>
+		Ailico writes for people who use software to get real work done: freelancers, developers, students, content
+		creators and small teams. The focus is on decisions that are
+		<em>actually</em> confusing or expensive to get wrong, and on explaining them plainly.
+	</p>
+	<ul>
+		{
+			listedCategories.map((category) => (
+				<li>
+					<a href={`/category/${category.id}/`}>
+						<strong>{category.data.name}</strong>
+					</a>{' '}
+					— {category.data.description}
+				</li>
+			))
+		}
+		<li><a href="/tools/"><strong>AI tool directory</strong></a> — a curated set of tools with what each is for, how it is priced, and when the listing was last checked.</li>
+	</ul>
+
+	<h2 id="standards">How we work</h2>
+	<p>These are the rules Ailico holds itself to. If an article falls short, <a href="/contact/">tell us</a>.</p>
+	<ol>
+		<li>
+			<strong>Start with the task, not the tool.</strong> Every guide begins with the job you are trying to do.
+			Tools are a means, and the right one depends on the work in front of you.
+		</li>
+		<li>
+			<strong>Be plain about what has and has not been tried.</strong> When an article says something was tested,
+			it was tested. When it draws on documentation, pricing pages and other public sources, it says so. We do not
+			describe first-hand experience we do not have.
+		</li>
+		<li>
+			<strong>Prices and plans change, so we date what we know.</strong> Exact prices are not listed unless they
+			were checked on the day of publishing. Each tool listing shows when it was last verified against the
+			official site, and says so clearly when it has not been checked recently.
+		</li>
+		<li>
+			<strong>Recommendations are not for sale.</strong> Some links are affiliate links, which can earn a
+			commission. They are always labelled at the link itself and never decide what we cover, what we leave out, or
+			what we say. See the <a href="/affiliate-disclosure/">Affiliate Disclosure</a>.
+		</li>
+		<li>
+			<strong>No invented numbers.</strong> No made-up ratings, reader counts, testimonials or statistics. Where a
+			claim still needs a source, it is marked as needing verification rather than presented as fact.
+		</li>
+		<li>
+			<strong>Corrections are welcome.</strong> If something is wrong or out of date, say so and it will be fixed
+			and noted.
+		</li>
+	</ol>
+
+	<h2 id="editors">The editorial desk</h2>
+	<p>Articles are published under the bylines below.</p>
+	{
+		authors.map((author) => (
+			<div class="author" id={`author-${author.id}`}>
+				<h3>{author.data.name}</h3>
+				{author.data.role && <p class="role">{author.data.role}</p>}
+				<p>{author.data.bio}</p>
+				{author.data.url && (
+					<p>
+						<a href={author.data.url} target="_blank" rel="noopener noreferrer">
+							Website
+							<span class="sr-only"> (opens in a new tab)</span>
+						</a>
+					</p>
+				)}
+			</div>
+		))
+	}
+
+	<h2 id="rss">Following along with RSS</h2>
+	<p>
+		RSS is a simple, open way to follow websites without an algorithm or an email address. A feed reader checks the
+		sites you choose and shows you what is new. Add <a href="/rss.xml">ailico.top/rss.xml</a> to a reader such as
+		NetNewsWire, Feedly or Inoreader, and new Ailico articles will appear alongside the other sites you follow.
+	</p>
+	<p>
+		<a class="btn btn-secondary" href="/rss.xml">
+			<Icon name="rss" size={18} />
+			Open the feed
+		</a>
+	</p>
+
+	<h2>Get in touch</h2>
+	<p>
+		Questions, corrections and story ideas are always welcome. See the <a href="/contact/">contact page</a>.
+	</p>
+</ProseLayout>
+
+<style>
+	.author {
+		margin-top: 1.5rem;
+		padding-left: 1.25rem;
+		border-left: 3px solid var(--color-highlight);
+	}
+	.role {
+		margin-top: -0.5rem;
+		font-size: var(--text-meta);
+		color: var(--color-ink-faint);
+	}
+</style>

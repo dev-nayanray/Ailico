@@ -1,0 +1,66 @@
+---
+/**
+ * A titled grid of related articles. Not rendered when the list is empty.
+ */
+import ArticleCard from './ArticleCard.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import type { CardItem } from '../../utils/content.ts';
+
+interface Props {
+	items: readonly CardItem[];
+	title?: string;
+	eyebrow?: string;
+	variant?: 'grid' | 'row' | 'text';
+	columns?: 3 | 4;
+}
+
+const {
+	items,
+	title = 'Related articles',
+	eyebrow,
+	variant = 'grid',
+	columns = 3,
+} = Astro.props;
+---
+
+{
+	items.length > 0 && (
+		<section class:list={['related', `cols-${columns}`]} aria-labelledby="related-title">
+			<SectionHeader id="related-title" eyebrow={eyebrow} title={title} />
+			<div class="grid">
+				{items.map((item) => (
+					<ArticleCard
+						post={item.post}
+						categoryName={item.categoryName}
+						categoryHref={item.categoryHref}
+						variant={variant}
+						headingLevel={3}
+					/>
+				))}
+			</div>
+		</section>
+	)
+}
+
+<style>
+	.related {
+		margin-top: 4rem;
+	}
+	.grid {
+		display: grid;
+		gap: 1.5rem;
+	}
+	.cols-3 .grid {
+		grid-template-columns: 1fr;
+	}
+	@media (min-width: 48rem) {
+		.cols-3 .grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@media (min-width: 80rem) {
+		.cols-3 .grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+</style>

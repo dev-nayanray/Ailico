@@ -1,0 +1,38 @@
+{
+	"name": "Descript",
+	"tagline": "Edit audio and video by editing the transcript.",
+	"description": "Descript is an audio and video editor built around a transcript: deleting words in the transcript cuts the matching footage or audio. It adds automatic transcription, screen recording, filler-word removal, audio cleanup and an AI voice feature.",
+	"category": "ai-video-audio",
+	"website": "https://www.descript.com/",
+	"vendor": "Descript",
+	"pricing": {
+		"model": "freemium",
+		"freePlan": true,
+		"summary": "A free plan includes what you need to record, edit and mix audio and video. Paid plans (Hobbyist, Creator, Business) add transcription hours and AI features."
+	},
+	"features": [
+		"Transcript-based editing",
+		"Automatic transcription",
+		"Filler-word removal",
+		"Audio cleanup",
+		"Screen recording"
+	],
+	"useCases": [
+		"Editing podcasts",
+		"Cutting talking-head video",
+		"Screen-recorded tutorials",
+		"Cleaning up interview audio"
+	],
+	"platforms": [
+		"web",
+		"windows",
+		"macos",
+		"ios"
+	],
+	"disclosure": "none",
+	"verifiedStatus": "verified",
+	"lastVerified": "2026-12-14",
+	"verificationNotes": "Official website and the presence or absence of a free plan were checked against the vendor’s pricing page on 14 Dec 2026. Feature lists come from public product material and were not individually tested.",
+	"editorialNotes": "Descript changes the mental model of editing: you cut video the way you edit a text document. For podcasters, course creators and anyone producing talking-head video, that removes most of the tedium, and the free plan is enough to learn the workflow before paying.",
+	"alternatives": []
+}

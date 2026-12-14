@@ -1,0 +1,126 @@
+---
+/**
+ * Heading block that opens a page section: small eyebrow label, display title,
+ * optional description and an optional "view all" link.
+ */
+import Icon from './Icon.astro';
+import { ensureTrailingSlash } from '../../utils/url.ts';
+
+interface Props {
+	eyebrow?: string;
+	title: string;
+	description?: string;
+	/** Heading level. Use the level that fits the page outline. */
+	as?: 'h1' | 'h2' | 'h3';
+	/** Sets the id on the heading, for aria-labelledby on the enclosing section. */
+	id?: string;
+	href?: string;
+	linkLabel?: string;
+	/** Light-on-dark styling for the navy band. */
+	onDark?: boolean;
+	class?: string;
+}
+
+const {
+	eyebrow,
+	title,
+	description,
+	as: Tag = 'h2',
+	id,
+	href,
+	linkLabel = 'View all',
+	onDark = false,
+	class: className,
+} = Astro.props;
+---
+
+<div class:list={['section-header', className, { 'on-dark': onDark, 'with-link': Boolean(href) }]}>
+	{eyebrow && <span class="eyebrow">{eyebrow}</span>}
+	<Tag class="title" id={id}>
+		{title}
+	</Tag>
+	{description && <p class="description">{description}</p>}
+	{
+		href && (
+			<a class="more" href={ensureTrailingSlash(href)}>
+				{linkLabel}
+				<Icon name="arrow-right" size={18} />
+			</a>
+		)
+	}
+</div>
+
+<style>
+	.section-header {
+		display: grid;
+		gap: 0.75rem;
+		justify-items: start;
+		margin-bottom: 2.5rem;
+	}
+	.title {
+		font-family: var(--font-display);
+		font-weight: 500;
+		font-size: var(--text-h2);
+		line-height: var(--text-h2--line-height);
+		letter-spacing: var(--text-h2--letter-spacing);
+		color: var(--color-ink);
+	}
+	.description {
+		max-width: 38rem;
+		font-size: var(--text-small);
+		line-height: 1.6;
+		color: var(--color-ink-muted);
+	}
+	/* With a link, the description and the link share one row on wider screens. */
+	@media (min-width: 48rem) {
+		.with-link {
+			grid-template-columns: minmax(0, 1fr) auto;
+			align-items: end;
+			column-gap: 2rem;
+		}
+		.with-link > .title {
+			grid-column: 1 / -1;
+		}
+		.with-link > .eyebrow {
+			grid-column: 1 / -1;
+		}
+		.with-link > .description {
+			grid-column: 1;
+		}
+		.with-link > .more {
+			grid-column: 2;
+			grid-row: 3;
+			justify-self: end;
+			margin: 0;
+		}
+	}
+	.more {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.375rem;
+		margin-top: 0.25rem;
+		color: var(--color-ink);
+		text-decoration: none;
+		font-size: var(--text-small);
+		font-weight: 600;
+		transition: gap 0.15s ease, color 0.15s ease;
+	}
+	.more:hover {
+		gap: 0.625rem;
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+	/* On the navy band. */
+	.on-dark .title {
+		color: var(--color-dark-fg);
+	}
+	.on-dark .eyebrow {
+		color: var(--color-dark-fg-muted);
+	}
+	.on-dark .description {
+		color: var(--color-dark-fg-muted);
+	}
+	.on-dark .more {
+		color: var(--color-dark-fg);
+	}
+</style>

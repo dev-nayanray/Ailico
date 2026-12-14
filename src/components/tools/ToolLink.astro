@@ -1,0 +1,75 @@
+---
+/**
+ * Outbound link to a tool, driven by its directory entry. The affiliate URL is
+ * used only if two things are true: the tool record has one, and the author
+ * passes `affiliate` for this specific placement.
+ */
+import Icon from '../ui/Icon.astro';
+import { getEntry } from 'astro:content';
+import { isAffiliate, outboundRel, resolveOutboundUrl, type AffiliateConfig } from '../../utils/affiliate.ts';
+import { toolPath } from '../../utils/url.ts';
+
+interface Props {
+	/** Tool id, i.e. the file name in src/content/tools. */
+	slug: string;
+	/** Opt in to the tool's affiliate URL for this placement. */
+	affiliate?: boolean;
+	/** Link to Ailico's own listing instead of the vendor's site. */
+	toListing?: boolean;
+	class?: string;
+}
+
+const { slug, affiliate: useAffiliate = false, toListing = false, class: className } = Astro.props;
+
+const tool = await getEntry('tools', slug);
+if (!tool) {
+	// Fails the build with a clear message instead of silently rendering a dead link.
+	throw new Error(`ToolLink: there is no tool named "${slug}" in src/content/tools.`);
+}
+
+const affiliate: AffiliateConfig | undefined = useAffiliate ? tool.data.affiliate : undefined;
+const isSponsored = isAffiliate(affiliate);
+const href = toListing ? toolPath(tool.id) : resolveOutboundUrl(tool.data.website, affiliate);
+const isExternal = !toListing;
+---
+
+<a
+	class:list={['tool-link', className]}
+	href={href}
+	target={isExternal ? '_blank' : undefined}
+	rel={isExternal ? outboundRel(affiliate) : undefined}
+>
+	<slot />
+	{
+		isExternal && (
+			<>
+				<Icon name="external" size={14} class="external" />
+				<span class="sr-only">: {tool.data.name} website (opens in a new tab)</span>
+			</>
+		)
+	}
+	{isSponsored && <span class="tag">Affiliate link</span>}
+</a>
+
+<style>
+	.external {
+		display: inline-block;
+		margin-inline-start: 0.2em;
+		vertical-align: -0.12em;
+		color: var(--color-ink-faint);
+	}
+	.tag {
+		display: inline-flex;
+		align-items: center;
+		margin-inline-start: 0.4em;
+		padding: 0 0.5rem;
+		border: 1px solid var(--color-line-strong);
+		border-radius: 999px;
+		color: var(--color-ink-muted);
+		font-size: 0.6875rem;
+		font-weight: 500;
+		line-height: 1.5;
+		vertical-align: 0.12em;
+		white-space: nowrap;
+	}
+</style>

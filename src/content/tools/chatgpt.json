@@ -1,0 +1,42 @@
+{
+	"name": "ChatGPT",
+	"tagline": "A general-purpose AI assistant for drafting, brainstorming, analysis and coding.",
+	"description": "ChatGPT is OpenAI’s conversational AI assistant. It answers questions, drafts and edits text, summarises documents, explains concepts and helps with code, and can work with images and uploaded files depending on the plan. People use it as an all-round helper across writing, research, learning and software work.",
+	"category": "ai-assistants",
+	"website": "https://chatgpt.com/",
+	"vendor": "OpenAI",
+	"pricing": {
+		"model": "freemium",
+		"freePlan": true,
+		"summary": "A free plan is open to everyone. Paid individual plans (Go, Plus, Pro) raise usage limits and add more capable models; Business and Enterprise plans exist for teams."
+	},
+	"features": [
+		"Conversational drafting, rewriting and editing",
+		"Summarising and explaining long documents",
+		"Coding help and debugging",
+		"Custom chatbots for specific tasks"
+	],
+	"useCases": [
+		"Drafting emails and proposals",
+		"Learning new topics",
+		"Summarising research",
+		"Brainstorming ideas"
+	],
+	"platforms": [
+		"web",
+		"windows",
+		"macos",
+		"ios",
+		"android"
+	],
+	"disclosure": "none",
+	"verifiedStatus": "verified",
+	"lastVerified": "2026-12-14",
+	"verificationNotes": "Official website and the presence or absence of a free plan were checked against the vendor’s pricing page on 14 Dec 2026. Feature lists come from public product material and were not individually tested.",
+	"editorialNotes": "ChatGPT is listed as the default general-purpose assistant: the one most people try first and the yardstick other assistants are compared with. It suits freelancers and small teams that want a single tool for a wide mix of writing, analysis and brainstorming, and its free plan is enough to find out whether it fits your work. We have not published hands-on benchmark results; see the ChatGPT vs Claude vs Gemini guide for a structured way to choose between them.",
+	"alternatives": [
+		"claude",
+		"gemini",
+		"perplexity"
+	]
+}

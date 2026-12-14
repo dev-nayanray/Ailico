@@ -1,0 +1,40 @@
+{
+	"name": "Notion",
+	"tagline": "A flexible workspace for notes, docs, wikis and light project management.",
+	"description": "Notion is an all-in-one workspace for notes, documents, databases and project tracking. Pages mix text, tables, boards and databases. Notion AI is a paid add-on that adds writing help, summarising and question-answering across a workspace.",
+	"category": "automation",
+	"website": "https://www.notion.com/",
+	"vendor": "Notion",
+	"pricing": {
+		"model": "freemium",
+		"freePlan": true,
+		"summary": "A free plan covers personal use. Paid plans (Plus, Business, Enterprise) add team features. Notion AI is billed separately; the free plan only includes a trial of it."
+	},
+	"features": [
+		"Pages with databases, boards and calendars",
+		"Wiki and documentation structure",
+		"Templates and shared workspaces",
+		"Notion AI writing help (paid add-on)"
+	],
+	"useCases": [
+		"Company wiki",
+		"Project tracking",
+		"Meeting notes",
+		"Personal knowledge base"
+	],
+	"platforms": [
+		"web",
+		"windows",
+		"macos",
+		"ios",
+		"android"
+	],
+	"disclosure": "none",
+	"verifiedStatus": "verified",
+	"lastVerified": "2026-12-14",
+	"verificationNotes": "Official website and the presence or absence of a free plan were checked against the vendor’s pricing page on 14 Dec 2026. Feature lists come from public product material and were not individually tested.",
+	"editorialNotes": "Notion is the place where everything else gets organised. It is deliberately general, part document editor and part database, which makes it powerful and easy to over-engineer; start with one workspace and a few templates rather than a grand system. Its AI features are a paid add-on, not part of the free plan.",
+	"alternatives": [
+		"zapier"
+	]
+}

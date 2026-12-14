@@ -1,0 +1,114 @@
+---
+/**
+ * Affiliate Disclosure. The "current status" figures are counted from the content
+ * at build time, so this page states the real situation: with no affiliate URLs
+ * configured it says plainly that the site uses none.
+ */
+import ProseLayout from '../layouts/ProseLayout.astro';
+import AffiliateLink from '../components/monetization/AffiliateLink.astro';
+import { getPublishedPosts, getPublishedTools } from '../utils/content.ts';
+import { isAffiliate } from '../utils/affiliate.ts';
+import { formatDate } from '../utils/dates.ts';
+import { webpageSchema } from '../utils/schema.ts';
+import { legal, site } from '../config/site.ts';
+
+const [posts, tools] = await Promise.all([getPublishedPosts(), getPublishedTools()]);
+const affiliateTools = tools.filter((tool) => isAffiliate(tool.data.affiliate));
+const affiliatePosts = posts.filter((post) => post.data.affiliateDisclosure);
+const usesAffiliateLinks = affiliateTools.length > 0 || affiliatePosts.length > 0;
+const reviewed = formatDate(new Date());
+
+const schema = [
+	webpageSchema(site, `${site.url}/affiliate-disclosure/`, 'Affiliate Disclosure', 'How Ailico uses affiliate links and what they do and do not affect.'),
+];
+---
+
+<ProseLayout
+	title="Affiliate Disclosure"
+	description="How Ailico uses affiliate links, how to recognise one, and what affiliate commissions do and do not affect."
+	intro="In short: some links on this site may earn us a commission. They are always labelled, and they never decide what we recommend."
+	crumbs={[{ name: 'Home', href: '/' }, { name: 'Affiliate Disclosure' }]}
+	jsonLd={schema}
+	updated={legal.effectiveDate}
+>
+	<h2>What an affiliate link is</h2>
+	<p>
+		An affiliate link is a normal link to a product's website with a tag that tells the seller the visitor came from{' '}
+		{site.name}. If you go on to buy something, the seller may pay us a small commission. It is a way to support free
+		content without charging readers.
+	</p>
+
+	<h2>How to recognise one</h2>
+	<p>
+		Every affiliate link on this site carries a visible <strong>“Affiliate link”</strong> tag right next to it, and pages
+		that contain one show a disclosure near the top. The link's HTML also marks it as sponsored for search engines.
+		Here is what the tag looks like:
+	</p>
+	<p class="example">
+		<AffiliateLink
+			href="https://example.com"
+			affiliateUrl="https://example.com/?ref=example"
+			affiliateNetwork="Example network"
+		>
+			A product we recommend
+		</AffiliateLink>
+		<span class="sr-only">(this is an illustration; example.com is not a real product)</span>
+	</p>
+
+	<h2>What commissions do not change</h2>
+	<ul>
+		<li>
+			<strong>The price you pay.</strong> Using an affiliate link does not change what a product costs. The commission
+			comes out of the seller's margin.
+		</li>
+		<li>
+			<strong>What we cover.</strong> Topics are chosen because they are useful to readers, not because a commission
+			exists. Many recommended tools pay nothing at all.
+		</li>
+		<li>
+			<strong>What we say.</strong> Pros and cons are written the same way whether or not an affiliate program exists.
+			If a tool is not the right choice for a situation, we say so.
+		</li>
+	</ul>
+
+	<h2>Current status</h2>
+	{
+		usesAffiliateLinks ? (
+			<>
+				<p>
+					As of {reviewed}, {affiliateTools.length} of the {tools.length} tool listings in the{' '}
+					<a href="/tools/">directory</a> link out through an affiliate program, and {affiliatePosts.length}{' '}
+					{affiliatePosts.length === 1 ? 'article contains' : 'articles contain'} affiliate links.
+				</p>
+				{
+					affiliateTools.length > 0 && (
+						<ul>
+							{affiliateTools.map((tool) => (
+								<li>
+									<a href={`/tools/${tool.id}/`}>{tool.data.name}</a>
+									{tool.data.affiliate?.network ? ` (${tool.data.affiliate.network})` : ''}
+								</li>
+							))}
+						</ul>
+					)
+				}
+			</>
+		) : (
+			<p>
+				As of {reviewed}, {site.name} does <strong>not</strong> use any affiliate links. No affiliate programs have
+				been joined and no affiliate IDs are configured. This page will be updated before that changes.
+			</p>
+		)
+	}
+
+	<h2>Questions</h2>
+	<p>If anything here is unclear, <a href="/contact/">get in touch</a>.</p>
+</ProseLayout>
+
+<style>
+	.example {
+		padding: 0.75rem 1rem;
+		border: 1px dashed var(--color-line-strong);
+		border-radius: var(--radius-control);
+	}
+</style>

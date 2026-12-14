@@ -1,0 +1,37 @@
+{
+	"name": "Copy.ai",
+	"tagline": "AI writing for sales and marketing copy, from emails to blog outlines.",
+	"description": "Copy.ai generates marketing copy such as product descriptions, social posts, email sequences, blog outlines and sales outreach. It offers templates by content type and a free-form editor for longer drafts.",
+	"category": "ai-writing",
+	"website": "https://www.copy.ai/",
+	"vendor": "Copy.ai",
+	"pricing": {
+		"model": "free-trial",
+		"freePlan": false,
+		"summary": "No free plan is listed. The pricing page offers a free trial, with paid plans starting at Chat for small teams and scaling up through Growth, Expansion and Enterprise."
+	},
+	"features": [
+		"Templates by content type",
+		"Guided workflow for blog posts",
+		"Sales outreach generators",
+		"Reusable prompt templates"
+	],
+	"useCases": [
+		"Product descriptions",
+		"Outreach emails",
+		"Social captions",
+		"Blog outlines"
+	],
+	"platforms": [
+		"web"
+	],
+	"disclosure": "none",
+	"verifiedStatus": "verified",
+	"lastVerified": "2026-12-14",
+	"verificationNotes": "Official website and the presence or absence of a free plan were checked against the vendor’s pricing page on 14 Dec 2026. Feature lists come from public product material and were not individually tested.",
+	"editorialNotes": "Copy.ai is aimed at sales and marketing teams that need short copy in volume: product pages, outreach emails and social posts. Note that, as of December 2026, its pricing page does not list a free plan, only a trial, so budget for a subscription before building a workflow around it.",
+	"alternatives": [
+		"jasper",
+		"chatgpt"
+	]
+}

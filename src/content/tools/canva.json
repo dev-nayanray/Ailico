@@ -1,0 +1,40 @@
+{
+	"name": "Canva",
+	"tagline": "Browser-based design with templates, stock assets and AI image tools.",
+	"description": "Canva is a web-based design tool for graphics, presentations, social media posts, documents and short videos. It includes templates, stock photos and fonts, real-time collaboration, and a set of AI features for generating and editing images and text.",
+	"category": "ai-image-design",
+	"website": "https://www.canva.com/",
+	"vendor": "Canva",
+	"pricing": {
+		"model": "freemium",
+		"freePlan": true,
+		"summary": "Canva Free is available to anyone and includes the drag-and-drop editor and a large template library. Paid plans (Pro, Business) add premium tools and assets."
+	},
+	"features": [
+		"Templates for social, print and presentations",
+		"Drag-and-drop editor with stock assets",
+		"Real-time collaboration",
+		"AI image generation and editing"
+	],
+	"useCases": [
+		"Social media graphics",
+		"Presentations",
+		"Simple brand assets",
+		"Marketing flyers"
+	],
+	"platforms": [
+		"web",
+		"windows",
+		"macos",
+		"ios",
+		"android"
+	],
+	"disclosure": "none",
+	"verifiedStatus": "verified",
+	"lastVerified": "2026-12-14",
+	"verificationNotes": "Official website and the presence or absence of a free plan were checked against the vendor’s pricing page on 14 Dec 2026. Feature lists come from public product material and were not individually tested.",
+	"editorialNotes": "Canva is the default answer when someone who is not a designer needs something that looks designed. For freelancers and small businesses the free plan covers most day-to-day needs, such as social graphics and simple decks; paid plans matter once you need consistent branding across a team.",
+	"alternatives": [
+		"midjourney"
+	]
+}

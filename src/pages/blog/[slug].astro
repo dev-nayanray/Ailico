@@ -1,0 +1,303 @@
+---
+/**
+ * Article page. Everything optional is conditional: the table of contents, the
+ * verdict box, affiliate disclosure and updated date only appear when the
+ * article actually has them.
+ */
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/seo/Breadcrumb.astro';
+import CoverImage from '../../components/ui/CoverImage.astro';
+import TableOfContents from '../../components/blog/TableOfContents.astro';
+import VerdictBox from '../../components/blog/VerdictBox.astro';
+import ShareLinks from '../../components/blog/ShareLinks.astro';
+import PrevNext from '../../components/blog/PrevNext.astro';
+import RelatedArticles from '../../components/blog/RelatedArticles.astro';
+import NewsletterSignup from '../../components/blog/NewsletterSignup.astro';
+import AffiliateDisclosure from '../../components/monetization/AffiliateDisclosure.astro';
+import AdSlot from '../../components/monetization/AdSlot.astro';
+import {
+	getEntryFor,
+	getMany,
+	getPublishedPosts,
+	isPublished,
+	type Author,
+	type CardItem,
+	type Category,
+} from '../../utils/content.ts';
+import { getAdjacentPosts, relatedPosts } from '../../utils/posts.ts';
+import { readingTimeMinutes, truncate } from '../../utils/text.ts';
+import { formatDate, toIsoDateTime } from '../../utils/dates.ts';
+import { absoluteUrl, postPath } from '../../utils/url.ts';
+import { KIND_LABELS } from '../../config/taxonomies.ts';
+import { SITE_URL, site } from '../../config/site.ts';
+import { blogPostingSchema, breadcrumbSchema, webpageSchema } from '../../utils/schema.ts';
+
+export async function getStaticPaths() {
+	const posts = await getCollection('blog');
+	// Production builds only contain public posts. Drafts stay viewable in development.
+	return posts
+		.filter((post) => isPublished(post) || !import.meta.env.PROD)
+		.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+
+const posts = await getPublishedPosts();
+const category = await getEntryFor<Category>(post.data.category);
+const author = await getEntryFor<Author>(post.data.author);
+const { prev, next } = getAdjacentPosts(posts, post.id);
+
+const related = relatedPosts(post, posts, 3);
+const relatedCategories = await getMany<Category>(
+	related.map((item) => item.data.category).filter((ref) => ref !== undefined),
+);
+const relatedItems: CardItem[] = related.map((item) => ({
+	post: item,
+	categoryName: relatedCategories.get(item.data.category.id)?.data.name ?? '',
+	categoryHref: `/category/${item.data.category.id}/`,
+}));
+
+const url = absoluteUrl(postPath(post.id), SITE_URL);
+const minutes = readingTimeMinutes(post.body ?? '');
+const showVerdict = post.data.verdict !== undefined && post.data.kind !== 'guide';
+const showAffiliate = post.data.affiliateDisclosure;
+const ogImage = `/images/og/${post.id}.jpg`;
+const updated = post.data.updatedAt && post.data.updatedAt > post.data.publishedAt ? post.data.updatedAt : undefined;
+const isDraftPreview = !import.meta.env.PROD && post.data.draft;
+const authorInitials = (author?.data.name ?? site.name)
+	.split(/\s+/)
+	.map((part) => part[0]?.toUpperCase() ?? '')
+	.slice(0, 2)
+	.join('');
+
+const schema = [
+	webpageSchema(site, url, post.data.title, post.data.description),
+	breadcrumbSchema([
+		{ name: 'Home', url: `${site.url}/` },
+		{ name: 'Articles', url: `${site.url}/blog/` },
+		...(category ? [{ name: category.data.name, url: absoluteUrl(`/category/${category.id}/`, SITE_URL) }] : []),
+		{ name: post.data.title, url },
+	]),
+	blogPostingSchema(site, {
+		title: post.data.title,
+		description: post.data.description,
+		url,
+		publishedAt: toIsoDateTime(post.data.publishedAt),
+		...(updated ? { modifiedTime: toIsoDateTime(updated) } : {}),
+		author: { type: author?.data.type ?? 'Organization', name: author?.data.name ?? site.name },
+		imageUrl: absoluteUrl(ogImage, SITE_URL),
+		...(post.data.coverAlt ? { imageAlt: post.data.coverAlt } : {}),
+		tags: post.data.tags,
+		section: category?.data.name ?? '',
+	}),
+];
+---
+
+<BaseLayout
+	title={post.data.title}
+	description={post.data.description}
+	canonical={postPath(post.id)}
+	image={ogImage}
+	imageAlt={post.data.coverAlt || `Cover illustration for “${post.data.title}”`}
+	article={{
+		publishedTime: toIsoDateTime(post.data.publishedAt),
+		...(updated ? { modifiedTime: toIsoDateTime(updated) } : {}),
+		author: author?.data.name,
+		section: category?.data.name,
+		tags: post.data.tags,
+	}}
+	jsonLd={schema}
+>
+	<article class="container-page article">
+		<header class="header">
+			<Breadcrumb
+				items={[
+					{ name: 'Home', href: '/' },
+					{ name: 'Articles', href: '/blog/' },
+					...(category ? [{ name: category.data.name, href: `/category/${category.id}/` }] : []),
+					{ name: truncate(post.data.title, 60) },
+				]}
+			/>
+
+			<p class="kicker">
+				{
+					category && (
+						<a class="pill" href={`/category/${category.id}/`}>
+							{category.data.name}
+						</a>
+					)
+				}
+				<span>{KIND_LABELS[post.data.kind]}</span>
+				<span aria-hidden="true">·</span>
+				<span>{minutes} min read</span>
+				{isDraftPreview && <span class="pill pill-accent">Draft preview</span>}
+			</p>
+
+			<h1 class="title">{post.data.title}</h1>
+			<p class="lede">{post.data.description}</p>
+
+			{
+				author && (
+					<div class="byline">
+						<span class="avatar" aria-hidden="true">
+							{authorInitials}
+						</span>
+						<div class="who">
+							<p class="name">
+								{author.data.name}
+								{author.data.role && <span class="role"> · {author.data.role}</span>}
+							</p>
+							<p class="dates">
+								<span>
+									Published <time datetime={toIsoDateTime(post.data.publishedAt)}>{formatDate(post.data.publishedAt)}</time>
+								</span>
+								{updated && (
+									<span>
+										· Updated <time datetime={toIsoDateTime(updated)}>{formatDate(updated)}</time>
+									</span>
+								)}
+							</p>
+						</div>
+					</div>
+				)
+			}
+		</header>
+
+		{
+			post.data.cover && (
+				<figure class="cover">
+					<CoverImage
+						image={post.data.cover}
+						alt={post.data.coverAlt}
+						sizes="(min-width: 80rem) 52rem, (min-width: 64rem) 60vw, 90vw"
+						priority
+					/>
+				</figure>
+			)
+		}
+
+		<div class="layout">
+			<div class="body">
+				<TableOfContents headings={headings} variant="inline" />
+
+				<AdSlot placement="articleTop" />
+				{showAffiliate && <AffiliateDisclosure variant="banner" />}
+				{showVerdict && post.data.verdict && <VerdictBox {...post.data.verdict} />}
+
+				<div class="prose">
+					<Content />
+				</div>
+
+				{showAffiliate && <AffiliateDisclosure variant="inline" />}
+				<ShareLinks title={post.data.title} url={url} />
+				<PrevNext prev={prev} next={next} />
+				<AdSlot placement="articleBottom" />
+			</div>
+
+			<aside class="sidebar">
+				<TableOfContents headings={headings} variant="sidebar" />
+				<AdSlot placement="sidebar" />
+			</aside>
+		</div>
+
+		<RelatedArticles items={relatedItems} eyebrow="Keep reading" />
+		<NewsletterSignup variant="inline" as="h2" />
+	</article>
+</BaseLayout>
+
+<style>
+	.article {
+		padding-block: 1.5rem clamp(3rem, 6vw, 5.5rem);
+	}
+	.header {
+		max-width: 46rem;
+	}
+	.kicker {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem;
+		margin-top: 1.5rem;
+		font-size: var(--text-meta);
+		color: var(--color-ink-faint);
+	}
+	.title {
+		margin-top: 1rem;
+		font-family: var(--font-display);
+		font-weight: 500;
+		font-size: var(--text-h1);
+		line-height: var(--text-h1--line-height);
+		letter-spacing: var(--text-h1--letter-spacing);
+	}
+	.lede {
+		margin-top: 1rem;
+		font-size: var(--text-lede);
+		line-height: var(--text-lede--line-height);
+		color: var(--color-ink-muted);
+	}
+	.byline {
+		display: flex;
+		align-items: center;
+		gap: 0.875rem;
+		margin-top: 1.75rem;
+	}
+	.avatar {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex: 0 0 auto;
+		width: 2.75rem;
+		height: 2.75rem;
+		border-radius: 999px;
+		background: var(--color-accent);
+		color: var(--color-accent-fg);
+		font-family: var(--font-display);
+		font-weight: 600;
+	}
+	.name {
+		font-size: var(--text-small);
+		font-weight: 600;
+	}
+	.role {
+		font-weight: 400;
+		color: var(--color-ink-muted);
+	}
+	.dates {
+		margin-top: 0.125rem;
+		font-size: var(--text-meta);
+		color: var(--color-ink-faint);
+	}
+	.cover {
+		margin: 2rem 0 0;
+		max-width: 52rem;
+	}
+
+	.layout {
+		display: grid;
+		gap: 2.5rem;
+		margin-top: 2.5rem;
+	}
+	.body {
+		min-width: 0;
+		max-width: 44rem;
+	}
+	.body :global(.toc-inline) {
+		margin-bottom: 1.5rem;
+	}
+	.sidebar {
+		display: none;
+	}
+
+	@media (min-width: 64rem) {
+		.layout {
+			grid-template-columns: minmax(0, 44rem) minmax(0, 1fr);
+			column-gap: 4rem;
+			align-items: start;
+		}
+		.sidebar {
+			display: block;
+		}
+	}
+</style>

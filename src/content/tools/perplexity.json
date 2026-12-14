@@ -1,0 +1,40 @@
+{
+	"name": "Perplexity",
+	"tagline": "An AI search engine that answers questions with cited sources.",
+	"description": "Perplexity pairs language models with live web search to produce answers that cite the sources they draw on. It is built for research and fact-finding, with follow-up questions that refine a search and options to narrow the sources searched.",
+	"category": "ai-assistants",
+	"website": "https://www.perplexity.ai/",
+	"vendor": "Perplexity AI",
+	"pricing": {
+		"model": "freemium",
+		"freePlan": true,
+		"summary": "The free plan offers practically unlimited basic searches with a small number of more advanced Pro searches. Paid plans (Pro, Max) expand those limits."
+	},
+	"features": [
+		"Answers with inline citations",
+		"Follow-up questions in a thread",
+		"Narrowing searches by source type",
+		"Spaces for organising research"
+	],
+	"useCases": [
+		"Checking claims against sources",
+		"Competitor and market research",
+		"Scanning academic sources",
+		"Summaries of current events"
+	],
+	"platforms": [
+		"web",
+		"ios",
+		"android",
+		"browser-extension"
+	],
+	"disclosure": "none",
+	"verifiedStatus": "verified",
+	"lastVerified": "2026-12-14",
+	"verificationNotes": "Official website and the presence or absence of a free plan were checked against the vendor’s pricing page on 14 Dec 2026. Feature lists come from public product material and were not individually tested.",
+	"editorialNotes": "Perplexity earns its place for research where the source matters as much as the answer: every response points back to where its claims came from, which makes it useful for work you intend to cite. Treat it as a starting point that leads you to primary sources, not as a replacement for reading them.",
+	"alternatives": [
+		"chatgpt",
+		"gemini"
+	]
+}

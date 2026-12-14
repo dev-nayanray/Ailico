@@ -1,0 +1,66 @@
+---
+/**
+ * The single page shell: document head, skip link, header, main and footer.
+ * Pages pass their metadata through <SEO> and their body through the default slot.
+ */
+import { Font } from 'astro:assets';
+import SEO from '../components/seo/SEO.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import ConsentGate from '../components/monetization/ConsentGate.astro';
+import headScript from '../scripts/head.js?raw';
+import themeNavScript from '../scripts/theme-nav.js?raw';
+import '../styles/global.css';
+import { site } from '../config/site.ts';
+
+interface Props {
+	title: string;
+	description: string;
+	canonical?: string;
+	image?: string;
+	imageAlt?: string;
+	article?: Parameters<typeof SEO>[0]['article'];
+	noindex?: boolean;
+	jsonLd?: readonly unknown[];
+	/** Preloads the italic display face, for pages that use it above the fold. */
+	italicDisplay?: boolean;
+	/** Adds top padding when a page does not start with a full-width hero band. */
+	padTop?: boolean;
+}
+
+const { italicDisplay = false, padTop = false, ...seo } = Astro.props;
+const bodyClass = padTop ? 'pt-10 sm:pt-16' : '';
+---
+
+<!doctype html>
+<html lang={site.language}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<script is:inline set:html={headScript} />
+		<SEO {...seo} />
+
+		<link rel="icon" href="/favicon/favicon.ico" sizes="32x32" />
+		<link rel="icon" href="/favicon/favicon.svg" type="image/svg+xml" />
+		<link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png" />
+		<link rel="alternate" type="application/rss+xml" title={`${site.name} — RSS feed`} href="/rss.xml" />
+		<link rel="sitemap" href="/sitemap-index.xml" />
+		<meta name="generator" content={Astro.generator} />
+
+		{/* Only the upright faces are preloaded; italics download where they are used. */}
+		<Font cssVariable="--font-schibsted" preload={[{ style: 'normal' }]} />
+		<Font cssVariable="--font-petrona" preload={[{ style: 'normal' }]} />
+		{italicDisplay && <Font cssVariable="--font-petrona" preload={[{ style: 'italic' }]} />}
+	</head>
+
+	<body class={bodyClass}>
+		<a class="skip-link" href="#main">Skip to content</a>
+		<Header />
+		<main id="main" tabindex="-1">
+			<slot />
+		</main>
+		<Footer />
+		<ConsentGate />
+		<script is:inline set:html={themeNavScript} />
+	</body>
+</html>
