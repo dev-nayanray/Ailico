@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <rect width="1600" height="900" fill="#F4F1EA"/>
+  <!-- checklist card -->
+  <rect x="300" y="170" width="560" height="560" rx="40" fill="#0E2342"/>
+  <rect x="380" y="270" width="64" height="64" rx="14" fill="#CDF46D"/>
+  <rect x="480" y="286" width="300" height="32" rx="16" fill="#F4F1EA"/>
+  <rect x="380" y="418" width="64" height="64" rx="14" fill="#CDF46D"/>
+  <rect x="480" y="434" width="260" height="32" rx="16" fill="#F4F1EA"/>
+  <rect x="380" y="566" width="64" height="64" rx="14" fill="#CDF46D"/>
+  <rect x="480" y="582" width="280" height="32" rx="16" fill="#F4F1EA"/>
+  <path d="M392 302 L408 318 L434 284" fill="none" stroke="#0E2342" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M392 450 L408 466 L434 432" fill="none" stroke="#0E2342" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M392 598 L408 614 L434 580" fill="none" stroke="#0E2342" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- update arrow -->
+  <path d="M1020 600 A220 220 0 1 1 1300 650" fill="none" stroke="#2F5D9E" stroke-width="52" stroke-linecap="round"/>
+  <path d="M1250 560 L1320 670 L1190 690 Z" fill="#2F5D9E"/>
+</svg>

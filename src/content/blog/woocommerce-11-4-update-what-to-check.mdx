@@ -1,0 +1,140 @@
+---
+title: "WooCommerce 11.4: What Changes and What to Check Before Updating"
+description: WooCommerce 11.4 is due this week. Here is what changes for store owners, which changes can break things, and a short checklist to run before you update.
+category: wordpress
+author: ailico-editorial
+kind: guide
+publishedAt: 2026-12-15
+cover: ../../assets/covers/woocommerce-11-4-update-what-to-check.svg
+coverAlt: A navy checklist with lime check marks next to a blue update arrow on a cream background
+tags: [woocommerce, wordpress, plugin-updates, ecommerce, security]
+featured: false
+affiliateDisclosure: false
+editorNotes:
+  - "Sources checked 2026-12-15: WooCommerce developer blog posts of 2026-12-01 (11.4 pre-release, release week of 14 Dec), 2026-12-03 (block hook timing) and 2026-12-10 (11.3.2 and the security advisory)."
+  - When the final 11.4 release notes are out, check the list of changes against them, set updatedAt and adjust the intro if anything moved.
+---
+import { Callout, ComparisonTable } from '../../components/blog/editorial.ts';
+
+WooCommerce 11.4 is the next feature release of the plugin, and WooCommerce lists the week of December 14, 2026 as its release week. It brings better product filters, more control over checkout and new AI settings, but it also changes how a few things behave behind the scenes. Most stores will update without trouble. A store that relies on webhooks, CSV imports or custom checkout code should test first.
+
+This guide covers what changes for store owners, which changes deserve a closer look, and a checklist to run on a staging copy before you press Update on your live store.
+
+<Callout variant="warning" title="Before anything else: are you on 11.3.2?">
+On December 10, 2026, WooCommerce released a security update for versions 9.8.7 to 11.3.1. If your store runs any of those versions, update to 11.3.2, or to the patched version for your release line, now. Do not wait for 11.4. The details are in the section on the security update below.
+</Callout>
+
+## What's new in WooCommerce 11.4 for store owners
+
+These are the changes WooCommerce describes in its [11.4 pre-release post](https://developer.woocommerce.com/2026/12/01/woocommerce-11-4-pre-release/). The final release notes may adjust the list, so treat this as what to expect rather than a promise.
+
+### Product filters that work anywhere
+
+Product Filters placed inside a Product Collection block now work on any page, including the home page, and each collection keeps its own filters. Before this change, filters were tied to shop and archive pages. You can now build a home page section of, say, new arrivals with its own filter by size or colour.
+
+Attribute, category and stock status filters can also be shown as multi-select dropdowns. A dropdown shows the first two selected names and a count of the rest, which takes far less space than a long list of checkboxes, especially on mobile.
+
+### Products per page in the Site Editor
+
+You can set how many products appear per page in the Site Editor, next to the **Default sort by** setting. Collections that use the default query share this setting, so the shop page and similar collections stay consistent.
+
+### Cart and Checkout buttons follow your theme
+
+Buttons in the Cart and Checkout blocks now follow the global Button styles of your theme, and you can still style them individually. This is a welcome change for consistency, but it means **your cart and checkout buttons may look different after the update**. Check them before your customers do.
+
+### Checkout can start with no payment method selected
+
+Checkout can now load with no payment method selected, so the shopper picks one on purpose. If a shopper tries to pay without choosing, they see an error asking them to select a method. Some stores prefer this because it avoids sending shoppers to the wrong gateway by default. Test it with every payment method you offer.
+
+### Manufacturer part numbers (MPN)
+
+Products and variations gain a field for the manufacturer part number. It works in the product editor, the REST API and CSV import and export, and it is included in the product's structured data. Stores that sell branded parts, electronics or spare parts can use it to describe products more precisely to search engines and shopping feeds.
+
+### A health check for large order tables
+
+A new check in **Tools → Site Health** warns you when the order metadata tables used by High-Performance Order Storage (HPOS) grow unusually large. If it flags your store, that is worth investigating, because oversized tables can slow down the admin and reports. Our guide to [speeding up a slow WooCommerce store](/blog/how-to-speed-up-a-slow-woocommerce-store/) covers database clean-up.
+
+### AI and sharing settings
+
+WooCommerce 11.4 adds new AI Shopping settings, richer previews when your product links are shared on social media, and a connection to WordPress.com's MCP service under **Settings → AI tools**. MCP is a standard way for AI assistants to connect to other services. You don't have to use any of these, but it is worth opening the new settings once so you know what is switched on.
+
+## Changes that can break things
+
+Feature releases also change behaviour. WooCommerce lists the following changes in its pre-release post and developer advisories. Each one is harmless for most stores and important for a few.
+
+<ComparisonTable
+	caption="Behaviour changes in WooCommerce 11.4 and who should care"
+	columns={['What changes', 'Who it affects', 'What to check']}
+	rows={[
+		{ label: 'Order webhooks no longer fire for checkouts that stay in draft', values: ['Stores that track failed or abandoned checkouts through webhooks', 'Your CRM or abandoned-cart tool still gets events'] },
+		{ label: 'Duplicate attribute slugs now return an error', values: ['Plugins or importers that create product attributes', 'Attribute imports finish without errors'] },
+		{ label: 'CSV sale end dates now end at 23:59:59', values: ['Stores that schedule sales by CSV', 'Sale end dates in your import files'] },
+		{ label: 'Stricter variation checks when adding to cart', values: ['Variable products, especially with "Any" attributes', 'Add to cart works for every variation'] },
+		{ label: 'Some block hooks now run later', values: ['Extensions that customise cart, checkout or mini-cart blocks', 'Extra fields still appear at checkout'] },
+	]}
+/>
+
+A few of these need a little more explanation.
+
+**Webhooks for failed checkouts.** Orders that are still in the checkout draft stage no longer trigger order webhooks. If an abandoned-cart or CRM tool learns about unfinished checkouts through the "Order updated" webhook, it may stop receiving those events. Ask the tool's developer whether it has been updated for 11.4.
+
+**CSV sale dates.** A date-only value in the "Date sale price ends" column now ends the sale at the end of that day instead of at midnight at its start. Some store owners added an extra day to their CSV files to work around the old behaviour. If you did, remove that extra day, or your sales will run a day longer than planned.
+
+**CSV SKU links.** When an import refers to other products by SKU, such as upsells or a variation's parent, WooCommerce now retries each row and logs a warning for SKUs it cannot find. A variation row whose parent SKU cannot be found fails. Check the import log after your first large import.
+
+**Block hook timing.** In its [advisory on block hook timing](https://developer.woocommerce.com/2026/12/03/block-integration-hook-timing-11-4/), WooCommerce explains that many cart, checkout, mini-cart and product blocks are now set up only when they appear on the page. Extensions that relied on certain block registration hooks running early may need an update. If you use extensions that add fields or features to the cart or checkout blocks, check that they still appear after updating.
+
+## Don't skip the 11.3.2 security update
+
+On December 10, 2026, WooCommerce published a [security update for versions 9.8.7 to 11.3.1](https://developer.woocommerce.com/2026/12/10/security-update-for-woocommerce-9-8-7-11-3-1/). WooCommerce says the issues could allow unauthorized access to store data or unauthorized changes to a store, and it has kept the technical details private so they cannot be used against stores that haven't updated.
+
+The recommended fix is [WooCommerce 11.3.2](https://developer.woocommerce.com/2026/12/10/woocommerce-11-3-2/). If you can't move to 11.3 yet, WooCommerce also released patched versions for older release lines, such as 11.2.3, 10.9.5 and 9.8.8, which are listed in the advisory and available under **Previous Versions** on the plugin's WordPress.org page.
+
+WooCommerce also recommends that you:
+
+1. **Check the version you are actually running** under **Plugins → Installed Plugins**, even if automatic updates are on.
+2. **Update every copy of the store**, including public staging and development sites.
+3. **Look for warning signs.** Review **Users → All Users** for administrator accounts you don't recognise, and **Plugins** for plugins you didn't install. Ask your host for recent activity logs if anything looks wrong.
+
+Updating to 11.3.2 first also makes the move to 11.4 smaller and easier to troubleshoot, because you change one thing at a time.
+
+## Your pre-update checklist for WooCommerce 11.4
+
+Run through this on a staging copy of your store before you update the live site.
+
+1. **Make a full backup** of files and the database, and confirm you know how to restore it.
+2. **Update to 11.3.2** if you haven't already.
+3. **Check your extensions.** Update payment gateways, shipping plugins and anything that changes the cart or checkout, and read their changelogs for notes on 11.4 compatibility.
+4. **Update WooCommerce to 11.4 on staging**, then test the full shopping path:
+   - add a simple product and a variable product to the cart, including variations with "Any" attributes;
+   - open the mini cart;
+   - go through checkout with each payment method, and try paying without choosing one;
+   - place a test order and check the order confirmation page and emails.
+5. **Look at your cart and checkout buttons** on desktop and mobile now that they follow your theme's button styles.
+6. **Test your product filters**, especially on pages where filters sat outside a product collection.
+7. **Check your integrations.** Confirm that your CRM, abandoned-cart tool, accounting sync and any other webhook consumers still receive orders.
+8. **Run a small CSV import** if you use imports, and check sale end dates and the import log.
+9. **Visit Site Health** and read any new warnings, including the order table check.
+10. **Update the live store** at a quiet time of day, then place one real or test order to confirm checkout works.
+
+<Callout variant="tip" title="Not ready to test? Wait a little">
+Waiting a week or two after a feature release is a reasonable choice for a busy store. Early bug-fix releases often follow, and plugin developers have time to catch up. This applies only to feature releases. Security updates like 11.3.2 should go on as soon as you can.
+</Callout>
+
+## Frequently asked questions
+
+### When is WooCommerce 11.4 released?
+
+WooCommerce lists the week of December 14, 2026 as the release week for 11.4. Release dates can move, so check the plugin page or the WooCommerce developer blog for the final release notes.
+
+### Should I update to WooCommerce 11.4 straight away?
+
+If your store is small and uses few extensions, updating after a quick test on staging is usually fine. If your store depends on webhooks, CSV imports or custom checkout code, test the changes above first, or wait for the first bug-fix release.
+
+### Is WooCommerce 11.4 a security update?
+
+WooCommerce describes 11.4 as a feature release. The recent security fixes are in 11.3.2 and the matching patched versions for older lines, released on December 10, 2026. Install one of those regardless of your plans for 11.4.
+
+### Will my store look different after the update?
+
+Possibly. Cart and Checkout buttons now follow your theme's global button styles, so their colours, corners or spacing may change. Product filters can also look different if you switch them to dropdowns. Check both pages after updating.
