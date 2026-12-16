@@ -67,11 +67,11 @@ None of these is a problem for a typical site. They matter if your site uses cus
 	caption="WordPress 7.2 changes worth testing"
 	columns={['What changes', 'Who it affects', 'What to check']}
 	rows={[
-		['Admin icons move from the Dashicons font to inline SVG', 'Custom admin colour schemes and admin CSS', 'Admin menu and toolbar icons look right'],
-		['jQuery Migrate updated to 3.6.0', 'Older plugins and themes with jQuery code', 'Sliders, popups, forms and menus still work'],
-		['Editor settings panel rebuilt', 'Plugins that hide or add editor settings by changing the page', 'Plugin options still show in the editor sidebar'],
-		['Additional CSS on a block now reaches its child blocks', 'Sites that added CSS to Navigation and similar blocks', 'Menus and nested blocks still look the same'],
-		['New /random/ address', 'Sites that already use a /random/ page or route', 'Your existing /random/ page still loads'],
+		{ label: 'Admin icons move from the Dashicons font to inline SVG', values: ['Custom admin colour schemes and admin CSS', 'Admin menu and toolbar icons look right'] },
+		{ label: 'jQuery Migrate updated to 3.6.0', values: ['Older plugins and themes with jQuery code', 'Sliders, popups, forms and menus still work'] },
+		{ label: 'Editor settings panel rebuilt', values: ['Plugins that hide or add editor settings by changing the page', 'Plugin options still show in the editor sidebar'] },
+		{ label: 'Additional CSS on a block now reaches its child blocks', values: ['Sites that added CSS to Navigation and similar blocks', 'Menus and nested blocks still look the same'] },
+		{ label: 'New /random/ address', values: ['Sites that already use a /random/ page or route', 'Your existing /random/ page still loads'] },
 	]}
 />
 
