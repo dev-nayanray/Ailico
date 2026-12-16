@@ -1,0 +1,166 @@
+---
+title: How to Make Your WooCommerce Store Visible to AI Shopping Agents
+description: AI assistants now help people find and buy products. Here is what they read on a WooCommerce store, and the steps that make your products easy for them to find and buy.
+category: wordpress
+author: ailico-editorial
+kind: guide
+publishedAt: 2026-12-17
+cover: ../../assets/covers/woocommerce-ai-shopping-agents.svg
+coverAlt: A navy product card read by a lime chat bubble with a small robot face, joined by a blue dotted line on a cream background
+tags: [woocommerce, ai-shopping-agents, agentic-commerce, ecommerce, product-data]
+featured: false
+affiliateDisclosure: false
+editorNotes:
+  - "Sources checked 2026-12-17: WooCommerce's agentic commerce page (updated 2026-11-19), WooCommerce's article on making a store readable to AI shopping agents (2026-06-29), and the WooCommerce MCP developer docs."
+  - Stripe's Agentic Commerce Protocol and Google's Universal Commerce Protocol were listed as coming soon on 2026-11-19. When either goes live for WooCommerce, update the protocol table, set updatedAt and add a short note to the intro.
+  - When the planned product schema post is live, link it from the structured data section.
+---
+import { Callout, ComparisonTable } from '../../components/blog/editorial.ts';
+
+More shoppers now start with an AI assistant instead of a search box. They ask ChatGPT, Gemini or Perplexity for "a waterproof hiking backpack under 30 litres" and get a short list of products back. WooCommerce calls this agentic commerce, and it has been adding features for it all through 2026.
+
+The good news for store owners is that most of the work is not new. AI shopping agents read the same things that already help search engines and shoppers: clear product data, structured information and pages that answer real questions. This guide covers what agents read on a WooCommerce store, what WooCommerce offers today, and a short list of steps you can do this week.
+
+<Callout variant="tip" title="The short version">
+Fill in your product attributes, keep your structured data and Google feed clean, write descriptions that name who a product is for and what it works with, accept card payments, and keep WooCommerce up to date. That covers most of what agents need today.
+</Callout>
+
+## What an AI shopping agent does
+
+An AI shopping agent is an assistant that helps a person find, compare and sometimes buy products. When someone asks for a product, the agent looks through the information it can reach, matches products to the request and builds a list of options.
+
+For your store, that means two questions matter:
+
+- **Can the agent understand your products?** If a page does not say clearly what a product is, who it suits and what it works with, the agent has little to match against.
+- **Can the agent help a shopper check out?** Some agents can now complete a purchase on the shopper's behalf, which depends on how your store takes payments.
+
+## What agents trust most on a product page
+
+WooCommerce's own guide on [making your store readable to AI shopping agents](https://woocommerce.com/posts/woocommerce-ai-shopping-agents/) ranks the information agents rely on, from most to least trusted:
+
+1. **Structured data:** schema markup on the page, product data fields and feeds such as Google Merchant Center.
+2. **Structured content:** specification tables, FAQs and bulleted feature lists.
+3. **Marketing copy:** vague, general descriptions come last.
+
+So a product page with full attributes and a clear spec list is easier for an agent to use than one with three paragraphs of polished but general copy.
+
+## How to make your products easy for agents to understand
+
+### 1. Fill in product attributes
+
+Attributes such as size, colour, material, capacity and compatibility are the facts an agent matches against a request. Open your top-selling products and check that every attribute a shopper might ask about is filled in, not only written in the description.
+
+WooCommerce's guide suggests a simple starting test: take your 10 most-visited product pages and count how many attributes an agent could match on each one. Pages with very few are the ones to fix first.
+
+### 2. Write descriptions that answer the shopper's question
+
+The same guide recommends a few habits that make descriptions more useful to agents and to people:
+
+- **Name the use case:** "for day hikes and city commuting", not just "versatile".
+- **Say who it is for:** "for beginners", "for small kitchens", "for children aged 6 to 10".
+- **State compatibility exactly:** which models, sizes or systems it works with.
+- **Say what it is not for:** a line like "not suitable for glass-top stoves" helps an agent avoid recommending the wrong product.
+- **Put key facts first:** the most important attributes belong near the top of the description.
+
+### 3. Add an FAQ and a short spec list
+
+An FAQ block at the bottom of a product page is a good place for details that do not fit in the main description, such as care instructions or what is in the box. A short bulleted spec list near the top gives agents and shoppers the key facts at a glance.
+
+### 4. Describe your categories
+
+Category pages often have no text at all. Add a short description under **Products → Categories** in your WordPress admin that says what the category contains and who it is for. It helps agents understand how your store is organised.
+
+### 5. Make your policies clear and exact
+
+Agents compare stores on returns, shipping and warranties as well as on products. Use clear headings and exact figures on your policy pages, such as "30-day returns" and "free shipping on orders over a set amount", rather than vague promises.
+
+## Structured data and Google Merchant Center
+
+Structured data sits at the top of the trust list, so it is worth getting right.
+
+- **Product schema:** most SEO plugins add product schema to WooCommerce pages. Check a few product pages in Google's Rich Results Test and fix any errors or missing fields, such as brand, price and availability.
+- **Product identifiers:** if your products have a GTIN, MPN or brand, add them. WooCommerce 11.4 adds a field for the MPN, which our [WooCommerce 11.4 update guide](/blog/woocommerce-11-4-update-what-to-check/) covers.
+- **Google Merchant Center:** WooCommerce says its Google for WooCommerce extension syncs your catalogue to Merchant Center, and that this makes your products visible to Google's AI features. If you have not set up a product feed yet, it is one of the most useful steps on this list.
+
+## What WooCommerce offers for agentic commerce today
+
+WooCommerce's [agentic commerce page](https://woocommerce.com/posts/agentic-commerce/), last updated on November 19, 2026, lists these pieces and their status at that date.
+
+<ComparisonTable
+	caption="WooCommerce agentic commerce features, as listed by WooCommerce on November 19, 2026"
+	columns={['Feature', 'Status', 'What it means for your store']}
+	rows={[
+		{ label: 'Abilities API in WordPress', values: ['Live', 'AI assistants can read your catalogue, order status and store capabilities'] },
+		{ label: 'Agent payments with Link', values: ['Live', 'Agents paying with Link can check out on stores that take card payments'] },
+		{ label: 'WooCommerce MCP', values: ['Beta', 'AI assistants can work with your products and orders; needs WooCommerce 10.9 or later'] },
+		{ label: 'Agentic Commerce Protocol (Stripe)', values: ['Coming soon', 'Will connect your catalogue to several AI agents'] },
+		{ label: 'Universal Commerce Protocol (Google)', values: ['Coming soon', 'Google\'s protocol for AI-powered shopping'] },
+	]}
+/>
+
+A few of these need more explanation.
+
+### Card payments and agent checkout
+
+WooCommerce says agents paying with Link can check out on any store that takes card payments, and that this works with WooPayments and Stripe for WooCommerce without extra setup. If your store only offers cash on delivery or bank transfer, an agent cannot complete a purchase for the shopper. Adding a card gateway is worth considering if you want to be ready for this.
+
+### WooCommerce MCP
+
+MCP, the Model Context Protocol, is a standard way for AI assistants to connect to other software. WooCommerce's MCP lets an AI assistant work with your store's products and orders, within the permissions of the WordPress user it connects as. The developer docs describe it as a developer preview and warn that it may change.
+
+In practice, MCP today is mostly about you managing your own store through an AI assistant, for example asking for last week's orders. It is not something shoppers' agents use to browse your catalogue. If you try it, give the connection the least access it needs, and keep WooCommerce updated, because WooCommerce says MCP needs version 10.9 or later.
+
+### Protocols that are coming
+
+Stripe's Agentic Commerce Protocol and Google's Universal Commerce Protocol were both listed as coming soon. WooCommerce says extensions will turn on new protocols as they arrive. There is nothing to set up for these yet, so the best preparation is clean product data and a card payment option.
+
+<Callout variant="warning" title="Be careful with plugins that promise AI visibility">
+Plenty of new plugins and services promise to make your store "visible to AI". Before you install one, check who makes it, when it was last updated and what data it sends out of your store. The steps in this guide cost nothing and cover most of what agents need.
+</Callout>
+
+## Optional: an llms.txt file
+
+An llms.txt file is a short Markdown summary of your site, placed at the root of your domain, that some AI tools read to understand a site. WooCommerce's guide says Yoast SEO and Rank Math can generate one, and notes that Google does not use it. Treat it as a small extra, not a priority.
+
+## How to check whether it is working
+
+- **Look for AI referral traffic:** in Google Analytics, check for visits from AI assistants such as ChatGPT and Perplexity.
+- **Ask the assistants yourself:** once a month, ask a few AI assistants for products you sell, in the words a shopper would use, and see whether your store appears.
+- **Check your structured data:** use the Rich Results Test and the Enhancements reports in Google Search Console.
+
+A fast store also helps, both for shoppers who arrive from an AI assistant and for search. Our guide on [speeding up a slow WooCommerce store](/blog/how-to-speed-up-a-slow-woocommerce-store/) covers the main fixes.
+
+## A one-week checklist
+
+1. List your 10 most-visited product pages.
+2. Fill in every missing attribute on those products.
+3. Rewrite each description to name the use case, the audience and compatibility, with key facts first.
+4. Add a short FAQ to each of those pages.
+5. Write a short description for each product category.
+6. Tidy your returns, shipping and warranty pages with exact figures.
+7. Test five product pages in the Rich Results Test and fix the errors.
+8. Set up or check your Google Merchant Center feed.
+9. Make sure your store accepts card payments.
+10. Update WooCommerce to the latest version, after a backup and a test on staging.
+
+## FAQ
+
+### What is agentic commerce?
+
+It is shopping where an AI assistant does part of the work for the shopper: finding products, comparing them and, in some cases, completing the purchase.
+
+### Do I need a special plugin to appear in AI shopping results?
+
+No. Clear product data, good structured data and a Google Merchant Center feed matter most. WooCommerce says its own extensions will add new protocols as they arrive.
+
+### Can an AI agent buy from my store?
+
+WooCommerce says agents paying with Link can check out on stores that take card payments, including stores using WooPayments or Stripe for WooCommerce. Stores without card payments cannot be paid this way.
+
+### Is WooCommerce MCP the same as being visible to shopping agents?
+
+No. MCP lets an AI assistant work with your store's products and orders with your permission. It is mainly a tool for running your store. Visibility to shoppers' agents comes from your product data, structured data and feeds.
+
+### Should I add an llms.txt file?
+
+It does no harm and takes a few minutes with Yoast SEO or Rank Math, but WooCommerce notes that Google does not use it. Spend your time on product data first.
