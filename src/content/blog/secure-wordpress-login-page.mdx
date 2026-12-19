@@ -1,0 +1,98 @@
+---
+title: How to Secure Your WordPress Login Page
+description: The steps that protect a WordPress login page, in the order to set them up - strong passwords, two-factor sign-in, login limits, user roles and monitoring.
+category: wordpress
+author: ailico-editorial
+kind: guide
+publishedAt: 2027-01-04
+cover: ../../assets/covers/secure-wordpress-login-page.svg
+coverAlt: A navy padlock with a lime keyhole next to a blue password panel with lime and cream dots on a cream background
+tags: [wordpress, security, two-factor, login, passwords]
+featured: false
+affiliateDisclosure: false
+editorNotes:
+  - "Sources checked 2026-12-19: WordPress.org listings for Two Factor (TOTP, email codes, backup codes; WebAuthn via a separate provider plugin), Limit Login Attempts Reloaded and Wordfence."
+  - When the planned hacked-store post is live, link it from the monitoring section.
+---
+import { Callout } from '../../components/blog/editorial.ts';
+
+The WordPress login page is the front door of your site, and bots knock on it all day. Most attacks are automated attempts to guess common passwords. A few simple steps stop nearly all of them.
+
+This guide covers what to set up, in the order that gives the most protection for the least effort.
+
+<Callout variant="tip" title="The short version">
+Use a unique, long password for every admin, turn on two-factor sign-in, limit failed login attempts, give each person the lowest role they need, and keep WordPress and plugins updated.
+</Callout>
+
+## 1. Use strong, unique passwords
+
+Every administrator needs a long password that is not used anywhere else. Reused passwords are the most common way in, because a leak from another site hands attackers a working login.
+
+- **Use a password manager** to create and store passwords.
+- **Never use "admin"** as a username.
+- **Change passwords** for anyone whose email or other accounts may have been exposed.
+
+## 2. Turn on two-factor sign-in
+
+Two-factor sign-in asks for a second proof, usually a code from an authenticator app, after the password. Even if a password leaks, the attacker cannot get in without the second step.
+
+WordPress does not include two-factor sign-in by default, so you add it with a plugin:
+
+- **Two Factor**, a plugin built by WordPress contributors. Its WordPress.org listing says it supports authenticator apps, email codes and backup codes. For passkeys and security keys, it points to a separate add-on.
+- **Security plugins** such as Wordfence also include two-factor sign-in in their free versions.
+
+Turn it on for every administrator and shop manager first, then for other users who can publish or edit.
+
+<Callout variant="warning" title="Save your backup codes">
+When you set up two-factor sign-in, save the backup codes somewhere safe, such as your password manager. If you lose your phone, they are how you get back in.
+</Callout>
+
+## 3. Limit failed login attempts
+
+By default, WordPress lets anyone try passwords as often as they like. A login limit locks out an address after several failed attempts, which stops guessing attacks. Limit Login Attempts Reloaded is a widely used plugin for this, and many security plugins include the same feature.
+
+## 4. Give people the lowest role they need
+
+WordPress roles control what each user can do.
+
+- **Administrator:** full control. Keep this to as few people as possible.
+- **Shop manager (WooCommerce):** manages orders and products without full site control.
+- **Editor, Author, Contributor:** for content work.
+
+Review your users regularly, and remove accounts for people who no longer work with you.
+
+## 5. Keep everything updated
+
+Many break-ins use known weaknesses in old plugins and themes rather than the login page itself. Keep WordPress, plugins and themes updated, and delete what you do not use. Our [WordPress 7.2 guide](/blog/wordpress-7-2-whats-new/) covers the latest release.
+
+## 6. Watch for problems
+
+- **Turn on login alerts** if your security plugin offers them, especially for new administrator accounts.
+- **Check the user list** for accounts you did not create.
+- **Use a firewall**, from your host or a security plugin, to block known bad traffic before it reaches the login page.
+
+Our list of the [best WordPress plugins for small business websites](/blog/best-wordpress-plugins-for-small-business-websites/) includes security plugins worth considering.
+
+## What about hiding the login page?
+
+Some plugins move the login page from its usual address to a custom one. It cuts down bot traffic and log noise, but it is not real protection on its own, because a determined attacker can still find it. Do it if you like, but only on top of the steps above.
+
+## Other protections worth knowing
+
+- **HTTPS everywhere**, so passwords are never sent unencrypted. Most hosts provide free certificates.
+- **Application passwords** for apps and services that connect to your site, so you do not share your main password. You can revoke each one separately in your user profile.
+- **XML-RPC**: an older remote access feature that some attacks target. If nothing you use needs it, many security plugins can switch it off.
+
+## FAQ
+
+### Is two-factor sign-in really necessary for a small site?
+
+Yes. Small sites are attacked automatically just like large ones. Two-factor sign-in is the single biggest improvement you can make.
+
+### Will a login limit lock me out?
+
+It can if you mistype your password several times. Most plugins let you set the number of attempts and lockout time, and some let you add your own address to an allow list.
+
+### Do I need a paid security plugin?
+
+Free versions cover two-factor sign-in, login limits and basic scanning. Paid plans add faster protection updates and extra features, which busier sites and stores may want.
