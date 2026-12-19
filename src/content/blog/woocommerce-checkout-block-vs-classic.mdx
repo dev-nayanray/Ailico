@@ -1,0 +1,103 @@
+---
+title: "Checkout Block vs Classic Checkout in WooCommerce: Should You Switch?"
+description: How the WooCommerce Checkout block compares with the classic shortcode checkout, how to check extension compatibility, and how to switch or roll back safely.
+category: wordpress
+author: ailico-editorial
+kind: comparison
+publishedAt: 2026-12-19T17:18:00Z
+cover: ../../assets/covers/woocommerce-checkout-block-vs-classic.svg
+coverAlt: Two checkout panels side by side, a navy one with a lime circle and a blue one with a cream square, with a lime vs badge on a cream background
+tags: [woocommerce, checkout, checkout-block, block-editor, conversions]
+featured: false
+affiliateDisclosure: false
+editorNotes:
+  - "Sources checked 2026-12-19: WooCommerce Customizing the Cart and Checkout Pages documentation (default from 8.3; switching with Transform to Classic Shortcode; incompatible extension warnings)."
+  - The documentation page did not list block-only features. Do not add a feature comparison table without checking WooCommerce's own feature list first.
+---
+import { Callout, ComparisonTable } from '../../components/blog/editorial.ts';
+
+WooCommerce has two ways to build the cart and checkout pages. The older one uses shortcodes, small codes in square brackets that output the whole checkout. The newer one uses the Cart and Checkout blocks, which you edit in the block editor like any other page. New stores get the blocks by default. Older stores may still be on the shortcode version and wonder whether to switch.
+
+This guide explains the difference, the main risk (extension compatibility), and how to test the switch without affecting customers.
+
+<Callout variant="tip" title="The short version">
+If every payment gateway and checkout extension you use supports the blocks, switching is usually worth it, because the blocks are where WooCommerce is putting its checkout work. Test on staging first, and switch back with one click if something is missing.
+</Callout>
+
+## The two versions
+
+<ComparisonTable
+	caption="WooCommerce Checkout block compared with the classic shortcode"
+	columns={['', 'Checkout block', 'Classic shortcode']}
+	rows={[
+		{ label: 'Default for', values: ['New stores from WooCommerce 8.3 (November 2023)', 'Stores created before 8.3'] },
+		{ label: 'How you edit it', values: ['In the block editor, with inner blocks for each section', 'Mostly with code, hooks or plugins'] },
+		{ label: 'Extension support', values: ['Extensions must add block support', 'Works with older extensions built for it'] },
+		{ label: 'Direction of development', values: ["Where WooCommerce's new checkout features go", 'Maintained, but older'] },
+	]}
+/>
+
+## Why switch
+
+- **Easier editing.** You can rearrange, style and edit checkout sections in the block editor without code.
+- **A consistent design.** The blocks follow your block theme's styles.
+- **Future features.** New checkout work in WooCommerce is built for the blocks.
+
+## The main risk: extensions
+
+Some payment gateways and checkout extensions were built for the shortcode checkout and do not work with the blocks. According to WooCommerce:
+
+- **The editor warns you.** When you select the Cart or Checkout block, or one of their inner blocks, a notice can list active extensions that declare themselves incompatible and offer to switch back to the classic version.
+- **Not every extension declares it.** If no warning appears, check the extension's changelog and documentation, or ask its developer.
+- **Payment gateways matter most.** With an incompatible gateway, shoppers may see "There are no payment methods available" at checkout.
+
+Make a list of every extension that touches the cart or checkout: payment gateways, shipping calculators, custom checkout fields, gift options, delivery date pickers and upsell tools. Check each one.
+
+## How to switch to the blocks
+
+Test on a staging site first, then repeat on the live site.
+
+1. **Open the Cart page** in the editor.
+2. **Delete the Shortcode block** that holds the cart shortcode.
+3. **Insert the Cart block** from the block inserter, and save.
+4. **Repeat for the Checkout page** with the Checkout block.
+5. **Check the editor for compatibility warnings.**
+6. **Place test orders** with each payment method, shipping option and checkout extension you use.
+
+WooCommerce advises switching both pages together, because the two blocks work as a pair.
+
+## How to switch back
+
+If something does not work:
+
+1. **Open the Checkout page** in the editor and select the Checkout block.
+2. **Click the Transform button** at the left of the block toolbar and choose **Classic Shortcode**.
+3. **Save**, then do the same for the Cart page.
+
+<Callout variant="warning" title="Test every payment method">
+After switching, place a real test order with each payment method in test mode, including express buttons. A missing gateway at checkout costs sales immediately.
+</Callout>
+
+## Should you switch?
+
+**Switch now if:** all your payment gateways and checkout extensions support the blocks, and you want easier editing and WooCommerce's newest checkout features.
+
+**Wait if:** a gateway or extension you depend on does not support the blocks yet. Ask its developer about plans, and check again later.
+
+**Stay on the classic checkout if:** your checkout relies on heavy custom code built for the shortcode version and the work to rebuild it is not worth it yet.
+
+Checkout design affects sales either way. Our guide to [speeding up a slow WooCommerce store](/blog/how-to-speed-up-a-slow-woocommerce-store/) covers checkout speed, and our [WooCommerce 11.4 guide](/blog/woocommerce-11-4-update-what-to-check/) lists recent changes to the Cart and Checkout blocks.
+
+## FAQ
+
+### Is the classic checkout being removed?
+
+WooCommerce has not removed it, and the documentation still explains how to switch back to it. New development, however, focuses on the blocks.
+
+### Will switching affect my existing orders?
+
+No. The checkout page only affects new orders. Past orders stay as they are.
+
+### Can I customise the Checkout block?
+
+Yes, within the options the blocks offer: you can rearrange and edit inner blocks and style them with your theme. Deeper changes need extensions that support the blocks or developer work.
