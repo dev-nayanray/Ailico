@@ -1,0 +1,106 @@
+---
+title: How to Stop Fake Orders and COD Fraud in WooCommerce
+description: Practical ways to cut fake orders and cash on delivery no-shows in WooCommerce, from checkout rules and phone checks to blocking repeat no-show buyers.
+category: wordpress
+author: ailico-editorial
+kind: guide
+publishedAt: 2026-12-28
+cover: ../../assets/covers/woocommerce-fake-orders-cod-fraud.svg
+coverAlt: A navy order card with a blue panel next to a large lime warning triangle on a cream background
+tags: [woocommerce, fraud-prevention, cash-on-delivery, orders, ecommerce]
+featured: false
+affiliateDisclosure: false
+editorNotes:
+  - General advice only. Per the 30-day plan, any mention of the owner's own COD product (CODSure) needs his approval first; none is included.
+  - When the planned hacked-store and abandoned cart posts are live, link them from the related reading section.
+---
+import { Callout } from '../../components/blog/editorial.ts';
+
+Cash on delivery is popular in many markets because shoppers can pay when the parcel arrives. The downside for the store is that ordering costs the shopper nothing. Some orders are placed with fake names or numbers, some by people who change their mind, and some by competitors or bots. Each one costs you packing, courier fees and return shipping.
+
+This guide covers practical ways to cut fake orders and COD no-shows in WooCommerce, without making checkout harder for genuine customers.
+
+<Callout variant="tip" title="The short version">
+Confirm COD orders by phone or message before you ship, require a valid phone number, limit COD to orders and areas where it works, block repeat no-show buyers, and consider a small advance payment for high-value COD orders.
+</Callout>
+
+## Why fake orders happen
+
+- **No upfront cost.** With COD, placing an order is free, so there is little reason not to.
+- **Impulse buys.** Some shoppers order, then change their mind before delivery.
+- **Wrong or fake details.** Mistyped phone numbers and addresses, or deliberately fake ones.
+- **Bots and spam.** Automated scripts that place orders to test the site or cause trouble.
+- **Malicious orders.** Occasionally, someone who wants to waste a store's money.
+
+## 1. Confirm COD orders before you ship
+
+The most effective step is also the simplest: contact the customer before you hand the parcel to a courier.
+
+- **Call or message** to confirm the order, address and delivery time.
+- **Use a pending status.** Keep unconfirmed COD orders in On hold, and move them to Processing only after confirmation.
+- **Cancel unreachable orders** after a fixed number of attempts, and note why.
+
+Many stores use an order-confirmation plugin or a messaging service to send automatic confirmation messages, so staff only call customers who do not reply.
+
+## 2. Require and check phone numbers
+
+- **Make the phone field required** in checkout settings.
+- **Validate the format** for your country, so obviously wrong numbers are rejected at checkout.
+- **Use a one-time code** for COD orders if fake orders are common. The shopper confirms their number before the order goes through. This adds a step, so use it only where the problem is serious.
+
+## 3. Limit where and when COD is offered
+
+You do not have to offer COD for every order.
+
+- **Set a maximum order value** for COD, and require prepayment above it.
+- **Limit COD to delivery areas** where your courier collects cash reliably.
+- **Exclude some products**, such as custom-made or easily damaged items.
+- **Offer a reason to prepay**, such as a small discount or free shipping for card or mobile payment.
+
+Several plugins add rules like these to WooCommerce's COD payment method.
+
+## 4. Ask for a small advance on risky orders
+
+For high-value orders or new customers, some stores ask for a small advance payment, such as the delivery fee, before shipping. The rest is paid on delivery. Customers who pay something upfront are far less likely to refuse the parcel. Explain it clearly at checkout so it does not surprise anyone.
+
+## 5. Block repeat no-show buyers
+
+- **Keep a record** of customers who refused or did not collect deliveries, by phone number and address.
+- **Disable COD** for those customers, while still allowing prepaid orders.
+- **Check new orders** against your record before you confirm them.
+
+Use this fairly. A single failed delivery can have an innocent explanation, so many stores act only after repeated no-shows.
+
+## 6. Stop bot orders
+
+- **Add a bot check** to checkout, such as a lightweight CAPTCHA, if you see bursts of fake orders.
+- **Watch for patterns:** many orders from the same IP address, nonsense names or orders placed seconds apart.
+- **Keep WordPress and WooCommerce updated**, because bots often probe for known weaknesses.
+
+<Callout variant="warning" title="Do not overdo checkout friction">
+Every extra step at checkout costs some genuine sales. Start with phone confirmation and COD rules, measure the result, and add stricter checks only if fake orders remain a problem.
+</Callout>
+
+## Measure the problem
+
+Track a few numbers each month:
+
+- **COD orders placed** and **COD orders delivered**.
+- **Refused or returned COD parcels**, and the cost of each.
+- **Orders cancelled** after failed confirmation.
+
+If your delivery rate improves after a change, keep it. If not, try the next step. WooCommerce's built-in Analytics can filter orders by status and date, which helps.
+
+## FAQ
+
+### Should I stop offering cash on delivery?
+
+In markets where shoppers expect COD, dropping it can cost more sales than it saves. Limiting it with rules and confirmation usually works better.
+
+### Can a plugin detect fake orders automatically?
+
+Some plugins and services score orders for risk or flag suspicious patterns. They help, but a quick confirmation call or message is still the most reliable check for COD.
+
+### Is it legal to block customers?
+
+Generally, a store can choose which payment methods it offers to a customer. Keep your records accurate and private, and check local data protection rules for how long you may keep them.
