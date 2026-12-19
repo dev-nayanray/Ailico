@@ -1,0 +1,108 @@
+---
+title: How to Automate WooCommerce Orders With Zapier or n8n
+description: Five starter automations for WooCommerce - new order alerts, stock alerts, review requests, invoices and CRM sync - and how Zapier and n8n connect to your store.
+category: small-business
+author: ailico-editorial
+kind: guide
+publishedAt: 2026-12-19T17:19:00Z
+cover: ../../assets/covers/automate-woocommerce-zapier-n8n.svg
+coverAlt: A navy gear connected by a dotted blue line to a stack of lime, blue and navy workflow bars on a cream background
+tags: [automation, woocommerce, zapier, n8n, workflows]
+featured: false
+affiliateDisclosure: false
+editorNotes:
+  - "Sources checked 2026-12-19: WooCommerce Zapier Integration docs (paid extension; order triggers; Order paid skips offline methods) and n8n WooCommerce Trigger docs (coupon, customer, order, product events)."
+  - "Zapier free plan detail comes from the site's Zapier tool listing, verified 2026-12-14."
+  - No prices are given for the WooCommerce Zapier extension or n8n plans. Check before adding any.
+---
+import { Callout, ComparisonTable, ToolLink } from '../../components/blog/editorial.ts';
+
+Small stores lose hours each week to small, repetitive jobs: telling the team about a new order, copying customer details into a spreadsheet, chasing reviews, noticing too late that a best seller is out of stock. Automation tools connect WooCommerce to the other apps you use and do those jobs for you.
+
+This guide compares the two most common options, Zapier and n8n, then walks through five starter automations.
+
+<Callout variant="tip" title="The short version">
+Zapier is the easier start and connects to thousands of apps, but its WooCommerce connection uses a paid extension. n8n has free WooCommerce triggers and can run on your own server, but takes more setup. Start with one automation, such as new order alerts, and build from there.
+</Callout>
+
+## Zapier and n8n compared
+
+<ComparisonTable
+	caption="Zapier and n8n for WooCommerce automation"
+	columns={['', 'Zapier', 'n8n']}
+	rows={[
+		{ label: 'WooCommerce connection', values: ["WooCommerce's Zapier Integration extension, sold on WooCommerce.com", 'Built-in WooCommerce trigger and app nodes'] },
+		{ label: 'Store events it can start from', values: ['Over 70 triggers, including order created, paid and status changed', 'Coupon, customer, order and product: created, updated, deleted'] },
+		{ label: 'Free plan', values: ['Yes, with a monthly task limit', 'Self-hosting option; check its site for cloud plans'] },
+		{ label: 'Setup effort', values: ['Low', 'Medium to high'] },
+	]}
+/>
+
+### Zapier
+
+<ToolLink slug="zapier" toListing>Zapier</ToolLink> connects thousands of apps with no code. According to WooCommerce's documentation, its Zapier Integration extension is bought from the WooCommerce.com store and adds over 70 triggers, such as order created, order paid and order status changed, plus actions to create or update orders, products, coupons and customers. Zapier's free plan includes a monthly task limit, and multi-step Zaps with filters and paths need a paid Zapier plan.
+
+One detail to know: WooCommerce's documentation says the "Order paid" trigger does not fire for offline methods such as bank transfer or cash on delivery. For those, use "Order created" or a status change trigger instead.
+
+### n8n
+
+n8n is a workflow automation tool you can run on your own server or use as a hosted service. Its documentation lists a WooCommerce Trigger that starts workflows when coupons, customers, orders or products are created, updated or deleted. It is more technical than Zapier, but gives more control, and self-hosting keeps your data on your own server.
+
+## Five starter automations
+
+### 1. New order alerts
+
+**What it does:** sends a message to your team chat, or a text to you, when an order arrives.
+
+**How:** trigger on "order created" (or "order paid" for card payments), then send a message to your chat app with the order number, total and items.
+
+### 2. Low stock alerts
+
+**What it does:** warns you when a product's stock falls below a level you set.
+
+**How:** WooCommerce already emails you about low stock. To send it to your team chat instead, trigger on "product updated", add a filter for stock below your level, and send a message.
+
+### 3. Review requests
+
+**What it does:** asks customers for a review a few days after delivery.
+
+**How:** trigger on the order status changing to Completed, wait a few days, then send a friendly email with a link to the product.
+
+### 4. Invoices and bookkeeping
+
+**What it does:** sends order details to your accounting tool or a spreadsheet.
+
+**How:** trigger on "order paid" or "order completed", then create an invoice in your accounting app or add a row to a spreadsheet.
+
+### 5. CRM and email list sync
+
+**What it does:** adds new customers to your CRM or email tool with their purchase details.
+
+**How:** trigger on "customer created" or "order created", then create or update the contact. Only add people to marketing emails with the consent your local rules require.
+
+<Callout variant="warning" title="Protect customer data">
+Automations copy customer data into other apps. Connect only the apps you need, use accounts your business controls, and check each app's data settings. Store API keys securely and remove connections you no longer use.
+</Callout>
+
+## Tips for reliable automations
+
+- **Test with a test order** before turning an automation on.
+- **Name each workflow clearly**, such as "New order to team chat".
+- **Watch the task or execution count** on paid plans, because busy stores can use many.
+- **Check after WooCommerce updates.** For example, WooCommerce 11.4 stops sending order webhooks for checkouts still in draft, which may change what some automations receive. Our [WooCommerce 11.4 guide](/blog/woocommerce-11-4-update-what-to-check/) explains.
+
+For more tools that save time, see our guide to [free AI tools for freelancers](/blog/best-free-ai-tools-for-freelancers/).
+
+## FAQ
+
+### Do I need to code to use these tools?
+
+Not for Zapier. n8n can be used without code for simple workflows, but self-hosting it needs some technical skill.
+
+### Can WooCommerce do any of this on its own?
+
+WooCommerce sends order emails and low stock notifications, and it has webhooks that developers can connect to other services. Automation tools make those connections without code.
+
+### Which should I choose?
+
+Choose Zapier for the quickest start and the widest app support. Choose n8n if you want more control, are comfortable with technical setup, or want to keep data on your own server.
