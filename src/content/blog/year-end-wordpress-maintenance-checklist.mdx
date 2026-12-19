@@ -1,0 +1,110 @@
+---
+title: Year-End WordPress Maintenance Checklist for 2027
+description: A one-afternoon checklist to start 2027 with a WordPress site that is updated, backed up, secure, fast and easy to find, in the order that matters most.
+category: wordpress
+author: ailico-editorial
+kind: guide
+publishedAt: 2026-12-19T17:09:00Z
+cover: ../../assets/covers/year-end-wordpress-maintenance-checklist.svg
+coverAlt: A navy checklist with lime ticked boxes next to a blue clock face on a cream background
+tags: [wordpress, maintenance, security, backups, site-speed]
+featured: false
+affiliateDisclosure: false
+editorNotes:
+  - "Facts about WordPress 7.2 and WooCommerce 11.4 come from the site's own guides, sourced from the official release posts."
+  - When the planned backup, staging and login security posts are live, link them from the matching steps.
+---
+import { Callout } from '../../components/blog/editorial.ts';
+
+The quiet days between the holidays and the new year are a good time to look after your website. A few hours now prevents the kind of problems that are much harder to fix in a busy month: a failed backup, a hacked plugin, an expired domain.
+
+This checklist is in order of importance. If you only have an hour, do the first three sections.
+
+<Callout variant="tip" title="Before you start">
+Take a full backup and, if you can, work on a staging copy for anything that changes the site. Do the work at a quiet time for your visitors.
+</Callout>
+
+## 1. Backups
+
+- **Check that backups are running.** Look at the date of the most recent one.
+- **Check where they are stored.** At least one copy should be outside your hosting account.
+- **Test a restore** to a staging site or spare subdomain. A backup you have never restored is a hope, not a plan.
+- **Check how long backups are kept**, so you can go back far enough if a problem goes unnoticed.
+
+## 2. Updates
+
+- **Update WordPress core.** WordPress 7.2 was released on December 8, 2026. Our [WordPress 7.2 guide](/blog/wordpress-7-2-whats-new/) explains what changed.
+- **Update plugins and themes**, testing on staging first for stores and complex sites.
+- **Update WooCommerce** if you run a store, and make sure you have the December 10 security update. Our [WooCommerce 11.4 guide](/blog/woocommerce-11-4-update-what-to-check/) has the details.
+- **Check your PHP version** with your host, and plan an upgrade if it is old, after checking that your plugins support the newer version.
+
+## 3. Security
+
+- **Review user accounts.** Remove people who no longer need access, and check that nobody has a higher role than they need.
+- **Turn on two-factor sign-in** for every administrator.
+- **Change important passwords**: hosting, WordPress admin, FTP or SFTP and your domain registrar.
+- **Delete unused plugins and themes.** Inactive code can still be attacked.
+- **Run a security scan** with a security plugin or your host's scanner.
+
+## 4. Domain, hosting and renewals
+
+- **Check your domain's expiry date** and turn on auto-renew.
+- **Check your SSL certificate** is valid and renews automatically.
+- **List every paid plugin, theme and service**, with renewal dates, so nothing lapses by surprise.
+- **Review your hosting plan.** If the site has grown, check that the plan still fits.
+
+## 5. Plugin clean-up
+
+- **List every active plugin** and ask whether you still need it.
+- **Check when each was last updated.** Plugins that have not been updated in a year or more are a risk.
+- **Look for overlap**, such as two SEO plugins or two caching plugins, which often cause problems.
+
+Our list of the [best WordPress plugins for small business websites](/blog/best-wordpress-plugins-for-small-business-websites/) can help you choose replacements.
+
+## 6. Speed
+
+- **Test your key pages** with a speed testing tool, on mobile.
+- **Compress large images** and check that new uploads are resized.
+- **Check your caching** is working after recent updates.
+- **Clean the database** of old revisions, spam comments and expired temporary data, after a backup.
+
+For stores, see our guide to [speeding up a slow WooCommerce store](/blog/how-to-speed-up-a-slow-woocommerce-store/).
+
+## 7. Search and content
+
+- **Check Google Search Console** for errors, security issues and pages that are not indexed.
+- **Find your top pages** and check that they are still accurate.
+- **Fix broken links**, internal and external.
+- **Update posts with old dates or facts in the title**, such as last year's date.
+- **Plan next year's content** around the keywords your readers search for. Our guide on [finding low-competition keywords](/blog/how-to-find-low-competition-keywords/) is a good place to start.
+
+## 8. Legal and contact pages
+
+- **Update the copyright year** in your footer if it is not automatic.
+- **Review your privacy policy and cookie notice** against the tools you now use.
+- **Test your contact form** and check that messages arrive.
+- **Check your business details** such as address, phone and opening hours.
+
+## 9. Forms, emails and checkout
+
+- **Send a test message** through every form.
+- **For stores, place a test order** and check every email in the process.
+- **Check that site emails are not landing in spam.**
+
+<Callout variant="note" title="Write it down">
+Keep a simple log of what you checked and changed, with the date. Next year, this checklist takes half the time, and if something breaks in between, you know what changed.
+</Callout>
+
+## FAQ
+
+### How often should I do WordPress maintenance?
+
+Updates and backup checks are best done every week or two. A full review like this one once or twice a year is enough for most small sites.
+
+### Can I automate this?
+
+Partly. Automatic backups, plugin updates and uptime monitoring help, but reviewing users, plugins and content still needs a person.
+
+### Should I turn on automatic plugin updates?
+
+For simple sites with well-maintained plugins, it is reasonable. For stores and complex sites, test updates first, because an automatic update can break checkout.
