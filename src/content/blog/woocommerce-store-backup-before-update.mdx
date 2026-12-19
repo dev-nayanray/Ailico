@@ -1,0 +1,125 @@
+---
+title: How to Back Up a WooCommerce Store Before You Update (and Restore It)
+description: A store backup is not the same as a blog backup, because orders keep coming in. Here is what to back up, when, and how to restore without losing new orders.
+category: wordpress
+author: ailico-editorial
+kind: guide
+publishedAt: 2026-12-18
+cover: ../../assets/covers/woocommerce-store-backup-before-update.svg
+coverAlt: A navy server card with three blue backup layers and a lime marker next to a blue circular arrow on a cream background
+tags: [woocommerce, backups, plugin-updates, wordpress, security]
+featured: false
+affiliateDisclosure: false
+editorNotes:
+  - "Sources checked 2026-12-19: UpdraftPlus listing on WordPress.org (free storage destinations, restore in free version, incremental backups paid)."
+  - When the planned staging site post is live, link it from the "Test the restore" section.
+---
+import { Callout } from '../../components/blog/editorial.ts';
+
+Every WooCommerce update guide starts with the same advice: take a backup first. For a blog, that is simple. For a store, it is a little harder, because orders, customers and stock levels keep changing while you work. A backup from this morning does not contain the orders placed this afternoon.
+
+This guide covers what a store backup needs to include, when to take it, where to keep it, and how to restore it without losing the orders that came in after it was made.
+
+<Callout variant="tip" title="The short version">
+Back up both the files and the database, keep at least one copy away from your web host, take a fresh backup right before every update, and update at a quiet time so that few orders arrive between the backup and the update. Test a restore once before you need it.
+</Callout>
+
+## What a WooCommerce backup must include
+
+A complete backup has two parts. Missing either one means you cannot fully restore the store.
+
+- **The database:** products, orders, customers, coupons, settings, pages and posts all live here. For a store, this is the part that changes every hour.
+- **The files:** WordPress core, your theme, your plugins and the uploads folder, which holds your product images and any downloadable products.
+
+Some backup tools let you back up only the database or only the files. That is useful for a quick extra copy, but your main backup should always include both.
+
+## Why a store backup is different
+
+On a blog, nothing much happens between a backup and a restore. On a store, every order placed in that gap is written to the database. If you restore an older database, those orders disappear from WooCommerce, even though the customers have paid and received confirmation emails.
+
+That leads to three practical rules:
+
+1. **Back up right before you update**, not the night before.
+2. **Update at your quietest time**, so that the gap holds as few orders as possible.
+3. **Note the time of the backup**, so you know which orders to check if you ever restore it.
+
+## Where to keep your backups
+
+Many hosts include automatic backups. They are useful, but they sit on the same company's systems as your site. If the hosting account has a problem, the backups may be out of reach too.
+
+Keep at least one copy somewhere else. Cloud storage such as Google Drive, Dropbox or Amazon S3 is a common choice. A sensible setup for a small store looks like this:
+
+- **Daily automatic backups** from your host or a backup plugin.
+- **A copy stored off the server**, in cloud storage you control.
+- **A manual backup** right before every plugin, theme or WordPress update.
+- **Several days of history**, so you can go back past a problem that took a while to notice.
+
+## Ways to back up a WooCommerce store
+
+### Your host's backup tool
+
+Most hosting panels offer backups, often with a one-click restore. Check how often they run, how long they are kept and whether you can download a copy. If you can only restore the whole account, rather than just the database or just the files, keep that in mind for later.
+
+### A backup plugin
+
+A plugin gives you control over the schedule and where copies are stored. UpdraftPlus is one of the most widely used. According to its WordPress.org listing, the free version can store backups in Dropbox, Google Drive, Amazon S3 and other services, and includes restore. Incremental backups, which save only what changed since the last full backup, are part of the paid version.
+
+For busy stores, look for a tool that can back up the database more often than the files, or one designed for real-time backups of WooCommerce orders. Our list of the [best WordPress plugins for small business websites](/blog/best-wordpress-plugins-for-small-business-websites/) covers backup plugins alongside other essentials.
+
+### A manual export
+
+If you are comfortable with your hosting panel, you can export the database with phpMyAdmin and download the files by FTP or the file manager. It works, but it is easy to miss something, so treat it as an extra copy rather than your main method.
+
+## A pre-update backup routine
+
+1. **Pick a quiet time.** Check your order history for the hours with the fewest orders.
+2. **Run a full backup** of files and database, and wait for it to finish.
+3. **Check that the backup exists** in the storage location and that its size looks normal.
+4. **Write down the time** the backup finished.
+5. **Run the update**, ideally after testing it on a staging copy first.
+6. **Test the key pages:** shop, a product, the cart and a test checkout.
+
+Our [WooCommerce 11.4 update guide](/blog/woocommerce-11-4-update-what-to-check/) has a full checklist of what to test after an update.
+
+## How to restore without losing orders
+
+If an update breaks the store, you have two options. Choose based on what broke.
+
+### Option 1: Restore only the files
+
+If a plugin or theme update caused the problem and the database is fine, restore only the files, or simply roll back the one plugin that caused it. Your orders stay untouched, because they live in the database. This is the safest option when it fits.
+
+### Option 2: Restore the database too
+
+If the update changed the database in a way that broke the store, you may need to restore the database as well. Before you do:
+
+1. **Put the store in maintenance mode** so no new orders arrive during the restore.
+2. **Export the orders placed since the backup.** WooCommerce lets you filter orders by date in the Orders screen. Note each order number, customer and item, or export them with an export tool.
+3. **Restore the backup.**
+4. **Re-create or reconcile the missing orders.** Check your payment provider's dashboard, which keeps its own record of every payment, and make sure every paid order is fulfilled.
+
+<Callout variant="warning" title="Payments are not reversed by a restore">
+Restoring an old database does not refund anyone. Customers who paid after the backup have still paid. Use your payment provider's records to make sure each of them gets their order.
+</Callout>
+
+## Test the restore before you need it
+
+A backup you have never restored is a backup you hope works. Once, on a quiet day, restore a recent backup to a staging site or a spare subdomain and check that the shop, products and orders appear. It takes an hour and tells you exactly what to do when it matters.
+
+## FAQ
+
+### How often should I back up a WooCommerce store?
+
+At least daily for the database, and more often for a busy store. Files change less often, so a daily or weekly file backup is usually enough, plus a full backup before every update.
+
+### Are my host's backups enough?
+
+They are a good start, but keep at least one copy outside your hosting account, so a problem with the account does not take your backups with it.
+
+### Will restoring a backup delete new orders?
+
+Restoring the database will remove anything added after the backup was taken, including orders. Restore only the files when you can, and export recent orders before you restore the database.
+
+### Do I need a paid backup plugin?
+
+Not necessarily. Free tools can make full backups and store them in the cloud. Paid features such as incremental or real-time backups become more useful as order volume grows.
