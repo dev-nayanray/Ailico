@@ -1,0 +1,113 @@
+---
+title: "WooCommerce SEO Checklist for 2027: Fixes for Product and Category Pages"
+description: Fifteen WooCommerce SEO fixes in priority order, from product titles and structured data to thin category pages, duplicate content and site speed.
+category: seo
+author: ailico-editorial
+kind: guide
+publishedAt: 2026-12-19T17:10:00Z
+cover: ../../assets/covers/woocommerce-seo-checklist-2027.svg
+coverAlt: A navy page with cream text lines next to a large lime magnifying glass on a cream background
+tags: [woocommerce, seo, product-pages, category-pages, structured-data]
+featured: false
+affiliateDisclosure: false
+editorNotes:
+  - Evergreen guidance. GTIN and MPN details match the WooCommerce 9.2 and 11.4 notes checked for the product schema post.
+  - When the planned product schema, product keyword and Merchant Center posts are live, link them from the matching fixes.
+---
+import { Callout } from '../../components/blog/editorial.ts';
+
+Most WooCommerce stores have the same handful of SEO problems: product titles nobody searches for, category pages with no text, supplier descriptions copied across dozens of sites, and pages that are slow on mobile. The good news is that these are fixable without any special tools.
+
+This checklist puts fifteen fixes in priority order. Start at the top, work down, and focus on your best-selling products and categories first.
+
+<Callout variant="tip" title="Where to start">
+Open Google Search Console, look at the Pages report and the Performance report, and list the ten product and category pages that get the most impressions. Apply this checklist to those pages first.
+</Callout>
+
+## Foundations
+
+### 1. Make sure Google can index your store
+
+In **Settings → Reading**, check that search engines are not blocked. In Search Console, look for product and category pages listed as not indexed, and find out why.
+
+### 2. Submit your sitemap
+
+Most SEO plugins create an XML sitemap. Submit it in Search Console so Google can find every product and category.
+
+### 3. Use clean, readable URLs
+
+In **Settings → Permalinks**, use a structure that includes the product name. Avoid changing URLs on established products. If you must, set up a redirect from the old address.
+
+## Product pages
+
+### 4. Write product titles people search for
+
+Include the brand, the product type and the attributes shoppers search for, such as size, colour or capacity. "Acme Insulated Steel Bottle, 750 ml" beats "The Adventurer".
+
+### 5. Replace supplier descriptions
+
+If you copied the manufacturer's description, so did every other shop. Rewrite it with your own details: who the product suits, how it is used and what is in the box.
+
+### 6. Add a meta title and description
+
+Your SEO plugin lets you set what appears in search results. Write a description that says what the product is and why to buy from you, such as free delivery or a warranty.
+
+### 7. Add product identifiers and structured data
+
+Add a GTIN (the barcode number) where the product has one, plus brand and MPN. WooCommerce 9.2 and later include a GTIN field, and WooCommerce 11.4 adds an MPN field. Test a few product pages in Google's Rich Results Test to check that the product data is read correctly.
+
+### 8. Describe images properly
+
+Give each product image a descriptive file name and alt text, such as "blue-steel-water-bottle-750ml.jpg" and "Blue steel water bottle with a carry loop". It helps image search and accessibility.
+
+### 9. Handle out-of-stock products carefully
+
+Do not delete products that are temporarily out of stock. Keep the page, show when it will be back, and suggest alternatives. For products discontinued for good, redirect the page to the closest replacement or category.
+
+## Category pages
+
+### 10. Add text to category pages
+
+Category pages often rank for broader searches than product pages, but many stores leave them as a bare grid of products. Add a short introduction under **Products → Categories** that says what the category contains and who it is for, using the words shoppers search for.
+
+### 11. Avoid thin and duplicate archives
+
+Tag pages, filtered pages and categories with one product can create many near-empty pages. Use tags sparingly, merge tiny categories, and let your SEO plugin keep low-value archive pages out of the index if needed.
+
+## Technical
+
+### 12. Speed up mobile pages
+
+Slow product pages cost rankings and sales. Compress images, use caching and remove plugins you do not need. Our guide to [speeding up a slow WooCommerce store](/blog/how-to-speed-up-a-slow-woocommerce-store/) covers the main fixes.
+
+### 13. Fix duplicate content from variations and parameters
+
+Sorting, filtering and tracking parameters can create many URLs for the same page. Make sure your SEO plugin sets canonical URLs so Google knows which version to index.
+
+### 14. Fix broken links and missing pages
+
+Check Search Console for 404 errors, and redirect old product URLs to the right new page.
+
+## Content
+
+### 15. Write helpful guides that link to products
+
+Buying guides and how-to articles attract searchers who are still deciding. Link from them to the relevant categories and products. Our guide on [finding low-competition keywords](/blog/how-to-find-low-competition-keywords/) shows how to choose topics you can rank for.
+
+<Callout variant="note" title="Track a few numbers">
+In Search Console, note the clicks and impressions for your top pages before you start, then compare after six to eight weeks. SEO changes take time to show.
+</Callout>
+
+## FAQ
+
+### Do I need a paid SEO plugin for WooCommerce?
+
+Free versions of the main SEO plugins cover titles, descriptions, sitemaps and basic structured data. Paid versions add extra product schema and other features that larger stores may find useful.
+
+### How long does WooCommerce SEO take to work?
+
+Changes to titles and descriptions can show within weeks. Rankings for competitive terms usually take months.
+
+### Should I noindex tag pages?
+
+If your tag pages are thin or duplicate your categories, keeping them out of the index is often sensible. If they are useful, well-filled pages, keep them.
