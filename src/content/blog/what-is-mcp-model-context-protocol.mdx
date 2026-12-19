@@ -1,0 +1,95 @@
+---
+title: "What Is MCP (Model Context Protocol)? A Plain-English Guide for Small Businesses"
+description: MCP is how AI assistants like Claude connect to your apps and data. What it is, how it works, real examples for small businesses and the safety basics, without the jargon.
+category: ai-tools
+author: ailico-editorial
+kind: guide
+publishedAt: 2026-12-21T03:00:00Z
+cover: ../../assets/covers/what-is-mcp-model-context-protocol.svg
+coverAlt: A navy hub with a lime centre connected by blue lines to blue and lime app blocks on a cream background
+tags: [mcp, ai-tools, ai-agents, claude, automation]
+featured: false
+affiliateDisclosure: false
+editorNotes:
+  - "Sources checked 2026-12-19: modelcontextprotocol.io architecture overview (hosts, clients, servers, STDIO and Streamable HTTP, tools, resources, prompts; spec 2026-07-28), Google Workspace Updates 24 Nov 2026, WordPress and WooCommerce MCP docs, Claude Help Center."
+---
+import { Callout, ComparisonTable } from '../../components/blog/editorial.ts';
+
+If you have used an AI assistant recently, you may have seen the words "connectors", "MCP server" or "Model Context Protocol" in its settings. They all point to the same idea: a standard way for an AI assistant to connect to other apps, so it can read your data and, if you allow it, take actions for you.
+
+You do not need to be a developer to use MCP, but it helps to understand what it is before you connect your email, your shop or your files. This guide explains it in plain English, with examples for small businesses.
+
+## MCP in one sentence
+
+The Model Context Protocol is an open standard that lets AI applications connect to outside tools and data in the same way, whichever app is on the other end.
+
+A useful comparison is a plug socket. Before a standard, every appliance needed its own kind of plug. With MCP, an app builds one "socket" (an MCP server), and any AI assistant that supports MCP can plug into it.
+
+## The three parts: host, client and server
+
+The official MCP documentation describes three participants:
+
+- **The host** is the AI application you use, such as Claude Desktop, Claude Code or VS Code.
+- **The client** is the part inside the host that keeps a connection open to one server. A host creates one client per server.
+- **The server** is the program that gives the AI access to something, such as your files, your calendar or your online shop.
+
+So when you connect, say, your Notion workspace to Claude, Claude is the host, Notion's MCP server provides the access, and Claude creates a client to talk to it.
+
+## Local and remote servers
+
+MCP servers can run in two places:
+
+<ComparisonTable
+	caption="Local and remote MCP servers"
+	columns={['', 'Local server', 'Remote server']}
+	rows={[
+		{ label: 'Where it runs', values: ['On your own computer', 'On the provider’s servers, over the internet'] },
+		{ label: 'How it connects', values: ['Standard input and output (STDIO)', 'Streamable HTTP'] },
+		{ label: 'Typical users', values: ['One person, often a developer', 'Many users of a service'] },
+		{ label: 'Example', values: ['A server that reads files on your laptop', 'A shop, payment or workspace provider’s hosted server'] },
+	]}
+/>
+
+For most small business owners, remote servers are the easy option. You add a web address in your AI assistant, sign in to the service, and you are connected.
+
+## What a server can offer: tools, resources and prompts
+
+According to the MCP documentation, servers can offer three kinds of thing:
+
+- **Tools:** actions the AI can carry out, such as searching orders, creating a draft email or updating a product.
+- **Resources:** information the AI can read for context, such as a file or a database record.
+- **Prompts:** ready-made templates that help structure a task.
+
+Tools are the part to think about most carefully, because they are how an AI assistant can change things in your accounts.
+
+## Real examples for a small business
+
+MCP is moving fast in 2026, and several services that small businesses use now offer it:
+
+- **Google Workspace:** Google made its Workspace MCP servers generally available on 24 November 2026, covering apps such as Gmail, Drive, Docs, Sheets and Calendar. From 1 February 2027, Google requires AI agents to use these servers or its command-line tool to reach Workspace data.
+- **WordPress:** the WordPress MCP Adapter lets AI assistants use "abilities" registered on a WordPress site. It needs WordPress 6.9 or later.
+- **WooCommerce:** WooCommerce exposes store operations, such as querying products and orders, as abilities that AI assistants can use. WooCommerce describes its MCP support as a developer preview.
+- **Claude:** you can add remote MCP servers as custom connectors in Claude, and free users can add one.
+
+In practice, that means you could ask an AI assistant, "Which orders from last week are still unpaid?" or "Draft replies to this week's customer emails about delivery", and it can look the answer up in your real systems instead of guessing.
+
+## What MCP does not do
+
+MCP is only the connection. It does not decide what the AI does with the access, and it does not make an AI assistant smarter on its own. The quality of the results still depends on the assistant, the server and your instructions.
+
+It also does not replace good habits. If you connect an assistant to your email and your shop, it can act in both. That is powerful, and it is why safety matters.
+
+<Callout variant="warning" title="The three safety basics">
+Connect only servers built by organisations you trust. Give each one the least access it needs, such as read-only where possible. And keep actions that send, delete or spend money behind a confirmation step, so you approve them before they happen.
+</Callout>
+
+## How to get started
+
+1. **Pick one task** that wastes your time, such as finding order details or summarising emails.
+2. **Check whether the app you use offers an official MCP server** or connector. Prefer official ones from the service itself.
+3. **Connect it in your AI assistant** and start with read-only questions.
+4. **Add write access later,** once you trust the results, and keep approvals switched on.
+
+If you are choosing an assistant first, our [ChatGPT vs Claude vs Gemini comparison](/blog/chatgpt-vs-claude-vs-gemini/) covers the differences. And if you run a WooCommerce shop, read our guide to [AI shopping agents](/blog/woocommerce-ai-shopping-agents/), which covers the customer side of the same change.
+
+MCP is quickly becoming the standard way AI assistants plug into the tools businesses already use. Learning the basics now means you can use it with confidence rather than switching it on blindly.
