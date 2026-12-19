@@ -1,0 +1,136 @@
+---
+title: "WooCommerce VAT Setup for UK Stores: Rates, VAT-Inclusive Prices and Invoices"
+description: How to set up VAT in WooCommerce for a UK shop, step by step, with the 20%, 5% and 0% rates, prices that include VAT, tax classes for products and simple VAT invoices.
+category: wordpress
+author: ailico-editorial
+kind: guide
+publishedAt: 2026-12-19T19:03:00Z
+cover: ../../assets/covers/woocommerce-vat-setup-uk.svg
+coverAlt: A navy product card with a blue barcode panel next to a large lime price tag on a cream background
+tags: [uk, vat, woocommerce, tax, hmrc, ecommerce]
+featured: false
+affiliateDisclosure: false
+editorNotes:
+  - "Sources checked 2026-12-19: GOV.UK VAT rates and registration threshold (£90,000), GOV.UK how VAT works (include VAT in prices), HMRC VATREC16042 (less detailed invoices up to £250), WooCommerce Setting up taxes docs."
+  - "UK-only setup. Selling abroad, Northern Ireland goods rules and VAT schemes are out of scope and the post says so."
+---
+import { Callout, ComparisonTable } from '../../components/blog/editorial.ts';
+
+Most WooCommerce tax tutorials are written for US sales tax, with rates that change by state and city. A UK shop is simpler in some ways and stricter in others. There are only a few VAT rates, but shoppers expect to see prices that already include VAT, and your receipts have to meet HMRC's rules.
+
+This guide walks through a clean VAT setup for a shop that sells to customers in the UK: when you need to register, which rates to add, how to make WooCommerce show VAT-inclusive prices without penny rounding errors, and what your invoices need to show.
+
+<Callout variant="warning" title="Check your own VAT position">
+This is a setup guide, not tax advice. If you sell abroad, trade from Northern Ireland, use a special VAT scheme or sell a mix of standard, reduced and zero-rated goods, ask an accountant how the rules apply to you before you change your settings.
+</Callout>
+
+## Do you need to charge VAT at all?
+
+You must register for VAT once your VAT taxable turnover goes over **£90,000**, according to GOV.UK. Below that, registering is optional. Some small sellers register voluntarily, for example to reclaim VAT on stock and equipment, but it means charging VAT to customers too.
+
+If you are not VAT registered, leave taxes switched off in WooCommerce. Charging VAT when you are not registered is not allowed.
+
+## The UK VAT rates
+
+GOV.UK lists three rates. Most products in a typical online shop are standard rated.
+
+<ComparisonTable
+	caption="UK VAT rates (GOV.UK)"
+	columns={['Rate', 'Percentage', 'Examples from GOV.UK']}
+	rows={[
+		{ label: 'Standard rate', values: ['20%', 'Most goods and services'] },
+		{ label: 'Reduced rate', values: ['5%', 'Some goods, such as children’s car seats and home energy'] },
+		{ label: 'Zero rate', values: ['0%', 'Most food and children’s clothes'] },
+	]}
+/>
+
+Some things are exempt from VAT altogether, such as postage stamps and financial and property transactions. Exempt is not the same as zero rated, so check HMRC's guidance on rates for any product you are unsure about.
+
+## Why UK prices should include VAT
+
+GOV.UK says VAT-registered businesses must include VAT in the price of goods and services. Shoppers in the UK expect the price on the product page to be the price they pay. If a £24 candle turns into £28.80 at checkout, many will leave. So for a shop selling to the public, set WooCommerce up to show prices including VAT everywhere.
+
+## Step-by-step: VAT settings in WooCommerce
+
+### 1. Switch on taxes
+
+Go to **WooCommerce → Settings → General**, tick **Enable tax rates and calculations** and save. A **Tax** tab now appears in the settings. If the tax options are greyed out, an extension may be calculating tax automatically. WooCommerce's documentation says to set automated taxes to disabled first.
+
+### 2. Choose how you enter prices
+
+In **WooCommerce → Settings → Tax**, set **Prices entered with tax** to **Yes, I will enter prices inclusive of tax**. You then type £24.00 for a £24 candle, and WooCommerce works out the VAT inside that price. This is the natural choice for a UK shop, because your prices are VAT-inclusive.
+
+### 3. Set where tax is calculated from
+
+**Calculate tax based on** offers the customer's shipping address, billing address or your shop's base address. For a shop that only sells within the UK, the result is the same 20%, 5% or 0% either way. If you plan to sell abroad, this setting matters a lot, and you should get advice before you change it.
+
+### 4. Add tax classes
+
+WooCommerce always has a **Standard** class. In **Additional tax classes**, make sure you have **Reduced rate** and **Zero rate**, one per line. You only need the classes for goods you actually sell.
+
+### 5. Enter the rates
+
+Open each class and click **Insert row**:
+
+<ComparisonTable
+	caption="Rate rows for a UK-only shop"
+	columns={['Tax class', 'Country code', 'Rate %', 'Tax name', 'Shipping']}
+	rows={[
+		{ label: 'Standard', values: ['GB', '20', 'VAT', 'Ticked'] },
+		{ label: 'Reduced rate', values: ['GB', '5', 'VAT', 'Ticked'] },
+		{ label: 'Zero rate', values: ['GB', '0', 'VAT', 'Ticked'] },
+	]}
+/>
+
+Leave priority at 1 and **Compound** unticked. Click **Save changes** on each class.
+
+### 6. Give each product the right class
+
+Every product uses the Standard class unless you change it. For a reduced or zero-rated product, edit it, open **General → Tax class** and pick the right class. If you sell a mixed catalogue, sort products by tax class before you go live and check each one.
+
+### 7. Shipping VAT
+
+Leave **Shipping tax class** on **Shipping tax class based on cart items**. WooCommerce then applies the cart's rate to delivery: if the order contains a standard-rated product, shipping gets the standard rate. Mixed baskets of standard and zero-rated goods can need a different treatment for postage, so ask your accountant if most of your orders are mixed.
+
+### 8. How prices are shown
+
+Set both **Display prices in the shop** and **Display prices during cart and checkout** to **Including tax**. Add a **Price display suffix** such as `inc. VAT` if you want it on product pages. Under **Display tax totals**, choose **As a single total** for a simple "VAT" line, or **Itemised** if you sell goods at more than one rate.
+
+<Callout variant="tip" title="Avoid penny rounding errors">
+WooCommerce warns that mixing inclusive and exclusive settings causes off-by-one-penny totals. Keep all three settings on "including tax" and, if WooCommerce shows its **Use recommended settings** button, use it. Then place a test order with a few items and check the totals by hand.
+</Callout>
+
+## Test before you go live
+
+Place three test orders: one standard-rated item, one zero-rated item and a mixed basket with shipping. For each, check that:
+
+- the product page price equals the line price in the basket,
+- the VAT line equals one sixth of the standard-rated part (the VAT inside a 20% inclusive price),
+- shipping is taxed the way you expect, and
+- the order email and admin order screen show the same totals.
+
+A [staging site](/blog/woocommerce-staging-site/) is the safest place to try these settings if your shop is already trading.
+
+## VAT invoices and receipts
+
+If your customers are mostly the public, a simple receipt is usually enough. HMRC's guidance on retailers says that where a sale is **£250 or less** including VAT, you can give a less detailed VAT invoice. It must show:
+
+- your business name and address,
+- your VAT registration number,
+- the date of the sale,
+- a description of what was sold,
+- the total amount payable including VAT, and
+- the VAT rate that applies, with the VAT-inclusive total for each rate if you use more than one.
+
+For sales over £250, or when a business customer asks for a full VAT invoice, more details are needed. HMRC lists them in its invoicing guidance.
+
+WooCommerce does not create PDF invoices on its own, so most UK shops add an invoice plugin that attaches a VAT invoice to the order email. Whichever plugin you use, check one of its invoices against the list above before you rely on it.
+
+## Common mistakes to avoid
+
+- **Charging VAT before you are registered.** Only switch taxes on once you have a VAT number.
+- **Entering prices exclusive of VAT** and then showing them inclusive. It works, but it is the setup most likely to create penny differences.
+- **Forgetting zero-rated products.** Children's clothes and most food need the Zero rate class, or you will overcharge.
+- **Not checking after updates.** After a WooCommerce update, place a quick test order. Our [backup before you update](/blog/woocommerce-store-backup-before-update/) guide covers a safe routine.
+
+Getting VAT right is mostly a one-off job. Set the rates, show inclusive prices, test a few orders and make sure your invoices carry your VAT number. After that, WooCommerce does the sums for you on every order.

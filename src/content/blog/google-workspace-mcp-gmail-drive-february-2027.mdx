@@ -1,0 +1,80 @@
+---
+title: "Google Will Require MCP for AI Access to Gmail and Drive: What Changes on February 1, 2027"
+description: Google now requires AI agents to reach Workspace data through its MCP servers or CLI from February 1, 2027. What changed, who is affected and what small businesses should check.
+category: ai-tools
+author: ailico-editorial
+kind: guide
+publishedAt: 2026-12-19T19:02:00Z
+cover: ../../assets/covers/google-workspace-mcp-gmail-drive-february-2027.svg
+coverAlt: A navy envelope with a blue fold next to a stack of blue, lime and navy bars on a cream background
+tags: [mcp, google-workspace, gmail, google-drive, ai-agents, security]
+featured: false
+affiliateDisclosure: false
+editorNotes:
+  - "Sources checked 2026-12-19: Google Workspace Updates blog, 24 Nov 2026 (MCP servers and CLI GA, usage tiers, 1 Feb 2027 enforcement, 1 Apr 2027 Scaled tier billing, admin controls)."
+  - The announcement does not say what happens to non-agent API access or give edition-by-edition detail; the post says so. Re-check before updating.
+---
+import { Callout, ComparisonTable } from '../../components/blog/editorial.ts';
+
+If you use an AI tool that reads your Gmail, files your Drive documents or books meetings in your Google Calendar, a change from Google matters to you. On 24 November 2026, Google announced that its Workspace MCP servers and Workspace command-line tool (CLI) are generally available, and that AI agents must use them to reach Workspace data. Google says technical enforcement starts on **1 February 2027**.
+
+This guide explains what Google announced, what it means for the AI tools you use and what to check before February.
+
+## What Google announced
+
+According to the Google Workspace Updates blog post of 24 November 2026:
+
+- **Workspace MCP servers are generally available.** These are servers hosted by Google that let cloud and web-based AI agents connect to Workspace through pre-built tools. Supported apps are Gmail, Google Drive, Docs, Sheets, Slides, Calendar, Chat and Tasks, with Keep listed as coming soon.
+- **The Workspace CLI is generally available.** It is a command-line tool for agents that work in a terminal, such as developer tools and sandboxes.
+- **AI agents must use them.** Google says AI agents and similar tools must use the Workspace MCP servers or the CLI to reach Workspace data, rather than calling the REST APIs directly. Technical enforcement begins on 1 February 2027.
+- **New usage tiers.** Workspace APIs, including MCP and the CLI, now have a free Standard tier with published limits and a Scaled tier with higher quotas. From 1 April 2027, Scaled tier users pay only for usage above daily free allowances.
+- **More admin control.** Admins get controls for external AI tools, MCP servers, the CLI and APIs, plus rules that can require a person to confirm sensitive actions.
+
+<ComparisonTable
+	caption="Key dates from Google’s announcement"
+	columns={['Date', 'What happens']}
+	rows={[
+		{ label: '24 November 2026', values: ['MCP servers, CLI and usage tiers announced; rolling out over about two weeks'] },
+		{ label: '1 February 2027', values: ['Technical enforcement of the MCP or CLI requirement for AI agents begins'] },
+		{ label: '1 April 2027', values: ['Scaled tier billing starts for Gmail, Calendar and Drive APIs, the CLI and MCP servers'] },
+	]}
+/>
+
+## What it means for small businesses
+
+Most small businesses do not build AI agents themselves. They use apps that do it for them: AI email assistants, meeting schedulers, document tools and chat assistants with Gmail or Drive connectors. The change affects you through those apps.
+
+**If an AI tool reaches your Gmail or Drive,** its maker needs to move to Google's MCP servers or CLI. Well-maintained tools will handle this behind the scenes. Tools that have not moved may stop working, slow down or need you to reconnect.
+
+**If you only use Gmail and Drive yourself,** with no AI tools connected, nothing changes for you.
+
+Google's post does not spell out what happens to other, non-agent uses of its APIs, or give details by Workspace edition. If you rely on a custom integration, ask whoever built it.
+
+<Callout variant="tip" title="Ask your AI tool vendors now">
+Send a short message to the maker of each AI tool that touches your Google account: "Will your tool keep working with Google Workspace after 1 February 2027, and have you moved to Google's Workspace MCP servers or CLI?" A clear answer now saves a broken workflow in February.
+</Callout>
+
+## What Workspace admins should check
+
+If you manage Google Workspace for your business, Google's announcement points to a few settings worth reviewing:
+
+1. **See which AI tools have access.** In the Admin console, go to **Security → API Controls** to manage access for external AI tools, MCP servers, the CLI and APIs.
+2. **Turn on confirmations for sensitive actions.** Google describes human-in-the-loop rules, where routine actions run smoothly but sensitive ones, such as reading external files or sharing data, can require the user to confirm.
+3. **Rely on your existing protections.** Google says existing user-level data loss prevention (DLP) rules apply to agent use automatically, and audit logs record agent actions and user confirmations.
+4. **Check usage for in-house tools.** If you built your own agent, check which usage tier it needs before 1 April 2027. Google says internal-use projects can be marked as internal so higher limits stay included in the Workspace subscription.
+
+## Why Google is doing this
+
+Google frames the change as giving organisations a consistent, controlled way for AI agents to work with Workspace data. Routing agents through MCP servers and the CLI means Google's admin controls, confirmation rules, data protection rules and audit logs apply in one place, instead of every tool calling the APIs its own way.
+
+For small businesses, the practical benefit is visibility. Once agents use a single route, you can see and control what they do with your email and files.
+
+## A short checklist before 1 February 2027
+
+- List every AI tool connected to your Google account or Workspace domain.
+- Ask each vendor whether they have moved to Workspace MCP or the CLI.
+- Remove tools you no longer use.
+- If you are an admin, review **Security → API Controls** and set confirmation rules for sensitive actions.
+- If you built your own integration, test it against Google's MCP servers before February.
+
+Before you connect more tools to your Google account, our [AI use policy for small teams](/blog/ai-use-policy-small-team/) helps you decide which tools should have access and what they may do. For a wider list of options, see our guide to [free AI tools for small businesses](/blog/free-ai-tools-for-small-businesses/).

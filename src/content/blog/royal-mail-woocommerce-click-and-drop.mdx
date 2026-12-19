@@ -1,0 +1,118 @@
+---
+title: "Royal Mail Shipping in WooCommerce: Set Up Click & Drop for Labels and Tracking"
+description: Connect your WooCommerce shop to Royal Mail Click & Drop, import paid orders, print labels and send tracking back to customers, with the settings that stop orders going missing.
+category: wordpress
+author: ailico-editorial
+kind: guide
+publishedAt: 2026-12-19T19:05:00Z
+cover: ../../assets/covers/royal-mail-woocommerce-click-and-drop.svg
+coverAlt: A navy parcel box with a lime label next to a blue shipping label with a cream barcode on a cream background
+tags: [uk, royal-mail, shipping, woocommerce, click-and-drop, ecommerce]
+featured: false
+affiliateDisclosure: false
+editorNotes:
+  - "Sources checked 2026-12-19: Royal Mail Click & Drop page (free, OBA over 20 parcels a week, 130,000+ drop-off points) and Click & Drop Help Centre article on WooCommerce integration (requirements, import rules, tracking write-back)."
+  - No postage prices in the post on purpose. Link readers to Royal Mail's own price pages instead.
+---
+import { Callout, ComparisonTable } from '../../components/blog/editorial.ts';
+
+For a small UK shop, Royal Mail is often the default carrier: customers know it and there is usually a post office or drop-off point nearby. The slow part is admin. Copying addresses from WooCommerce into a postage website, then pasting tracking numbers back into each order, does not scale past a handful of orders a day.
+
+Royal Mail's **Click & Drop** solves most of that. It pulls paid orders straight from WooCommerce, lets you buy and print labels in bulk, and can send the tracking number back to the order. This guide shows how to connect it and how to set up your shop so orders import cleanly.
+
+## What Click & Drop is and what it costs
+
+Click & Drop is Royal Mail's online tool for buying and printing postage and managing orders. Royal Mail says it is **free to use with no monthly costs**: you pay only for the postage you buy. It can import orders from marketplaces and shop platforms, including WooCommerce, Etsy, eBay, Amazon and Shopify, as well as from spreadsheets.
+
+Other features listed by Royal Mail:
+
+- shipping rules that apply the right service to orders automatically,
+- reports of despatched orders you can export to Excel, and
+- collections from your premises or drop-off at more than 130,000 points.
+
+Royal Mail points businesses sending **more than 20 parcels a week** towards an **Online Business Account**, which offers discounted rates and specialist support. Below that, you pay by card or PayPal as you go.
+
+<Callout variant="note" title="Check postage prices on Royal Mail's site">
+Royal Mail changes its prices from time to time. We have left prices out of this guide on purpose. Check the current rates for each service and size on Royal Mail's own price pages before you set your shipping charges.
+</Callout>
+
+## Before you connect: four things WooCommerce needs
+
+Royal Mail's help centre lists requirements for the WooCommerce integration. Check these first, because most failed connections come from one of them:
+
+<ComparisonTable
+	caption="Click & Drop requirements for WooCommerce (Royal Mail Help Centre)"
+	columns={['Requirement', 'What to check']}
+	rows={[
+		{ label: 'HTTPS', values: ['Your store URL must start with https://. Plain http:// is not supported.'] },
+		{ label: 'Permalinks', values: ['In Settings → Permalinks, use any option except "Plain".'] },
+		{ label: 'Versions', values: ['WooCommerce 5.8 or higher and WordPress 4.4 or higher.'] },
+		{ label: 'Store URL', values: ['Use the Site URL from WooCommerce → Status, not the Home URL.'] },
+	]}
+/>
+
+## Connect WooCommerce to Click & Drop
+
+1. In Click & Drop, open **Settings** and click **Go** next to **Channels and Stores** on the Integrations page.
+2. Click **Add new integration** and choose **WooCommerce**.
+3. In WordPress, go to **WooCommerce → Status**. Under **WordPress environment**, copy the **Site URL**.
+4. Paste it into the **Store URL** field in Click & Drop and click **Connect to WooCommerce**. If it fails, try the address with and without `www`.
+5. WooCommerce shows a permissions screen. Click **Approve**. Royal Mail notes that it often asks for full store access but only imports the data it needs for labels and documents.
+6. Follow the link back to Click & Drop and click **Update and Activate**.
+7. Choose your options, such as using the customer's billing phone and email for delivery notifications.
+
+You do not need to create REST API keys by hand. The approval step handles the connection.
+
+## Which orders import, and why some do not
+
+This is where most shops get stuck. According to Royal Mail, Click & Drop only downloads orders that meet all of these rules:
+
+- the order status is **Processing**,
+- the order is **no older than 7 days**,
+- it has a **shipping method**,
+- every product has a **weight**, and
+- quantities are **whole numbers**.
+
+New orders import roughly every 15 to 30 minutes, so do not panic if a sale from five minutes ago is not there yet.
+
+<Callout variant="tip" title="Add weights to every product">
+Missing weights are the most common reason an order never shows up. In WooCommerce, open each product, go to **Shipping** in the product data box and enter a weight. Include packaging if you can, because Royal Mail prices by weight and size.
+</Callout>
+
+## Send tracking back to WooCommerce
+
+Click & Drop can mark the order as despatched in WooCommerce and add the tracking number as an order note:
+
+1. Turn on **Mark orders as despatched on channel**.
+2. Turn on **Send tracking information as order notes**.
+3. Keep the default message or click **Use custom text template**. You can use `{ShippingMethodName}`, `{TrackingNumber}` and `{TrackingUrl}` in the text.
+4. Click **Update** to save.
+
+Status updates go back to WooCommerce roughly every 30 minutes. Tracking notes only work for tracked services, and Royal Mail says delivery confirmation numbers are not passed to customers.
+
+If you want customers to see the tracking note, make it a note to customer, or check that your template wording makes sense in the order email.
+
+## Set up WooCommerce shipping to match Royal Mail
+
+Click & Drop prints the labels, but your checkout still decides what customers pay. Keep your WooCommerce shipping simple and close to what you actually buy:
+
+1. Go to **WooCommerce → Settings → Shipping** and create a zone called **United Kingdom**.
+2. Add a **Flat rate** method for each service you offer, named the way customers understand it, for example "Royal Mail Tracked 48". Put Royal Mail's delivery aim for each service on your delivery information page.
+3. Set each cost from Royal Mail's current price for your typical parcel size, plus packaging.
+4. Add a **Free shipping** method with a minimum order amount if you want to encourage bigger baskets.
+5. In Click & Drop, create **shipping rules** that map each WooCommerce shipping method name to the matching Royal Mail service, so labels are bought correctly without manual changes.
+
+Clear delivery options at checkout also help with sales. Unexpected postage costs are a common reason shoppers abandon a basket, as we cover in our guide to [reducing checkout abandonment](/blog/reduce-checkout-abandonment-woocommerce/).
+
+## A daily routine that works
+
+- **Morning:** open Click & Drop, check the new orders, buy labels in one batch and print them.
+- **Packing:** pack and label in the same order as the printed list, so nothing gets swapped.
+- **Afternoon:** drop off or wait for collection. Tracking then flows back to WooCommerce on its own.
+- **End of day:** check WooCommerce for any **Processing** orders that did not import, and fix missing weights or shipping methods.
+
+## Returns
+
+January is busy for returns. Make sure your [return and refund policy](/blog/woocommerce-return-refund-policy/) says who pays for return postage and how customers get a label. If you offer prepaid returns, check Royal Mail's returns services and costs on its site before you promise them.
+
+Once Click & Drop is connected and every product has a weight, shipping becomes a short daily batch job instead of an evening of copying and pasting.

@@ -1,0 +1,119 @@
+---
+title: "WooCommerce MCP: Manage Your Store by Chatting With AI"
+description: WooCommerce MCP lets AI assistants look up orders, products and customers and, if you allow it, make changes. How it works, what it can do, how to connect it and how to stay safe.
+category: wordpress
+author: ailico-editorial
+kind: guide
+publishedAt: 2026-12-19T19:06:00Z
+cover: ../../assets/covers/woocommerce-mcp-manage-store-with-ai.svg
+coverAlt: A navy chat window with blue and lime message bubbles next to a friendly blue robot on a cream background
+tags: [woocommerce, mcp, ai-agents, claude, store-management]
+featured: false
+affiliateDisclosure: false
+editorNotes:
+  - "Sources checked 2026-12-19: WooCommerce developer docs MCP overview (developer preview, two connection routes), MCP Adapter setup (endpoint, config, app passwords, 11.3 removed old endpoint, security), WooCommerce abilities reference."
+  - Developer preview. Re-check the abilities list and setup steps before each update, since WooCommerce says they may change.
+---
+import { Callout, ComparisonTable } from '../../components/blog/editorial.ts';
+
+Imagine asking, "Which orders from last week are still on hold?" or "Show me products with fewer than five in stock", and getting the answer from your real shop in seconds. That is what WooCommerce MCP is for. It lets AI assistants such as Claude work with your store through the Model Context Protocol (MCP), using the same permissions as a logged-in WordPress user.
+
+This guide explains what WooCommerce MCP can do, the two ways to connect it, and how to set it up so the AI helps without putting your shop at risk.
+
+<Callout variant="warning" title="Developer preview">
+WooCommerce says its MCP implementation is in developer preview, and that APIs and integration patterns may change. Try it on a staging copy first, and expect setup steps to change as it matures.
+</Callout>
+
+## How WooCommerce MCP works
+
+WooCommerce registers store operations as WordPress **abilities**. An AI assistant connected over MCP can discover those abilities and run them, and each one checks the permissions of the connected WordPress user before it does anything.
+
+So the AI never gets more power than the user account you connect it with. That is the most important setting in the whole setup.
+
+## What it can do
+
+WooCommerce's abilities reference splits abilities into **read** (only fetch data) and **write** (change data or trigger actions). Here is a selection for a typical small shop:
+
+<ComparisonTable
+	caption="A selection of WooCommerce abilities (WooCommerce developer docs)"
+	columns={['Area', 'Read abilities', 'Write abilities']}
+	rows={[
+		{ label: 'Products', values: ['Find products, attributes, categories, tags and reviews', 'Create, update or delete products; reply to reviews'] },
+		{ label: 'Orders', values: ['Find orders, order notes and refunds', 'Create or update orders, change status, add notes, resend emails, create refunds'] },
+		{ label: 'Customers', values: ['Find customers with order activity summaries', 'Update a registered customer’s details'] },
+		{ label: 'Coupons', values: ['Find coupons', 'Create or update coupons'] },
+		{ label: 'Shipping and tax', values: ['List shipping zones and tax rates', 'Create or update zones, methods and tax rates'] },
+		{ label: 'Store and system', values: ['Store settings summary and system status', 'Update opted-in settings; run supported maintenance tools'] },
+	]}
+/>
+
+WooCommerce flags side effects clearly. Creating an order can change stock and send emails. Resending an order email sends a real email. Creating a refund can return money through your payment gateway. Deleting some items is permanent.
+
+## Two ways to connect
+
+<ComparisonTable
+	caption="The two connection routes WooCommerce documents"
+	columns={['', 'MCP Adapter', 'WordPress MCP (WordPress.com)']}
+	rows={[
+		{ label: 'What it is', values: ['A WordPress plugin on your own site', 'Access through a store connected to WordPress.com'] },
+		{ label: 'Account needed', values: ['No WordPress.com account', 'A connected WordPress.com account'] },
+		{ label: 'How you sign in', values: ['Application password over HTTPS, or WP-CLI locally', 'Sign in with WordPress.com in your assistant'] },
+		{ label: 'Good for', values: ['Developers and self-hosted stores', 'Owners who already use WordPress.com features'] },
+	]}
+/>
+
+For the WordPress.com route, WooCommerce's docs say to go to **WooCommerce → Settings → AI tools**, connect to WordPress.com if needed, then add the WordPress connector to your assistant and choose which tools it can use in your site's MCP settings.
+
+The rest of this guide covers the MCP Adapter, which works on any self-hosted store.
+
+## Set up with the MCP Adapter
+
+WooCommerce 11.3 removed the old `/wp-json/woocommerce/mcp` endpoint, so the adapter is now the route for self-hosted stores. Your store needs HTTPS and any permalink setting except "Plain".
+
+1. **Install the adapter.** WooCommerce does not bundle it. With WP-CLI: `wp plugin install mcp-adapter --activate`.
+2. **Create a dedicated user** with only the capabilities the AI needs. WooCommerce's built-in Shop Manager role can change orders and products, so if you want a read-only assistant, ask your developer for a custom role with just the capabilities it needs.
+3. **Create an application password** for that user in **Users → Profile → Application Passwords**. Copy it immediately, because WordPress shows it only once.
+4. **Add the server to your AI assistant.** In Claude Desktop, Claude Code or Cursor, the entry looks like this:
+
+```json
+{
+  "mcpServers": {
+    "woocommerce_store": {
+      "command": "npx",
+      "args": ["-y", "@automattic/mcp-wordpress-remote@latest"],
+      "env": {
+        "WP_API_URL": "https://yourstore.com/wp-json/mcp/mcp-adapter-default-server",
+        "WP_API_USERNAME": "your-username",
+        "WP_API_PASSWORD": "your-application-password"
+      }
+    }
+  }
+}
+```
+
+5. **Restart your assistant** and ask it to list the WooCommerce abilities on your store. You should see abilities such as `woocommerce/products-query`.
+
+<Callout variant="tip" title="If it will not connect">
+WooCommerce's troubleshooting notes: use the application password, not your normal password or a WooCommerce REST API key; make sure the username matches the user who created the password; confirm HTTPS; and check **WooCommerce → Status → Logs** for the source `woocommerce-abilities`.
+</Callout>
+
+## Useful things to ask
+
+Start with questions that only read data:
+
+- "How many orders are on hold, and how old is the oldest one?"
+- "List products with low stock in the Candles category."
+- "Summarise this month's refunds and the reasons in the order notes."
+- "Which customers placed more than three orders this year?"
+
+Once you trust the answers, you might allow careful writes, such as drafting a coupon for a sale or adding a private note to an order. For seasonal ideas, see our [January sale guide](/blog/woocommerce-january-sale/).
+
+## Stay in control
+
+- **Use a dedicated user** with the fewest capabilities that work, never your own administrator account.
+- **Read before you approve.** Most AI assistants ask before running a tool. For refunds, deletions, order emails and status changes, read the exact request first.
+- **Remember customer data is personal data.** Orders and customer records include names, addresses and emails. WooCommerce reminds store owners to follow their data protection obligations.
+- **Revoke unused application passwords** from the user's profile.
+- **Watch for fake instructions.** Order notes and product reviews are written by other people. An AI that reads them could be fed misleading instructions, so never let it act on text from customers without your check. Our [fake orders guide](/blog/woocommerce-fake-orders-cod-fraud/) covers related risks.
+
+WooCommerce MCP is early, but it shows where store management is heading: less clicking through screens, more asking questions in plain English. Set it up with a limited user and read-only questions first, and add more only when it earns your trust.

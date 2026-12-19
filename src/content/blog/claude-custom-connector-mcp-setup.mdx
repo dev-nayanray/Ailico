@@ -1,0 +1,94 @@
+---
+title: How to Add a Custom MCP Connector to Claude, Step by Step
+description: Connect Claude to a remote MCP server with a custom connector. Which plans allow it, the exact steps, sign-in options, how to turn tools on and off, and the safety settings to use.
+category: ai-tools
+author: ailico-editorial
+kind: guide
+publishedAt: 2026-12-19T19:08:00Z
+cover: ../../assets/covers/claude-custom-connector-mcp-setup.svg
+coverAlt: A navy prompt window with cream text lines next to a lime panel of navy text lines on a cream background
+tags: [claude, mcp, connectors, ai-tools, setup]
+featured: false
+affiliateDisclosure: false
+editorNotes:
+  - "Sources checked 2026-12-19: Claude Help Center, Get started with custom connectors using remote MCP (plans, free limit of one, steps, sign-in options, Team and Enterprise flow, network needs, security notes); Notion and Stripe MCP docs for example URLs."
+  - Claude's menus change. Re-check every step against the Help Center article before each update.
+---
+import { Callout, ComparisonTable } from '../../components/blog/editorial.ts';
+
+Claude can connect to many apps through its directory of ready-made connectors. But if a service offers a remote MCP server that is not in the directory, or you want to connect your own, you can add it as a **custom connector**. This guide walks through the steps from Claude's Help Center, with the settings that keep it safe.
+
+## Who can add custom connectors
+
+According to Claude's Help Center, custom connectors that use remote MCP are available on the Free, Pro, Max, Ultra, Team and Enterprise plans, in Claude on the web, Claude Desktop and Cowork. **Free users are limited to one custom connector.**
+
+On Team plans, only Owners and Primary Owners can add connectors for the organisation. On Enterprise, people with a custom role that can manage access to libraries can also add them. Members then connect their own accounts.
+
+## Before you start: what you need
+
+- **The server's URL,** exactly as the provider documents it, including any path. For example, Notion's documentation gives `https://mcp.notion.com/mcp`, and Stripe's gives `https://mcp.stripe.com`.
+- **A server Claude can reach.** Claude connects from Anthropic's cloud, not from your computer, so the server must be reachable over the public internet on the standard HTTPS port, 443. A server that only runs on your laptop will not work as a custom connector.
+- **Your login for the service,** if it uses sign-in.
+
+<Callout variant="tip" title="Check the directory first">
+Many popular services already have an official connector in Claude's directory, which is usually easier to set up. Stripe, for example, documents an official Claude connector. Use a custom connector when there is no directory option.
+</Callout>
+
+## Add a custom connector (Free, Pro and Max)
+
+1. Open your connectors page in Claude at **claude.ai/customize/connectors**.
+2. Click **+ Add**, then **Add custom connector**.
+3. Paste the server URL exactly as the provider gives it, then click **Continue**.
+4. Check the name Claude fills in. This is what you will see in your connectors list, so make it clear, such as "Notion" or "Shop orders".
+5. Confirm how the server signs you in: **OAuth**, **API key** or **No sign-in**.
+6. If you chose an API key, paste the key and choose how Claude should send it.
+7. Add any extra headers the provider asks for under **Other options**.
+8. Click **Add**, then complete the sign-in if asked.
+
+With OAuth, you sign in on the provider's own page, and Claude does not see your password. For OAuth there are three ways for Claude to identify itself to the server. Most people can keep the option Claude suggests. If the provider gave you your own OAuth client ID, choose **Your own OAuth client** and register Claude's redirect URL, `https://claude.ai/api/mcp/auth_callback`, with the provider.
+
+## Add a connector for a team (Team and Enterprise)
+
+1. An Owner goes to **Organization settings → Connectors**.
+2. Click **Add**, choose **Custom**, then **Web**, and follow the same steps as above.
+3. Members then open their connectors page and click **Connect** to sign in with their own accounts.
+
+## Use it in a conversation
+
+Connectors are not switched on in every chat by default. To use one:
+
+1. Click the **+** button at the bottom left of the chat box.
+2. Choose **Connectors** and switch the connector on for that conversation.
+3. To switch off individual tools, use the **Search and tools** menu.
+
+Turning off tools you do not need is one of the simplest safety steps. If you only want Claude to read your data, switch off tools that create, update or delete.
+
+## Stay safe with custom connectors
+
+Claude's Help Center gives clear warnings, and they are worth following:
+
+- **Only connect servers from organisations you trust.** A connector gives Claude access to your data in that service.
+- **Expect broad permissions.** Claude asks for the permissions the server advertises, which can be more than the tools you plan to use.
+- **Watch for prompt injection.** Content that a connector returns, such as an email or a document, can contain instructions meant to mislead the AI.
+- **Review tool approvals carefully.** Choose **Allow always** only for servers and tools you trust.
+- **Be careful with Research mode.** The Help Center says Research can call connector tools without asking again, so switch off write tools before you use it.
+
+<Callout variant="warning" title="Remove what you do not use">
+To remove a connector, open your connectors page, use its three-dot menu and choose **Remove**. Organisation connectors are removed by an Owner under Organization settings → Connectors.
+</Callout>
+
+## Good first connectors for a small business
+
+<ComparisonTable
+	caption="Remote MCP servers that suit a first custom connector"
+	columns={['Service', 'Server URL from its docs', 'Sign-in']}
+	rows={[
+		{ label: 'Notion', values: ['https://mcp.notion.com/mcp', 'OAuth'] },
+		{ label: 'Stripe', values: ['https://mcp.stripe.com', 'OAuth or an agent API key'] },
+		{ label: 'HubSpot', values: ['https://mcp.hubspot.com', 'OAuth'] },
+	]}
+/>
+
+Start with read-only questions, such as "Summarise my Notion project notes from this week", before you let Claude change anything.
+
+If you are new to the idea behind connectors, our [ChatGPT vs Claude vs Gemini comparison](/blog/chatgpt-vs-claude-vs-gemini/) explains where Claude fits, and our [AI use policy for small teams](/blog/ai-use-policy-small-team/) helps you agree which connectors your team may use.
