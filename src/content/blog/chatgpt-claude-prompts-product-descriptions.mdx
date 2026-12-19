@@ -1,0 +1,168 @@
+---
+title: ChatGPT and Claude Prompts for Product Descriptions That Sell
+description: Copy-ready prompts for writing, rewriting and translating product descriptions with ChatGPT or Claude, plus a checklist for fact-checking what the AI writes.
+category: ai-tools
+author: ailico-editorial
+kind: guide
+publishedAt: 2026-12-26
+cover: ../../assets/covers/chatgpt-claude-prompts-product-descriptions.svg
+coverAlt: A navy prompt window with cream text lines next to a lime panel of navy text lines on a cream background
+tags: [ai-prompts, chatgpt, claude, product-descriptions, woocommerce]
+featured: false
+affiliateDisclosure: false
+editorNotes:
+  - Prompts are written by the editorial team as starting points. They are not tested outputs, and the post makes no claim about results.
+  - When the planned AI product description tools post is live, link it from the introduction.
+---
+import { Callout, ToolLink } from '../../components/blog/editorial.ts';
+
+The quality of an AI-written product description depends mostly on what you give the tool. A prompt that says "write a description for a water bottle" gets a generic paragraph. A prompt with the specifications, the customer and the format you want gets something close to publishable.
+
+These prompts work in <ToolLink slug="chatgpt" toListing>ChatGPT</ToolLink>, <ToolLink slug="claude" toListing>Claude</ToolLink> and similar assistants. Copy them, replace the parts in square brackets, and adjust them to your store.
+
+<Callout variant="tip" title="How to use these prompts">
+Start a new chat for each batch of products, paste one example description from your store so the tool learns your tone, and always check the output against the product's real specifications before publishing.
+</Callout>
+
+## 1. The full product description
+
+Use this as your main prompt for a single product.
+
+```text
+Write a product description for my online store.
+
+Product: [product name]
+Specifications: [materials, dimensions, weight, colours, what is in the box]
+Who it is for: [the customer, e.g. "beginners who hike at weekends"]
+Main problem it solves: [e.g. "keeps drinks cold for a full day outdoors"]
+What it is NOT for: [e.g. "not suitable for the dishwasher"]
+Tone: [e.g. friendly and plain, no hype]
+
+Format:
+- A 2-3 sentence opening that says what it is and who it is for
+- 4-6 bullet points of key features, each starting with the benefit
+- A short "Good to know" line with care or compatibility notes
+
+Rules:
+- Use only the facts I gave you. Do not add features, materials or claims.
+- No phrases like "high quality", "perfect for everyone" or "best ever".
+- Under 150 words.
+```
+
+## 2. Rewrite a supplier description
+
+Supplier text appears on every shop that sells the same item. This prompt turns it into your own.
+
+```text
+Rewrite this supplier product description for my store.
+
+Original:
+[paste the supplier description]
+
+Keep every fact exactly as it is. Change the wording and structure so it is
+original. Write for [your customer]. Put the most useful facts first.
+Use short sentences and a bulleted feature list. Do not add new claims.
+```
+
+## 3. Short description for the product summary
+
+WooCommerce shows a short description near the price. This prompt writes one.
+
+```text
+Write a short description for this product, to show next to the price.
+Two sentences, under 40 words. Say what it is, who it is for and the one
+feature that matters most.
+
+Product details:
+[paste the specifications or your full description]
+```
+
+## 4. Product FAQ
+
+FAQs answer the questions that stop people buying.
+
+```text
+Write 5 short FAQs for this product, the questions a shopper would ask
+before buying. Answer each in 1-2 sentences using only these facts:
+[paste the specifications]
+
+If a question cannot be answered from the facts, write "ANSWER NEEDED"
+instead of guessing.
+```
+
+The "ANSWER NEEDED" instruction matters. It stops the tool from inventing answers and shows you what to look up.
+
+## 5. Product title for search
+
+```text
+Suggest 5 product titles for this item, under 70 characters each.
+Include the brand, product type and the 1-2 attributes shoppers search for
+most (such as size, colour or capacity).
+
+Product: [details]
+Brand: [brand]
+```
+
+## 6. Category page introduction
+
+```text
+Write a 60-80 word introduction for a category page on my store.
+Category: [name]
+What it contains: [types of products]
+Who shops here: [customer]
+Mention [main keyword] once, naturally. Plain, helpful tone.
+```
+
+## 7. Translate a description
+
+```text
+Translate this product description into [language] for shoppers in
+[country]. Keep all measurements, sizes and model numbers exactly as they
+are. Use the units and spelling shoppers in [country] expect.
+Flag anything you are unsure how to translate.
+
+[paste the description]
+```
+
+## 8. Batch descriptions from a spreadsheet
+
+For several similar products, paste rows from a spreadsheet.
+
+```text
+Below are rows from my product spreadsheet: name, material, size, colour,
+key feature. Write a 60-word description for each row, in the same
+structure, in a table with the product name in the first column.
+Use only the facts in each row.
+
+[paste rows]
+```
+
+## Fact-check every description
+
+AI tools can sound confident while getting details wrong. Before you publish, check:
+
+- **Every number** (sizes, weights, capacities) against the specification.
+- **Materials and ingredients**, which matter for allergies and care.
+- **Compatibility claims**, such as which devices or models it fits.
+- **Safety and legal claims**, such as "waterproof", "organic" or "certified", which must be true and often need proof.
+- **Anything the tool added** that you did not give it.
+
+<Callout variant="warning" title="You are responsible for the claims">
+Product descriptions are claims you make to customers. A wrong claim written by an AI tool is still your claim. Check before you publish.
+</Callout>
+
+For a comparison of the main assistants, see [ChatGPT vs Claude vs Gemini](/blog/chatgpt-vs-claude-vs-gemini/). For more on AI writing tools, see our roundup of [AI writing tools for bloggers](/blog/best-ai-writing-tools-for-bloggers/).
+
+## FAQ
+
+### Do these prompts work in Gemini and other tools?
+
+Yes. They are plain instructions, so any capable AI assistant can follow them. Results vary, so compare a few on your own products.
+
+### How do I keep the tone consistent across many products?
+
+Paste one or two of your best descriptions at the start of the chat and ask the tool to match their tone and structure.
+
+### Can I paste my whole product catalogue?
+
+Large pastes may hit the tool's limits and make errors more likely. Work in batches of a few products and check each batch.
