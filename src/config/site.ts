@@ -75,7 +75,7 @@ export const pageSize = 12;
  */
 export const legal = {
 	/** Legal name of the person or company that owns the site. */
-	entityName: '',
+	entityName: 'Ailico',
 	/** Address for privacy requests, e.g. "privacy@ailico.top". Must be a working mailbox. */
 	contactEmail: 'info@ailico.top',
 	/** Date the legal pages were last reviewed, as YYYY-MM-DD. */
