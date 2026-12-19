@@ -1,0 +1,102 @@
+---
+title: "WooCommerce Product Schema: Add GTIN, MPN and Brand for Google"
+description: How to add GTIN, MPN and brand to WooCommerce products, how they reach Google through structured data and Merchant Center, and how to check that they work.
+category: seo
+author: ailico-editorial
+kind: guide
+publishedAt: 2026-12-19T17:01:00Z
+cover: ../../assets/covers/woocommerce-product-schema-gtin-mpn-brand.svg
+coverAlt: A navy product card with a blue barcode panel next to a large lime price tag on a cream background
+tags: [woocommerce, product-schema, structured-data, google-shopping, seo]
+featured: false
+affiliateDisclosure: false
+editorNotes:
+  - "Sources checked 2026-12-19: WooCommerce 9.2 release post (GTIN field), Google for WooCommerce GTIN docs, WooCommerce 11.4 release notes (2026-12-17; first stable 11.4.1) and MPN post (MPN in structured data)."
+  - "Brands: WooCommerce post of 2025-01-17 says Brands is in core and on by default from 9.6."
+---
+import { Callout, ComparisonTable } from '../../components/blog/editorial.ts';
+
+Product identifiers tell Google exactly which product you sell. With them, Google can match your product to the right listings, show it in shopping results and understand that your blue kettle is the same model another shop sells. Without them, your products are harder to match and may get fewer chances to appear.
+
+WooCommerce now has built-in fields for the two most common identifiers, and most SEO plugins add the brand. This guide covers what each identifier means, where to add it, how it reaches Google, and how to check it.
+
+<Callout variant="tip" title="The short version">
+Add a GTIN to every product that has one, add an MPN and brand for products without a GTIN, and keep the brand name consistent. Then test a few product pages in Google's Rich Results Test and check your Merchant Center feed.
+</Callout>
+
+## The three identifiers
+
+<ComparisonTable
+	caption="Product identifiers Google uses"
+	columns={['Identifier', 'What it is', 'Where it comes from']}
+	rows={[
+		{ label: 'GTIN', values: ['The barcode number: UPC, EAN, ISBN and similar', 'The manufacturer, printed on the packaging'] },
+		{ label: 'MPN', values: ['The manufacturer part number for the model', 'The manufacturer, often in product specs'] },
+		{ label: 'Brand', values: ['The brand name the product is sold under', 'The manufacturer, or your own brand'] },
+	]}
+/>
+
+If you make your own products, you may not have a GTIN. In that case, your own brand name and an MPN or SKU you assign are what you can provide.
+
+## Where to add identifiers in WooCommerce
+
+### GTIN
+
+WooCommerce 9.2 added a field labelled "GTIN, UPC, EAN or ISBN" to the product editor. According to WooCommerce, it works much like the SKU field: it accepts text, must be unique across your products, and works for variations as well as simple products. Google for WooCommerce's documentation says to add the GTIN in the product's **Inventory** tab, and calls the core field the recommended way to send GTINs to Merchant Center.
+
+If you used a plugin to store GTINs before WooCommerce had its own field, Google for WooCommerce can move that data into the core field. Take a backup before you run the migration.
+
+### MPN
+
+WooCommerce 11.4, whose first stable release came out in December 2026, adds an MPN field for products and variations. According to WooCommerce, the MPN is also supported in REST API requests and CSV imports and exports, and it is included in WooCommerce's product structured data. Check that your store is on 11.4 or later, then look for the field in the product editor. Our [WooCommerce 11.4 update guide](/blog/woocommerce-11-4-update-what-to-check/) covers the release.
+
+### Brand
+
+WooCommerce has included Brands in its core since version 9.6, switched on by default, so you can assign a brand to each product. Many SEO plugins also let you set a brand for each product or for the whole store. Use the same spelling everywhere, because "Acme", "ACME" and "Acme Ltd" can look like three brands to a machine.
+
+## How identifiers reach Google
+
+There are two routes, and it helps to use both.
+
+### 1. Structured data on your product pages
+
+WooCommerce and SEO plugins add product structured data to each product page. This is code Google reads to understand the product: name, price, availability, reviews and identifiers. WooCommerce says it includes the MPN there from version 11.4. What else appears, and whether an SEO plugin replaces WooCommerce's own data, depends on your setup, so check rather than assume (see the testing steps below).
+
+### 2. Your Merchant Center feed
+
+If you use Google for WooCommerce, it syncs your products to Google Merchant Center. Identifiers in the core fields are sent with the feed. Merchant Center shows warnings for products that are missing identifiers, which is a quick way to find gaps.
+
+## How to check that it works
+
+1. **Open the Rich Results Test** from Google, enter a product page address and run the test.
+2. **Look at the Product result.** Check that the GTIN, brand and other fields you added are listed.
+3. **Fix any errors or warnings** shown, such as missing price or availability.
+4. **Check Search Console** under the Enhancements or Shopping reports for site-wide issues.
+5. **Check Merchant Center** for product warnings about missing identifiers.
+
+## Tips for stores with many products
+
+- **Start with best sellers.** Add identifiers to the products that sell most, then work down the list.
+- **Use a spreadsheet import** for large catalogues. WooCommerce's CSV importer can update existing products if you match them by ID or SKU.
+- **Don't invent GTINs.** A made-up barcode is worse than none, because it can match the wrong product.
+- **Keep variations separate.** Each size or colour usually has its own GTIN, so add it to the variation, not only the parent product.
+
+<Callout variant="note" title="Making your own products?">
+Products you make yourself often have no GTIN. Leave the field empty rather than inventing one, set your brand, and add an MPN or SKU that you use consistently.
+</Callout>
+
+Product data also matters for AI shopping assistants, which rely heavily on structured information. Good identifiers help in both places.
+
+## FAQ
+
+### Do I need a plugin to add GTINs in WooCommerce?
+
+Not any more. WooCommerce 9.2 and later have a built-in field for GTIN, UPC, EAN or ISBN.
+
+### What if my products don't have a GTIN?
+
+Leave the field empty. Provide your brand and an MPN or your own consistent product code instead.
+
+### Will adding GTINs improve my rankings?
+
+Identifiers help Google understand and match your products, which supports shopping listings and rich results. They do not guarantee a higher position, but missing them can hold products back.
