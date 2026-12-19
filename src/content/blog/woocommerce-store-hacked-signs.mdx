@@ -1,0 +1,110 @@
+---
+title: "Was Your WooCommerce Store Hacked? 10 Signs and What to Do"
+description: Ten warning signs that a WooCommerce store has been compromised, the first steps to take if you see them, and how to lower the risk after you have cleaned up.
+category: wordpress
+author: ailico-editorial
+kind: guide
+publishedAt: 2026-12-19
+cover: ../../assets/covers/woocommerce-store-hacked-signs.svg
+coverAlt: A blue shield with a lime check mark on a navy card, next to a blue magnifying glass on a cream background
+tags: [woocommerce, security, wordpress, malware, ecommerce]
+featured: false
+affiliateDisclosure: false
+editorNotes:
+  - "Sources checked 2026-12-19: WooCommerce security update post of 2026-12-10 (versions 9.8.7 to 11.3.1), Wordfence listing on WordPress.org (free rule updates delayed 30 days)."
+  - When the planned store backup and login security posts are live, link them from the recovery and prevention sections.
+---
+import { Callout } from '../../components/blog/editorial.ts';
+
+Most hacked stores do not show a skull on the home page. The signs are quieter: a strange admin account, a checkout that behaves oddly, customers who say their card was used somewhere else. Spotting them early limits the damage to your customers and your business.
+
+On December 10, 2026, WooCommerce released a security update for versions 9.8.7 to 11.3.1. If your store runs one of those versions and has not been updated, that alone is a reason to check it now. Our [WooCommerce 11.4 update guide](/blog/woocommerce-11-4-update-what-to-check/) explains the update.
+
+<Callout variant="warning" title="If you think customer card data is at risk">
+Contact your payment provider straight away. They can tell you what to check and whether you need to report anything. Do this before you start cleaning up, because the evidence matters.
+</Callout>
+
+## 10 signs your WooCommerce store may be hacked
+
+### 1. Admin users you did not create
+
+Go to **Users** and filter by Administrator. An unknown admin account, especially one created recently, is one of the clearest signs of a break-in.
+
+### 2. Customers report card fraud after buying from you
+
+If several customers say their card was misused after shopping with you, treat it as serious. Card-skimming code can be injected into the checkout page so that card details are copied as they are typed.
+
+### 3. Unexpected code on the checkout page
+
+Open your checkout page, view the page source and look for scripts loaded from domains you do not recognise. Compare it with a known-good copy from a backup or staging site if you have one.
+
+### 4. Payment settings you did not change
+
+Check your payment gateway settings. A changed account, an added payment method you did not set up, or a redirect to an unfamiliar payment page all need explaining.
+
+### 5. Visitors are redirected to other sites
+
+Some hacks redirect visitors, often only on mobile or only when they arrive from Google, so you may not see it when you visit directly. Ask someone to search for your store on their phone and click through.
+
+### 6. Spam pages in Google results
+
+Search Google for `site:yourdomain.com` and look for pages you did not create, often in other languages or about unrelated products. Google Search Console may also show a security issues warning.
+
+### 7. Files or plugins you did not install
+
+Look for plugins you do not recognise in the Plugins list, and for odd file names in your hosting file manager, especially PHP files inside the uploads folder, where they should not be.
+
+### 8. Sudden slowdowns or high server use
+
+A compromised site can be used to send spam or attack other sites. If your host reports unusual load or your site slows down for no clear reason, look deeper.
+
+### 9. Your host or a security scanner warns you
+
+Hosts often scan for malware and may suspend a site that is infected. A warning from your host, Google or a security plugin should never be ignored.
+
+### 10. Emails bouncing or flagged as spam
+
+If your order emails start landing in spam or bouncing, your domain may have been used to send spam. Check with your host and your email provider.
+
+## What to do if you find signs of a hack
+
+1. **Stay calm and keep records.** Take screenshots of what you found and note the time.
+2. **Put the store in maintenance mode** so no new customers enter card details while you investigate.
+3. **Contact your host.** Many hosts help with malware cleanup or can tell you what they see in the server logs.
+4. **Change every password:** WordPress admins, hosting, FTP or SFTP, the database and your payment provider account.
+5. **Remove unknown admin users** after noting their details.
+6. **Update everything:** WordPress, WooCommerce, plugins and themes, and delete any you do not use.
+7. **Scan and clean the site** with a security plugin or a professional cleanup service.
+8. **Restore from a clean backup** if cleaning is not possible, choosing a backup from before the hack, then re-apply recent orders.
+9. **Check your payment provider's records** to make sure orders and payouts match.
+10. **Ask Google to review the site** in Search Console if it was flagged.
+
+<Callout variant="tip" title="When to call a professional">
+If card data may have been taken, if the hack keeps coming back, or if you cannot find how attackers got in, a professional cleanup service is worth the cost. A store that is re-infected after a quick fix loses more trust than one that stays closed for a day.
+</Callout>
+
+## How to lower the risk after you clean up
+
+- **Keep everything updated**, and act quickly on security releases like the December 10 WooCommerce update.
+- **Use two-factor sign-in** for every admin account.
+- **Give staff the lowest role they need.** Shop managers do not need administrator access.
+- **Remove unused plugins and themes**, because inactive code can still be attacked.
+- **Use a security plugin with a firewall and scanner.** Wordfence is one widely used option. Its WordPress.org listing says that rule and signature updates for the free version are delayed by 30 days, so stores with more risk may want a paid tier or a host-level firewall.
+- **Keep daily backups stored off the server**, so you always have a clean copy to return to.
+- **Watch for new admin users.** Some security plugins can email you when one is created.
+
+Our list of the [best WordPress plugins for small business websites](/blog/best-wordpress-plugins-for-small-business-websites/) includes security and backup plugins worth considering.
+
+## FAQ
+
+### How do hackers usually get into WooCommerce stores?
+
+Common routes are outdated plugins or themes with known security flaws, weak or reused passwords, and admin accounts without two-factor sign-in.
+
+### Can a security plugin clean a hacked store on its own?
+
+Sometimes. Scanners find many known infections, but a determined attacker can leave a back door the scanner misses. If the hack returns, get professional help.
+
+### Do I have to tell my customers?
+
+It depends on what was exposed and where you and your customers are. If card or personal data may have been taken, ask your payment provider and check the rules that apply in your country.
