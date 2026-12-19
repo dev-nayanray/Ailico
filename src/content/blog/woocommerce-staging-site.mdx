@@ -1,0 +1,93 @@
+---
+title: How to Set Up a WooCommerce Staging Site for Safe Updates
+description: A staging site lets you test WooCommerce updates without touching live orders. Here is how to create one, what to switch off, and how to move changes back safely.
+category: wordpress
+author: ailico-editorial
+kind: guide
+publishedAt: 2026-12-19T17:00:00Z
+cover: ../../assets/covers/woocommerce-staging-site.svg
+coverAlt: Two browser windows side by side, a blue staging copy and a navy live site, joined by a lime arrow on a cream background
+tags: [woocommerce, staging, plugin-updates, wordpress, testing]
+featured: false
+affiliateDisclosure: false
+editorNotes:
+  - "Sources checked 2026-12-19: WP Staging listing on WordPress.org (free clone to subfolder; push to live is a Pro feature)."
+  - When the planned store backup post is live, link it from the introduction.
+---
+import { Callout } from '../../components/blog/editorial.ts';
+
+A staging site is a private copy of your store where you can try updates, new plugins and design changes before they reach customers. If something breaks on staging, nobody notices. If it breaks on the live store, you lose sales.
+
+For a WooCommerce store, staging has one extra challenge: the live store keeps taking orders while you test. This guide covers how to create a staging copy, what to switch off on it so it does not email customers or take payments, and how to move your tested changes back without overwriting new orders.
+
+<Callout variant="tip" title="The short version">
+Create staging from your host's panel if it offers one, otherwise use a staging plugin. Block search engines, turn off outgoing emails and put payments in test mode on the copy. Test updates there, then repeat the same updates on the live site, instead of copying the whole staging database back.
+</Callout>
+
+## Three ways to create a staging site
+
+### 1. Your host's staging tool
+
+Many hosts offer one-click staging in their control panel. It is usually the easiest option, because the host handles the copy, the separate address and often the push back to live. Check your hosting panel or help pages for "staging" first.
+
+### 2. A staging plugin
+
+If your host has no staging tool, a plugin can create a copy inside your existing hosting account. WP Staging is a widely used example. According to its WordPress.org listing, the free version clones your site into a subfolder, while pushing changes from staging back to the live site is a Pro feature.
+
+### 3. A local copy
+
+Developers often run a copy of the site on their own computer with a local WordPress tool. It is fast and private, but it is not the same server as your live store, so some hosting-related problems will not show up.
+
+## What to change on the staging copy
+
+A staging site is a full copy of your store, including customer emails and payment settings. Before you test anything, make sure the copy cannot reach real customers.
+
+- **Block search engines.** In **Settings → Reading**, tick the option that asks search engines not to index the site, and protect staging with a password if your host allows it.
+- **Stop outgoing emails.** Use an email-logging or email-blocking plugin on staging, so test orders and status changes do not email real customers.
+- **Put payments in test mode.** Most payment gateways have a test or sandbox mode. Switch it on, or disable real gateways on staging.
+- **Pause scheduled jobs that reach outside.** Subscription renewals, stock syncs and marketing automations should not run on the copy.
+- **Disconnect integrations** that send data to other services, such as shipping, accounting or email marketing tools.
+
+<Callout variant="warning" title="Staging copies contain customer data">
+Your staging site holds the same customer names, addresses and order history as the live store. Keep it password-protected, do not share its address, and delete it when you no longer need it.
+</Callout>
+
+## How to test an update on staging
+
+1. **Refresh the staging copy** from the live site, so you test against today's plugins and data.
+2. **Run the updates** you plan to make on the live store, in the same order.
+3. **Test the pages that make money:** the shop, product pages, add to cart, cart and a test checkout with the payment gateway in test mode.
+4. **Check the admin:** orders, products, WooCommerce settings and any plugin settings screens you rely on.
+5. **Look for errors** in **WooCommerce → Status → Logs** and in your browser's console.
+6. **Write down anything you had to fix**, so you can repeat it on the live site.
+
+Our [WooCommerce 11.4 update guide](/blog/woocommerce-11-4-update-what-to-check/) and [WordPress 7.2 guide](/blog/wordpress-7-2-whats-new/) both list the specific things to check for those releases.
+
+## How to move changes back to the live store
+
+This is where stores differ most from blogs. Your live store has taken new orders since you made the staging copy. If you push the whole staging database back, those orders are overwritten.
+
+There are two safe approaches:
+
+- **Repeat the changes on live (recommended).** Once an update works on staging, take a backup of the live site and run the same updates there. For plugin, theme and WordPress updates, this is all you need.
+- **Push files only.** If you changed theme files or custom code on staging, many staging tools can push only the files, leaving the live database alone.
+
+Only push the database if your staging tool can merge it safely or if the store is closed for orders during the change, and always take a fresh backup of the live site first.
+
+## How often to refresh staging
+
+A staging copy goes out of date quickly. Refresh it before each round of testing, so it has the same plugin versions and settings as the live store. Delete old copies you no longer use.
+
+## FAQ
+
+### Is a staging site the same as a backup?
+
+No. A backup is a saved copy you can restore. A staging site is a working copy you can change and test. You need both.
+
+### Does a staging site slow down my live store?
+
+A staging copy on the same hosting account uses some disk space and resources, but it usually gets very little traffic. If your hosting plan is small, check your disk space before you create one.
+
+### Can I take test orders on staging?
+
+Yes, with the payment gateway in test mode. That is one of the main reasons to have staging: you can run a full checkout without charging anyone.
