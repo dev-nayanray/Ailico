@@ -38,6 +38,13 @@ const bodyClass = padTop ? 'pt-10 sm:pt-16' : '';
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<script is:inline set:html={headScript} />
+		{/* Google Tag Manager (container GTM-PNSJM4NG), added at the owner's request, exactly as supplied. */}
+		<script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNSJM4NG"></script>
+		<script is:inline>
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag('js', new Date());
+		</script>
 		<SEO {...seo} />
 
 		<link rel="icon" href="/favicon/favicon.ico" sizes="32x32" />
