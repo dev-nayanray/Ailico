@@ -1,0 +1,100 @@
+---
+title: How to Sync WooCommerce Products to Google Merchant Center
+description: How to connect a WooCommerce store to Google Merchant Center with Google for WooCommerce, get products into free listings, and fix the feed errors that come up most.
+category: seo
+author: ailico-editorial
+kind: guide
+publishedAt: 2026-12-22
+cover: ../../assets/covers/woocommerce-google-merchant-center.svg
+coverAlt: A navy product card sending products along a dotted blue line to a lime product grid on a cream background
+tags: [woocommerce, google-merchant-center, google-shopping, product-feed, seo]
+featured: false
+affiliateDisclosure: false
+editorNotes:
+  - "Sources checked 2026-12-19: Google for WooCommerce listing on WordPress.org (version 3.13.0, requires WooCommerce 11.1 or later), Google for WooCommerce GTIN documentation."
+  - The plugin listing does not mention free listings directly. Before adding detail about free listings, check Google Merchant Center's own help pages.
+---
+import { Callout } from '../../components/blog/editorial.ts';
+
+Google Merchant Center is where Google gets product information for shopping results. When your products are in Merchant Center, they can appear in Google's shopping features, and you can run shopping ads if you choose to. For a WooCommerce store, the easiest way in is the official Google for WooCommerce extension.
+
+This guide covers what you need before you start, how the connection works, and how to fix the feed problems that stop products from being approved.
+
+<Callout variant="tip" title="The short version">
+Make sure your store has clear shipping, returns and contact pages, install Google for WooCommerce, connect your Google account and Merchant Center, set shipping and tax, and sync. Then work through the product warnings in Merchant Center, starting with your best sellers.
+</Callout>
+
+## What you need before you start
+
+- **A Google account** for Merchant Center.
+- **A live store on your own domain**, with working checkout.
+- **Clear policy pages:** shipping, returns and refunds, and a way to contact you. Google checks that shoppers can find these.
+- **Product data in good shape:** titles, descriptions, prices, stock status, images and identifiers such as GTIN and brand.
+- **A recent version of WooCommerce.** The Google for WooCommerce listing on WordPress.org lists WooCommerce 11.1 or later and WordPress 6.8 or later as its minimum requirements.
+
+## What Google for WooCommerce does
+
+According to its WordPress.org listing, Google for WooCommerce is built by WooCommerce and syncs your product data to Google Merchant Center through a direct server-to-server connection. It also lets you create Performance Max campaigns from your WooCommerce dashboard, which can show your products across Google surfaces such as Search, Shopping and YouTube. Running ads is optional and costs money. Syncing your products does not require you to advertise.
+
+## How to connect your store
+
+1. **Install Google for WooCommerce** from **Plugins → Add New** and activate it.
+2. **Open its setup** under the Marketing menu and follow the steps.
+3. **Connect your WordPress.com and Google accounts** when asked. The extension uses these to link your store and Merchant Center.
+4. **Choose or create a Merchant Center account.** The extension can create one for you.
+5. **Confirm your website.** The extension helps verify and claim your domain in Merchant Center.
+6. **Choose where you sell** and set up shipping rates and times so they match your store.
+7. **Finish the setup and let the first sync run.** Large catalogues can take a while.
+
+The exact screens change between versions, so follow the extension's own prompts and WooCommerce's setup documentation if anything looks different.
+
+## Fixing common feed problems
+
+After the first sync, Merchant Center shows which products are approved, pending or have problems. These are the issues small stores run into most.
+
+### Missing identifiers
+
+Products without a GTIN, brand or MPN may get warnings. Add a GTIN in each product's Inventory tab if the product has one, and set your brand. Products you make yourself may not have a GTIN, which is fine, but keep your brand consistent.
+
+### Price or availability mismatch
+
+Merchant Center checks that the price and stock status in the feed match your product page. Mismatches often come from caching, sale prices that started or ended, or currency switchers. Clear your cache and make sure sale dates are correct.
+
+### Missing or unclear policies
+
+If Google cannot find your shipping or returns information, it may limit your listings. Link your policy pages in the site footer and make sure the shipping rates in Merchant Center match your checkout.
+
+### Image problems
+
+Google prefers clear product photos without promotional text or watermarks on the main image. Replace main images that have overlays or are very small.
+
+### Product titles that don't describe the product
+
+Titles like "Summer Special!" tell Google nothing. Use the brand, product type and key attributes, such as size or colour: "Acme Steel Water Bottle 750 ml, Blue".
+
+<Callout variant="note" title="Work in order of sales">
+A large catalogue can show hundreds of warnings at once. Start with the products that sell most and fix the issues that affect many products at once, such as missing brand or shipping settings.
+</Callout>
+
+## Keeping the feed healthy
+
+- **Check Merchant Center weekly** for new warnings.
+- **Update the product, not the feed.** Fix data in WooCommerce so the next sync carries it.
+- **Keep the extension updated**, and check its requirements before major WooCommerce updates.
+- **Watch for policy changes** in Merchant Center notifications.
+
+Speed matters for shoppers who arrive from Google too. Our guide to [speeding up a slow WooCommerce store](/blog/how-to-speed-up-a-slow-woocommerce-store/) covers the main fixes, and our [keyword research guide](/blog/how-to-find-low-competition-keywords/) helps with product titles that match what people search for.
+
+## FAQ
+
+### Do I have to pay to list products on Google?
+
+Syncing products to Merchant Center does not require advertising. Ads, including Performance Max campaigns, are optional and paid.
+
+### How long does it take for products to appear?
+
+Google reviews products after they sync, which can take from hours to a few days. Check the product status in Merchant Center.
+
+### Can I use a different feed plugin?
+
+Yes. Several plugins generate product feeds for Merchant Center. Google for WooCommerce is WooCommerce's own option and connects directly, which keeps setup simple for most small stores.
