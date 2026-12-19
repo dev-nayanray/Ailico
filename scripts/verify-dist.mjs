@@ -148,7 +148,9 @@ async function main() {
 	const titles = new Map();
 	const descriptions = new Map();
 	const drafts = await readDrafts();
-	const adsConfigured = Boolean(process.env.PUBLIC_ADSENSE_PUBLISHER_ID);
+	// The owner added the AdSense site code (ca-pub-1361973316661513) to every page's head in BaseLayout.astro.
+	const OWNER_ADSENSE_CLIENT = 'ca-pub-1361973316661513';
+	const adsConfigured = Boolean(process.env.PUBLIC_ADSENSE_PUBLISHER_ID) || Boolean(OWNER_ADSENSE_CLIENT);
 	const gaConfigured = Boolean(process.env.PUBLIC_GA4_MEASUREMENT_ID);
 	let internalLinks = 0;
 
