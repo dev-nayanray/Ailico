@@ -1,0 +1,98 @@
+---
+title: How to Recover Abandoned Carts in WooCommerce
+description: Why shoppers leave items in their cart, how abandoned cart emails work in WooCommerce, free and paid options, and why WooCommerce 11.4 matters for cart tools.
+category: wordpress
+author: ailico-editorial
+kind: guide
+publishedAt: 2026-12-19T17:04:00Z
+cover: ../../assets/covers/woocommerce-abandoned-cart-recovery.svg
+coverAlt: A navy shopping cart holding blue and lime boxes next to a blue envelope with a lime dot on a cream background
+tags: [woocommerce, abandoned-cart, email-marketing, conversions, ecommerce]
+featured: false
+affiliateDisclosure: false
+editorNotes:
+  - "Sources checked 2026-12-19: MailPoet listing on WordPress.org (abandoned cart emails; free up to 1,000 subscribers), Mailchimp for WooCommerce listing (abandoned cart reminders, free plugin), Klaviyo listing (abandoned checkout flows), WooCommerce 11.4 pre-release post (draft order webhooks)."
+  - When the planned email marketing and checkout abandonment posts are live, link them from the tools and prevention sections.
+---
+import { Callout, ComparisonTable } from '../../components/blog/editorial.ts';
+
+Many shoppers add products to their cart and then leave. Some were only browsing. Others got distracted, wanted to compare prices or were surprised by the shipping cost. A good share of them would still buy if you reminded them, and that is what abandoned cart recovery does.
+
+This guide covers how abandoned cart recovery works in WooCommerce, the main tools that do it, what to put in the emails, and a change in WooCommerce 11.4 that can affect some cart tools.
+
+<Callout variant="tip" title="The short version">
+WooCommerce does not send abandoned cart emails on its own, so you need an email tool that does. Capture the shopper's email early in checkout, send two or three short reminders, and fix the reasons people leave, such as surprise costs and a long checkout.
+</Callout>
+
+## How abandoned cart recovery works
+
+1. **The shopper starts checkout** and enters an email address, or is already logged in.
+2. **They leave without paying.** The tool notices that the cart was not completed after a set time.
+3. **The tool sends a reminder email** with the items and a link back to the cart.
+4. **More reminders follow** if they still have not bought, often over a few days.
+5. **The sequence stops** as soon as they place the order.
+
+The key requirement is an email address. That is why most tools capture the email as soon as the shopper types it in the checkout form, before the order is placed.
+
+<Callout variant="note" title="Consent matters">
+Rules on marketing emails differ by country. Some places treat cart reminders as marketing that needs consent. Check the rules where your customers live, and make it easy to unsubscribe from every reminder.
+</Callout>
+
+## Tools that send abandoned cart emails
+
+These are some well-known options. Each listing below comes from the tool's WordPress.org page.
+
+<ComparisonTable
+	caption="Abandoned cart options for WooCommerce, from their WordPress.org listings"
+	columns={['Tool', 'What its listing says', 'Good fit for']}
+	rows={[
+		{ label: 'MailPoet', values: ['Lists abandoned cart emails among its WooCommerce emails; free version covers up to 1,000 subscribers', 'Small stores that want email inside WordPress'] },
+		{ label: 'Mailchimp for WooCommerce', values: ['Free plugin; marketing automations can remind customers about items left in their cart', 'Stores already using Mailchimp'] },
+		{ label: 'Klaviyo', values: ['Pre-built flows for abandoned checkout, browse abandonment and more, with SMS', 'Growing stores that want detailed segments'] },
+	]}
+/>
+
+Plan limits and prices change often, so check each tool's own pricing page before you choose. WooCommerce also sells its own automation extension, AutomateWoo, which includes abandoned cart workflows.
+
+## What to put in a cart reminder
+
+- **A clear subject line**, such as "You left something in your cart".
+- **The products**, with images, names and prices.
+- **One button** that takes them straight back to their cart.
+- **Answers to common worries:** shipping cost, delivery time and your return policy.
+- **Contact details** in case they have a question.
+
+### A simple three-email sequence
+
+1. **After about an hour:** a friendly reminder with the cart items.
+2. **The next day:** answer a likely question, such as delivery times or returns.
+3. **Two or three days later:** a last reminder. Some stores add a small discount here, but use it carefully, because shoppers can learn to wait for it.
+
+## A WooCommerce 11.4 change to check
+
+WooCommerce 11.4 revised how order webhooks work for checkout drafts. According to its pre-release notes, orders that are still in the checkout draft stage no longer trigger order webhooks. If your cart recovery or CRM tool learns about unfinished checkouts through the "Order updated" webhook, it may stop receiving those events after you update. Ask the tool's developer whether it supports 11.4, and test a cart reminder on a staging site after updating. Our [WooCommerce 11.4 update guide](/blog/woocommerce-11-4-update-what-to-check/) explains the change.
+
+## Fix the reasons shoppers leave
+
+Reminders help, but fewer abandoned carts is better still.
+
+- **Show shipping costs early**, on product pages or the cart, so they are not a surprise at checkout.
+- **Keep checkout short.** Remove fields you do not need.
+- **Offer guest checkout**, so shoppers do not have to create an account.
+- **Offer the payment methods your customers use.**
+- **Make the store fast**, especially on mobile. Our guide to [speeding up a slow WooCommerce store](/blog/how-to-speed-up-a-slow-woocommerce-store/) covers the main fixes.
+- **Show trust signals:** clear returns, contact details and secure payment.
+
+## FAQ
+
+### Does WooCommerce have built-in abandoned cart emails?
+
+Not in WooCommerce itself. You need an email tool or extension that adds them.
+
+### Can I recover carts from shoppers who never entered an email?
+
+Not by email. Some tools use browser notifications or ads to reach them, but email reminders need an address.
+
+### Should I offer a discount in cart emails?
+
+It can work, but use it in the last email only and not every time, or shoppers learn to abandon carts to get a discount.
