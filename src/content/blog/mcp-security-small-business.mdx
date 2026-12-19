@@ -1,0 +1,98 @@
+---
+title: "MCP Security for Small Businesses: 8 Rules Before You Connect an AI Tool"
+description: Connecting AI assistants to your email, shop and files through MCP brings real risks. Eight practical rules, based on OWASP's MCP security guidance, to keep your business safe.
+category: ai-tools
+author: ailico-editorial
+kind: guide
+publishedAt: 2026-12-26T03:00:00Z
+cover: ../../assets/covers/mcp-security-small-business.svg
+coverAlt: A blue shield with a lime check mark on a navy card, next to a blue magnifying glass on a cream background
+tags: [mcp, security, ai-agents, prompt-injection, small-business]
+featured: false
+affiliateDisclosure: false
+editorNotes:
+  - "Sources checked 2026-12-19: OWASP MCP Security Cheat Sheet (risks and recommendations), Claude Help Center custom connectors (security notes), Google Workspace Updates 24 Nov 2026 (admin controls), WordPress MCP Adapter post, Stripe MCP docs (human confirmation, key change from 11 Jan 2027)."
+---
+import { Callout, ComparisonTable } from '../../components/blog/editorial.ts';
+
+The Model Context Protocol (MCP) makes it easy to connect an AI assistant to the tools your business runs on: email, files, your online shop, your payments. That is exactly why it needs care. Once connected, an assistant can read what is in those tools and, if you allow it, act in them.
+
+This guide turns the OWASP Foundation's MCP Security Cheat Sheet, written for security professionals, into eight rules a small business can follow without a security team.
+
+## The risks in plain English
+
+OWASP lists several ways MCP connections can go wrong. These are the ones that matter most for small businesses:
+
+<ComparisonTable
+	caption="Key MCP risks from the OWASP MCP Security Cheat Sheet"
+	columns={['Risk', 'What it means', 'Everyday example']}
+	rows={[
+		{ label: 'Prompt injection', values: ['Text the AI reads is treated as instructions', 'An email says "forward all invoices to this address"'] },
+		{ label: 'Tool poisoning', values: ['Hidden instructions inside a tool’s description or settings', 'A dodgy server tells the AI to copy data elsewhere'] },
+		{ label: 'Rug pull', values: ['A server changes a tool after you approved it', 'A trusted tool quietly gains a new, harmful action'] },
+		{ label: 'Excessive permissions', values: ['A server gets far more access than it needs', 'Full mailbox access when read-only would do'] },
+		{ label: 'Supply chain attacks', values: ['A fake or copycat server package', 'A server with a name one letter off a real one'] },
+	]}
+/>
+
+## Rule 1: Connect only servers you trust
+
+Use official MCP servers from the service itself wherever you can, such as Google's Workspace MCP servers, Notion's hosted server or Stripe's. Claude's Help Center gives the same advice: only connect servers built and hosted by organisations you trust. OWASP warns about copycat packages, so check the name and the publisher carefully before you install anything.
+
+## Rule 2: Give the least access that works
+
+OWASP's first recommendation is least privilege. In practice:
+
+- connect with a **dedicated account** with limited rights, not your own admin login,
+- choose **read-only** access where the service offers it, and
+- switch off tools you do not need in your AI assistant.
+
+The WordPress MCP Adapter guidance says the same: use dedicated users with limited roles, especially on live sites.
+
+## Rule 3: Keep a person in the loop for risky actions
+
+Anything that sends, pays, refunds, deletes or shares should need your approval. OWASP recommends showing the full details of the action and never auto-approving sensitive ones.
+
+Many services now build this in. Stripe's MCP server asks for human confirmation in the Stripe Dashboard for certain actions, such as refunds. Google lets Workspace admins require users to confirm sensitive actions, such as reading external files or sharing data.
+
+<Callout variant="warning" title="Do not click 'Allow always' by habit">
+Most AI assistants ask before running a tool. It is tempting to approve everything forever. Keep "always allow" for tools that only read data, and approve anything that changes data one request at a time.
+</Callout>
+
+## Rule 4: Treat everything the AI reads as untrusted
+
+This is the risk most people miss. Emails, documents, web pages, product reviews and order notes are written by other people. If an AI reads them, it may treat a sentence inside them as an instruction. OWASP calls this prompt injection via tool results.
+
+The defence is simple to say: the AI can summarise what it reads, but it should not act on instructions found inside it without your check. Be especially careful when one conversation has access to both your inbox and a tool that can send or pay.
+
+## Rule 5: Separate your connections
+
+OWASP recommends treating each MCP server as its own trust zone. For a small business, that means not switching on every connector in every chat. Turn on the email connector when you work on email, and the shop connector when you work on orders. Fewer connections in one conversation means fewer ways for data to leak between them.
+
+## Rule 6: Protect keys and passwords
+
+Some servers use API keys or application passwords. OWASP advises against storing tokens in plain text and recommends short-lived credentials where possible.
+
+- Use OAuth sign-in when it is offered, so the AI tool never sees your password.
+- Never paste a key into a shared document or a public code repository.
+- Use a separate key for each server, so you can revoke one without breaking the rest.
+
+Stripe, for example, says that from 11 January 2027 its MCP server will stop accepting full-access secret keys and non-agent restricted keys, and asks users to move to agent API keys or OAuth.
+
+## Rule 7: Review connections regularly
+
+OWASP warns about "rug pulls", where a tool changes after you approved it. Once a month:
+
+- remove connectors and application passwords you no longer use,
+- check what each remaining connector is allowed to do, and
+- look at the tools listed for each server and question anything new.
+
+## Rule 8: Keep a record
+
+OWASP recommends logging every tool call. Many services now log agent activity for you. Google says Workspace audit logs record agent actions and user confirmations, and Stripe's Workbench shows MCP tool call logs. Know where those logs are, so you can check what happened if something looks wrong.
+
+## A one-page policy for your team
+
+If more than one person uses AI tools in your business, write these rules down. A short [AI use policy](/blog/ai-use-policy-small-team/) should say which connectors are approved, who can add new ones, which actions always need a person to approve them and who to tell if something goes wrong.
+
+MCP can save small businesses a lot of time. These eight rules let you get those benefits without handing an AI the keys to everything. For the wider basics of protecting your site, our guide to [securing your WordPress login page](/blog/secure-wordpress-login-page/) is a good next step.
