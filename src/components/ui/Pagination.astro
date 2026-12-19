@@ -1,9 +1,11 @@
 ---
 /**
  * Pagination for archives. Page 1 lives at the base URL (e.g. /blog/), later
- * pages at /blog/2/, /blog/3/ and so on, so each page has a single stable URL.
+ * pages at /blog/page/2/, /blog/page/3/ and so on (see utils/paginate.ts), so each
+ * page has a single stable URL that matches the routes the archives generate.
  */
 import Icon from '../ui/Icon.astro';
+import { pagePath } from '../../utils/paginate.ts';
 
 interface Props {
 	currentPage: number;
@@ -15,7 +17,7 @@ interface Props {
 
 const { currentPage, totalPages, base, label } = Astro.props;
 
-const pageUrl = (page: number) => (page === 1 ? base : `${base}${page}/`);
+const pageUrl = (page: number) => pagePath(base, page);
 
 /** A window of page numbers with gaps, e.g. 1 … 4 5 6 … 12. */
 function pageList(current: number, total: number): (number | 'gap')[] {

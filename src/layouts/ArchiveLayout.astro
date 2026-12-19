@@ -48,7 +48,7 @@ const {
 const countLabel = `${total} ${total === 1 ? 'article' : 'articles'}`;
 ---
 
-<BaseLayout title={pageTitle ?? title} description={description} canonical={canonical} jsonLd={jsonLd} padTop>
+<BaseLayout title={pageTitle ?? title} description={page > 1 ? `${description} Page ${page} of ${totalPages}.` : description} canonical={canonical} jsonLd={jsonLd} padTop>
 	<div class="container-page archive">
 		<Breadcrumb items={crumbs} />
 		<header class="header">
