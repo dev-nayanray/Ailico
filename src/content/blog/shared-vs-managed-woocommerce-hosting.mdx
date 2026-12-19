@@ -1,0 +1,105 @@
+---
+title: "Shared Hosting vs Managed WooCommerce Hosting: When to Upgrade"
+description: The signs a WooCommerce store has outgrown shared hosting, what managed WooCommerce hosting adds, and how to compare plans and move without losing orders.
+category: hosting
+author: ailico-editorial
+kind: comparison
+publishedAt: 2027-01-12
+cover: ../../assets/covers/shared-vs-managed-woocommerce-hosting.svg
+coverAlt: A small blue server rack with a lime arrow pointing to a larger navy server rack with lime lights on a cream background
+tags: [woocommerce, hosting, managed-hosting, site-speed, performance]
+featured: false
+affiliateDisclosure: false
+editorNotes:
+  - Vendor-neutral; no hosts or prices are named. Add named hosts only after checking each provider's plan page on the day.
+  - When the planned HPOS and staging posts are live, link them from the "before you upgrade" and "moving" sections.
+---
+import { Callout, ComparisonTable } from '../../components/blog/editorial.ts';
+
+Most WooCommerce stores start on shared hosting, and that is fine. It is cheap and easy, and a new store with modest traffic does not need more. But a store is heavier than a blog: every cart, checkout and logged-in customer bypasses the page cache and asks the server to do real work. At some point, a store outgrows its cheap plan, and slow pages start costing sales.
+
+This guide covers the signs that you have reached that point, what managed WooCommerce hosting adds, and how to compare plans and move safely.
+
+<Callout variant="tip" title="The short version">
+Upgrade when slow checkout, resource-limit warnings or traffic spikes cost you sales and the cause is the server, not a heavy plugin or huge images. Fix those first, because they follow you to a new host. Then compare plans on resources, staging, backups and support.
+</Callout>
+
+## The difference
+
+<ComparisonTable
+	caption="Shared hosting compared with managed WooCommerce hosting"
+	columns={['', 'Shared hosting', 'Managed WooCommerce hosting']}
+	rows={[
+		{ label: 'Server resources', values: ['Shared with many other sites', 'More dedicated resources per site'] },
+		{ label: 'Tuned for stores', values: ['General purpose', 'Caching and settings tuned for WooCommerce'] },
+		{ label: 'Staging', values: ['Sometimes, often limited', 'Usually included'] },
+		{ label: 'Backups', values: ['Often daily, sometimes extra cost', 'Usually daily or more often, with easy restore'] },
+		{ label: 'Support', values: ['General hosting support', 'Support that knows WordPress and WooCommerce'] },
+		{ label: 'Cost', values: ['Low', 'Higher'] },
+	]}
+/>
+
+Plans vary a great deal between providers, so treat this table as typical, not guaranteed. Check each plan's details.
+
+## Signs you have outgrown shared hosting
+
+- **Slow cart and checkout.** Pages that cannot be cached, such as the cart, checkout and My Account, are slow even when other pages are fast.
+- **Resource limit warnings.** Your host emails about CPU, memory or "entry process" limits, or the site shows errors at busy times.
+- **Slow admin.** The orders screen and product editor take a long time to load.
+- **Problems during traffic spikes.** Sales, emails or social posts slow the site down or take it offline.
+- **Background tasks fall behind.** Scheduled actions, such as emails and stock syncs, pile up in **WooCommerce → Status → Scheduled Actions**.
+- **Your host suggests an upgrade** because of resource use.
+
+## Fix these first
+
+A new host cannot fix everything. Before you upgrade, check for problems that would follow you:
+
+- **Heavy or badly built plugins**, especially ones that load code on every page.
+- **Large, uncompressed images.**
+- **Too many plugins doing the same job.**
+- **Old order storage.** Moving to WooCommerce's High-Performance Order Storage can lighten the load of order screens.
+- **An old PHP version.**
+
+Our guide to [speeding up a slow WooCommerce store](/blog/how-to-speed-up-a-slow-woocommerce-store/) covers these in detail. If the store is still slow after them, the server is probably the bottleneck.
+
+## What to compare between plans
+
+1. **Resources:** CPU, memory and PHP workers. PHP workers matter for stores, because each uncached request, such as a checkout, needs one.
+2. **Caching that understands WooCommerce**, excluding cart, checkout and account pages automatically.
+3. **Staging**, ideally with a way to push file changes to live.
+4. **Backups:** how often, how long they are kept and how easy they are to restore.
+5. **Support:** response times and whether staff know WooCommerce.
+6. **Location:** data centres near your customers.
+7. **Limits:** visits, storage and bandwidth, and what happens when you go over.
+8. **Renewal price:** introductory prices often rise at renewal.
+
+## Moving without losing orders
+
+1. **Choose a quiet time**, and tell customers if you expect any downtime.
+2. **Take a full backup** of the current site.
+3. **Copy the site to the new host**, using the new host's migration tool or service if it has one.
+4. **Test on the new host** with a temporary address before switching the domain.
+5. **Pause new orders briefly**, with maintenance mode, while you do the final copy of the database, so no orders are lost between hosts.
+6. **Point your domain to the new host** and check SSL.
+7. **Test the store again**: shop, checkout, emails and payment gateway.
+8. **Keep the old hosting** for a week or two in case you need anything from it.
+
+<Callout variant="warning" title="Watch for orders during the move">
+Any order placed on the old server after your final database copy will be missing on the new one. Pausing orders for the final copy, or copying the database again just before switching, avoids this.
+</Callout>
+
+For low-cost starting options, see our guide to [free website hosting for beginners](/blog/best-free-website-hosting-for-beginners/), though a store taking payments needs a reliable paid host.
+
+## FAQ
+
+### Is managed WooCommerce hosting worth the cost for a small store?
+
+For a store with few orders, good shared hosting is often enough. When slow pages or downtime start costing more in lost sales than the price difference, upgrading pays for itself.
+
+### What is the difference between managed hosting and a VPS?
+
+A VPS gives you more server resources, but you or a developer manage the server. Managed hosting handles updates, security, caching and backups for you.
+
+### Will a better host fix a slow WooCommerce store?
+
+Only if the server is the bottleneck. Heavy plugins and large images make any host slow, so fix those first.
