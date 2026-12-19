@@ -1,0 +1,149 @@
+---
+title: How to Connect WordPress to Claude With the MCP Adapter
+description: Step-by-step setup of the official WordPress MCP Adapter, so Claude, Cursor or VS Code can use your site's abilities, with local and remote configs and safe settings.
+category: wordpress
+author: ailico-editorial
+kind: guide
+publishedAt: 2026-12-23T03:00:00Z
+cover: ../../assets/covers/wordpress-mcp-adapter-connect-claude.svg
+coverAlt: A navy page with cream text lines next to a blue chat bubble holding a lime spark on a cream background
+tags: [wordpress, mcp, claude, ai-tools, abilities-api, developers]
+featured: false
+affiliateDisclosure: false
+editorNotes:
+  - "Sources checked 2026-12-19: WordPress Developer Blog, Introducing the WordPress MCP Adapter (requirements, install, default server tools, STDIO and HTTP configs, client steps, security advice)."
+  - Config snippets follow the shapes in that post. Re-check the adapter's GitHub releases and the post before each update.
+---
+import { Callout, ComparisonTable } from '../../components/blog/editorial.ts';
+
+WordPress now has an official way for AI assistants to work with your site. The **MCP Adapter** takes the "abilities" a site registers through the WordPress Abilities API and exposes them over the Model Context Protocol (MCP), so assistants such as Claude, Cursor and VS Code can discover and run them.
+
+This guide shows how to install the adapter, connect it to Claude Desktop or Claude Code, and set it up safely. It is aimed at site owners and freelancers who are comfortable editing a config file, not only at plugin developers.
+
+<Callout variant="note" title="New to MCP?">
+MCP, the Model Context Protocol, is the standard that lets AI assistants connect to other apps. In short, the adapter turns your WordPress site into an MCP server that your assistant can plug into.
+</Callout>
+
+## What you need
+
+According to the WordPress Developer Blog, you need:
+
+- **WordPress 6.9 or later,** because the Abilities API ships in that release,
+- **WP-CLI** if you connect to a site on your own computer (the STDIO method),
+- **Node.js** if you connect to a live site over the internet (the HTTP method), and
+- **Composer** only if you are building the adapter into your own plugin.
+
+Check your WordPress version under **Dashboard → Updates**. If you have not updated yet, our [WordPress 7.2 guide](/blog/wordpress-7-2-whats-new/) covers what is new.
+
+## How the adapter works
+
+When you activate the adapter, it registers a default MCP server called `mcp-adapter-default-server`. That server gives the AI three tools:
+
+<ComparisonTable
+	caption="Tools on the default MCP Adapter server"
+	columns={['Tool', 'What it does']}
+	rows={[
+		{ label: 'mcp-adapter-discover-abilities', values: ['Lists the abilities the AI can use on your site'] },
+		{ label: 'mcp-adapter-get-ability-info', values: ['Gets the details of one ability, such as its inputs'] },
+		{ label: 'mcp-adapter-execute-ability', values: ['Runs an ability with the inputs the AI provides'] },
+	]}
+/>
+
+The AI usually discovers what is available, reads the details of one ability, then runs it. An ability only shows up on the default server if its code marks it as public for MCP, using `meta.mcp.public`. That is a useful safety default: nothing is exposed unless a developer chose to expose it.
+
+## Step 1: install the adapter
+
+The adapter is available from its GitHub releases page as a plugin. Download the release, upload it in **Plugins → Add New Plugin → Upload Plugin** and activate it. WooCommerce's MCP documentation also installs it with WP-CLI, using `wp plugin install mcp-adapter --activate`.
+
+Developers who want to bundle it in their own plugin can run `composer require wordpress/mcp-adapter` instead.
+
+## Step 2: create a dedicated WordPress user
+
+Before you connect anything, create a user just for the AI. The WordPress Developer Blog recommends dedicated users with limited roles, especially on live sites, because MCP clients act as logged-in WordPress users.
+
+1. Go to **Users → Add New User**.
+2. Give it a clear name, such as `ai-assistant`.
+3. Choose the lowest role that can do what you need. For reporting and drafting, an Editor or Author role is often enough. Avoid Administrator.
+
+## Step 3: connect Claude to a local site (STDIO)
+
+For a site on your own computer, Claude runs the adapter through WP-CLI. In Claude Desktop, open **Settings → Developer**, click **Edit config** and add an entry under `mcpServers`:
+
+```json
+{
+  "mcpServers": {
+    "wordpress-local": {
+      "command": "wp",
+      "args": [
+        "--path=/path/to/your/wordpress",
+        "mcp-adapter",
+        "serve",
+        "--server=mcp-adapter-default-server",
+        "--user=ai-assistant"
+      ]
+    }
+  }
+}
+```
+
+The `--user` value sets which WordPress user the AI acts as. Restart Claude Desktop afterwards, because it only reads MCP settings when it starts, then check that the server shows as running.
+
+## Step 4: connect Claude to a live site (HTTP)
+
+For a live site, the connection goes over HTTPS through a small proxy, `@automattic/mcp-wordpress-remote`, and signs in with an application password.
+
+1. Log in as your `ai-assistant` user, go to **Users → Profile**, and create an **Application Password**. Copy it straight away.
+2. Add this entry to your Claude Desktop config:
+
+```json
+{
+  "mcpServers": {
+    "wordpress-live": {
+      "command": "npx",
+      "args": ["-y", "@automattic/mcp-wordpress-remote@latest"],
+      "env": {
+        "WP_API_URL": "https://example.com/wp-json/mcp/mcp-adapter-default-server",
+        "WP_API_USERNAME": "ai-assistant",
+        "WP_API_PASSWORD": "your-application-password"
+      }
+    }
+  }
+}
+```
+
+3. Replace the address, username and password with your own, save and restart Claude Desktop.
+
+Never commit a config file that contains an application password to a public repository.
+
+## Other AI tools
+
+The same server entry works in other MCP clients, with small differences described in the WordPress post:
+
+- **Claude Code:** put the `mcpServers` object in `~/.claude.json` for every project, or in a `.mcp.json` file inside one project.
+- **Cursor:** go to **Cursor Settings → Tools and MCP**, click **Add Custom MCP** and paste the same entry into `mcp.json`.
+- **VS Code:** create `.vscode/mcp.json` and use a `servers` object instead of `mcpServers`.
+
+## Try it
+
+Once connected, start with read-only questions, for example:
+
+- "List the abilities available on my WordPress site."
+- "Get the site information for my site."
+
+Some core abilities, such as `core/get-site-info`, are not public for MCP by default. A developer can turn them on with the `wp_register_ability_args` filter. What you can do depends on which abilities your plugins register and expose.
+
+## Security checklist
+
+The WordPress Developer Blog says to treat MCP clients as part of your site's attack surface. In practice:
+
+- **Use a dedicated user with the lowest role that works,** never your own admin account.
+- **Keep remote access read-only where you can,** such as reporting or diagnostics.
+- **Check each ability's permission check.** Developers should require the minimum capability and never let destructive actions run for everyone.
+- **Revoke application passwords** you no longer use, from the user's profile page.
+- **Log and monitor usage** so you can see what the AI has done.
+
+<Callout variant="warning" title="Approve actions that change your site">
+When your AI assistant asks to run an ability that edits or deletes content, read the request before you approve it. Keep a recent backup, and test new abilities on a [staging site](/blog/woocommerce-staging-site/) first.
+</Callout>
+
+The MCP Adapter is still young, but it is the official route for AI assistants into WordPress. Set it up with a limited user and read-only abilities first, and you get a useful assistant for your site without handing it the keys.
