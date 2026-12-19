@@ -1,0 +1,109 @@
+---
+title: "UK Cookie Rules After the Data (Use and Access) Act: What Small Sites Can Set Without Consent"
+description: The Data (Use and Access) Act added new cookie exceptions to UK law. Here is what a small shop or blog can now set without consent, what still needs it, and how to fix your banner.
+category: small-business
+author: ailico-editorial
+kind: guide
+publishedAt: 2026-12-24T09:00:00Z
+cover: ../../assets/covers/uk-cookie-rules-data-use-and-access-act.svg
+coverAlt: A navy cookie with lime and blue chips next to a blue consent banner with a lime button on a cream background
+tags: [uk, cookies, privacy, pecr, gdpr, analytics]
+featured: false
+affiliateDisclosure: false
+editorNotes:
+  - "Sources checked 2026-12-19: ICO guidance on storage and access technologies, What are the exceptions (five exceptions, statistical and appearance conditions, advertising needs consent); ICO page on the DUAA."
+  - General guidance, not legal advice. Re-check the ICO exceptions page before each update, since the ICO keeps refining this guidance.
+---
+import { Callout, ComparisonTable } from '../../components/blog/editorial.ts';
+
+For years, the UK rule for cookies was simple and strict: apart from cookies that were strictly necessary, you needed the visitor's consent first. That is why almost every site shows a banner. The Data (Use and Access) Act 2025 changed that rule. It added new exceptions to the Privacy and Electronic Communications Regulations (PECR), and the Information Commissioner's Office (ICO) has published guidance on how they work.
+
+For a small UK shop or blog, the biggest change is that some analytics and some preference cookies can now be used without asking first, as long as you meet the conditions. Advertising cookies are a different story. This guide explains both.
+
+<Callout variant="warning" title="General guidance, not legal advice">
+This article summarises the ICO's published guidance in plain English. Your own setup depends on exactly what your tools do with data. If you are unsure, read the ICO's guidance in full or ask a privacy adviser.
+</Callout>
+
+## The five exceptions, in plain English
+
+The ICO's guidance on storage and access technologies, which covers cookies, pixels and similar tools, lists five situations where you do not need consent:
+
+<ComparisonTable
+	caption="Exceptions to cookie consent in ICO guidance"
+	columns={['Exception', 'What it covers', 'Typical example']}
+	rows={[
+		{ label: 'Communication', values: ['Storage or access needed only to send a communication', 'Load-balancing session cookies'] },
+		{ label: 'Strictly necessary', values: ['Essential to provide the service the user asked for, judged from the user’s point of view', 'Shopping basket, checkout session, fraud prevention, remembering cookie choices'] },
+		{ label: 'Statistical purposes', values: ['Collecting statistics only to improve your own site or service, with conditions', 'Simple, aggregated visit counts'] },
+		{ label: 'Appearance', values: ['Adapting how the site looks or works to the user’s preference', 'Remembering a language choice, dark mode, responsive layout'] },
+		{ label: 'Emergency assistance', values: ['Locating a device after the user asks for emergency help', 'Safety alarms with GPS'] },
+	]}
+/>
+
+The two that matter most for small sites are **statistical purposes** and **appearance**. Both are new, and both come with conditions.
+
+## Analytics without consent: the conditions
+
+According to the ICO, you can rely on the statistical purposes exception only if all of these are true:
+
+- the **sole purpose** is collecting information for statistics,
+- you use it **only to improve** your service or website,
+- you give visitors **clear and comprehensive information** about it,
+- you give them a **simple and free way to object**,
+- the data is **aggregated**, individual-level data is kept only as long as needed, and the aggregated results do not identify anyone, and
+- the data is **not shared** with anyone except to help you make those improvements.
+
+If you use a third-party analytics tool, the ICO says the provider must act as your **processor**, not as a joint controller, and you must tell visitors that you use one and what it does with the data.
+
+The ICO is also clear about what this exception does not cover: tracking or profiling people or groups, linking visitor IDs to activity for advertising, or monitoring people across other websites. Those still need consent.
+
+<Callout variant="tip" title="Check what your analytics tool does with data">
+The exception depends on your provider acting only on your behalf. If your analytics tool uses data for its own purposes, or links it to advertising, the exception does not apply. Read the provider's data processing terms and settings before you remove analytics from your consent banner.
+</Callout>
+
+## Preferences without consent
+
+The appearance exception covers storage whose sole purpose is to make the site look or work the way the visitor prefers, such as remembering their language or detecting dark mode. You still need to explain it and offer a simple, free way to object, and you should process only the personal data you need.
+
+It does **not** cover changing content based on someone's interests or behaviour. Personalised product recommendations based on browsing history, for example, are outside this exception.
+
+## What still needs consent: advertising
+
+This is the part that matters most for a site that runs ads. The ICO states that online advertising purposes are not exempt from PECR's consent requirements, and never have been. That includes ad measurement and performance. You also cannot call advertising cookies "strictly necessary" because ads pay for your site.
+
+So if you use any of the following, you still need consent before they run:
+
+- display advertising, such as an ad network on a blog,
+- advertising pixels from social networks or search engines,
+- remarketing and conversion tracking, and
+- analytics that is linked to advertising or shared for the provider's own purposes.
+
+## A typical small shop, sorted
+
+<ComparisonTable
+	caption="How common tools on a small UK shop usually fall, based on ICO guidance"
+	columns={['Tool or cookie', 'Likely basis', 'What you need to do']}
+	rows={[
+		{ label: 'Basket and checkout session', values: ['Strictly necessary', 'Explain it in your cookie policy'] },
+		{ label: 'Remembering cookie choices', values: ['Strictly necessary', 'Explain it in your cookie policy'] },
+		{ label: 'Language or currency preference', values: ['Appearance exception', 'Explain it and offer a simple way to object'] },
+		{ label: 'Aggregated analytics run by a processor', values: ['Statistical exception, if every condition is met', 'Explain it and offer a simple, free opt-out'] },
+		{ label: 'Analytics linked to advertising', values: ['Consent', 'Ask before it runs'] },
+		{ label: 'Ad networks, ad pixels and remarketing', values: ['Consent', 'Ask before it runs'] },
+	]}
+/>
+
+## How to update your cookie banner
+
+1. **List what your site sets.** Open your site in a private browser window, check the cookies and network requests in your browser's developer tools, and list every tool that loads, including anything a plugin adds.
+2. **Sort each one** into strictly necessary, appearance, statistical or consent, using the conditions above. If you are not sure a tool meets every condition, keep it behind consent.
+3. **Update your banner.** Keep consent requests for the tools that need them, and make sure nothing in that group loads before the visitor agrees.
+4. **Add an opt-out for exempt analytics and preferences.** A simple link or toggle in your cookie policy or footer is enough, as long as it is free and easy to use.
+5. **Rewrite your cookie policy** so it explains each tool, what it does and how to object.
+6. **Check again after adding plugins.** New plugins often add new cookies. Make this part of your [year-end maintenance checklist](/blog/year-end-wordpress-maintenance-checklist/).
+
+## Why this matters for small businesses
+
+For a shop that uses only essential cookies and simple, privacy-friendly analytics, the new exceptions may mean a lighter banner, or a better experience for visitors who never wanted to click "accept" just to buy a candle. For a site that earns money from ads, the work does not go away: consent is still required, so a proper consent tool remains essential.
+
+Either way, the job starts with knowing exactly what your site loads. Once you have that list, the rest is sorting and explaining it clearly.
