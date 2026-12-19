@@ -1,0 +1,127 @@
+---
+title: "WooCommerce Analytics: 7 Reports to Check Every Week"
+description: The seven built-in WooCommerce Analytics reports that matter most for a small store, what each one tells you, and when the numbers mean you should act.
+category: wordpress
+author: ailico-editorial
+kind: guide
+publishedAt: 2026-12-19T17:25:00Z
+cover: ../../assets/covers/woocommerce-analytics-reports.svg
+coverAlt: A navy chart panel with blue bars and one lime bar next to a lime marker on a cream background
+tags: [woocommerce, analytics, reporting, ecommerce, small-business]
+featured: false
+affiliateDisclosure: false
+editorNotes:
+  - "Sources checked 2026-12-19: WooCommerce Analytics documentation (report list, date comparisons, excluded statuses, scheduled updates every 12 hours, Data Status from 10.5, clear analytics cache tool, Stock notifications report from 11.4)."
+  - When the planned SEO checklist and email marketing posts are live, link them from the actions sections.
+---
+import { Callout } from '../../components/blog/editorial.ts';
+
+WooCommerce includes an Analytics section with more reports than most store owners ever open. You do not need all of them. A short weekly look at the right seven tells you whether the store is growing, which products carry it, where problems are starting and what to do next.
+
+This guide covers those seven reports, what each one tells you and when to act.
+
+<Callout variant="tip" title="Set up your weekly view">
+In any report, choose "Last week" and compare it with the previous period or the same week last year. WooCommerce adds the date range to the page address, so you can bookmark each report with your preferred range and open them in one go every Monday.
+</Callout>
+
+## Before you start: check the settings
+
+Open **Analytics → Settings** and check three things.
+
+- **Excluded statuses.** By default, WooCommerce excludes Pending payment, Cancelled and Failed orders from reports, according to its documentation. That suits most stores. If you use custom order statuses, check whether they should count.
+- **Date type.** Choose whether reports use the date an order was created, paid or completed, and use the same setting when you compare reports.
+- **How often data updates.** WooCommerce's documentation says the default schedule updates analytics every 12 hours, and that from WooCommerce 10.5 a Data Status indicator shows the last update, with an Update Now button.
+
+If your numbers ever look wrong, WooCommerce suggests clearing the analytics cache in **WooCommerce → Status → Tools**, and re-importing historical data if needed.
+
+## 1. Revenue
+
+**What it shows:** gross and net sales, refunds and shipping over time.
+
+**What to look for:** the trend compared with last week and the same week last year. A drop that lasts more than a week or two needs a reason.
+
+**When to act:** if net sales fall while traffic holds steady, look at checkout, prices or stock. If refunds rise, read the refund reasons.
+
+## 2. Orders
+
+**What it shows:** the number of orders and the average order value.
+
+**What to look for:** whether growth comes from more orders or bigger orders.
+
+**When to act:** if average order value is falling, try bundles, a free-shipping threshold or product suggestions in the cart.
+
+## 3. Products
+
+**What it shows:** items sold and net sales for each product.
+
+**What to look for:** your top ten products and any big movers. A small number of products often carries most of a store's sales.
+
+**When to act:** keep best sellers in stock, improve their pages first and feature them in emails. Review slow sellers for price, photos or description problems.
+
+## 4. Categories
+
+**What it shows:** sales by product category.
+
+**What to look for:** categories that are growing or shrinking.
+
+**When to act:** add stock and content to growing categories, and improve category pages for those that are slipping.
+
+## 5. Coupons
+
+**What it shows:** how often each coupon was used and the discount it gave.
+
+**What to look for:** which coupons bring orders, and whether any are used far more than you intended.
+
+**When to act:** retire coupons that give away margin without bringing new customers, and set usage limits where needed.
+
+## 6. Customers
+
+**What it shows:** customer details such as orders, total spend and when they last ordered.
+
+**What to look for:** your repeat customers and customers who have not ordered in a long time.
+
+**When to act:** thank your best customers, and send a win-back email to those who have gone quiet, with consent under your local rules.
+
+## 7. Stock
+
+**What it shows:** stock levels and status for products with stock management turned on.
+
+**What to look for:** low-stock and out-of-stock best sellers.
+
+**When to act:** reorder before best sellers run out. If you run WooCommerce 11.4 or later, its documentation also describes an experimental Stock notifications report, which shows how many shoppers signed up to hear when products are back.
+
+## Other reports worth knowing
+
+- **Order attribution:** shows where orders came from, such as search, email or social media, which helps you see which marketing works.
+- **Variations:** sales by size, colour or other variation.
+- **Taxes:** tax collected, useful when preparing returns. Compare it with revenue using the same date type.
+- **Downloads:** for stores that sell digital products.
+
+<Callout variant="note" title="Analytics are a starting point">
+Reports show what happened, not why. When a number moves, look at the store itself: check the product page, test checkout, read customer messages and look at your traffic sources.
+</Callout>
+
+## A ten-minute weekly routine
+
+1. **Revenue and Orders:** are sales up or down, and why?
+2. **Products and Categories:** what is selling, and what has stopped?
+3. **Stock:** what needs reordering?
+4. **Coupons:** are discounts working?
+5. **Customers:** who should hear from you this week?
+6. **Write down one action** for the week based on what you saw.
+
+For turning these numbers into growth, see our guides to [speeding up a slow WooCommerce store](/blog/how-to-speed-up-a-slow-woocommerce-store/) and [finding low-competition keywords](/blog/how-to-find-low-competition-keywords/).
+
+## FAQ
+
+### Why don't WooCommerce Analytics match my payment provider?
+
+Differences usually come from excluded order statuses, the date type, refunds or time zones. Check those settings, and compare the same date range in both.
+
+### Do I need Google Analytics as well?
+
+WooCommerce Analytics shows what sold. Google Analytics shows how visitors found and used your site. Together they explain more than either alone.
+
+### Why are today's numbers missing?
+
+On the default schedule, analytics update every 12 hours. Use the Update Now button, where available, or switch the update setting to immediate if you need current figures.
