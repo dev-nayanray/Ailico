@@ -1,0 +1,96 @@
+---
+title: Block Themes vs Page Builders for WooCommerce Stores
+description: How block themes and page builders compare for WooCommerce stores on speed, editing, checkout compatibility and long-term upkeep, and how to choose.
+category: comparisons
+author: ailico-editorial
+kind: comparison
+publishedAt: 2027-01-03
+cover: ../../assets/covers/block-themes-vs-page-builders-woocommerce.svg
+coverAlt: Two page layouts side by side, a navy block layout and a blue builder layout with a dashed lime outline on a cream background
+tags: [woocommerce, block-themes, page-builders, site-editor, wordpress]
+featured: false
+affiliateDisclosure: false
+editorNotes:
+  - "Sources checked 2026-12-19: WooCommerce Customizing the Cart and Checkout Pages documentation (blocks default from 8.3; switching to the classic shortcode)."
+  - No speed figures are given; the post describes tendencies only. Do not add benchmark numbers without a test.
+---
+import { Callout, ComparisonTable } from '../../components/blog/editorial.ts';
+
+There are two main ways to design a WooCommerce store today. You can use a block theme and design with WordPress's own Site Editor, or you can use a page builder plugin with its own drag-and-drop editor. Both can produce a good-looking store. They differ in speed, flexibility, how they handle WooCommerce's cart and checkout, and how much upkeep they need over time.
+
+This comparison covers those differences and ends with a simple way to choose.
+
+<Callout variant="tip" title="The short version">
+For a new store, a well-made block theme is the default choice: it uses WordPress's own tools, works naturally with WooCommerce's blocks and keeps the plugin list short. A page builder makes sense if your team already knows one well or needs layouts the Site Editor cannot do yet.
+</Callout>
+
+## What each approach is
+
+- **Block theme:** a theme designed for the WordPress Site Editor. You edit headers, footers, templates and pages with blocks, the same editing system WordPress uses for posts. WooCommerce provides blocks for product grids, single products, the cart and the checkout.
+- **Page builder:** a plugin that adds its own visual editor and its own set of widgets. Many builders also offer WooCommerce widgets and template builders for shop and product pages.
+
+## How they compare
+
+<ComparisonTable
+	caption="Block themes compared with page builders for WooCommerce"
+	columns={['', 'Block theme', 'Page builder']}
+	rows={[
+		{ label: 'Editing', values: ['WordPress Site Editor and blocks', "The builder's own editor"] },
+		{ label: 'Extra plugins', values: ['Usually none needed for layout', 'The builder, often plus an add-on pack'] },
+		{ label: 'Page weight', values: ['Tends to be lighter', 'Tends to load more scripts and styles'] },
+		{ label: 'Cart and checkout', values: ["Uses WooCommerce's Cart and Checkout blocks", 'Depends on the builder; check its support'] },
+		{ label: 'Switching later', values: ['Content stays as standard blocks', 'Pages can be hard to move off the builder'] },
+	]}
+/>
+
+### Speed
+
+Page builders add their own code to every page they build. Some are carefully optimised, but in general a block theme has less to load. For a store, where mobile speed affects sales, that matters. Our guide to [speeding up a slow WooCommerce store](/blog/how-to-speed-up-a-slow-woocommerce-store/) explains why.
+
+### Cart and checkout
+
+According to WooCommerce, the Cart and Checkout blocks have been the default for new stores since WooCommerce 8.3. Block themes are designed around them. With a page builder, check how it handles the cart and checkout pages, and whether it supports the block versions or relies on the older shortcode versions.
+
+### Editing experience
+
+Page builders often feel more familiar to people who have used website builders, with precise control over spacing and effects. The Site Editor has improved a great deal, and WordPress 7.2 added more design tools, such as text effects and form styling. Our [WordPress 7.2 guide](/blog/wordpress-7-2-whats-new/) covers them.
+
+### Lock-in
+
+Content built with a page builder is often stored in the builder's own format. If you switch away later, pages may need rebuilding. Block content stays as standard WordPress blocks.
+
+### Cost
+
+Most page builders have a free version and paid tiers, and serious WooCommerce features are often in the paid tier. Many block themes are free, with paid themes and pattern packs available.
+
+## Which should you choose?
+
+**Choose a block theme if:**
+- You are starting a new store.
+- Speed and a short plugin list matter to you.
+- You want to use WooCommerce's Cart and Checkout blocks without extra work.
+
+**Choose a page builder if:**
+- Your team already knows a builder well and is productive with it.
+- You need layouts or effects that the Site Editor does not offer yet.
+- Your existing store is already built with one and works well.
+
+<Callout variant="note" title="Already using a page builder?">
+There is no need to rebuild a working store in a hurry. If you plan a redesign, try a block theme on a staging copy first and compare speed and editing before you commit.
+</Callout>
+
+For a wider comparison of platforms, see [WordPress vs Webflow vs Wix](/blog/wordpress-vs-webflow-vs-wix/).
+
+## FAQ
+
+### Can I use a page builder with a block theme?
+
+Yes, many builders work with block themes, but you then load both systems, which removes much of the speed advantage.
+
+### Are block themes harder to use?
+
+They work differently. People used to page builders may need a little time to learn the Site Editor, but there is far less to set up.
+
+### Do I need a developer for a block theme store?
+
+Not for most stores. Patterns and style variations cover common layouts. Custom designs may still need a developer, whichever approach you use.
