@@ -12,13 +12,12 @@ featured: false
 affiliateDisclosure: false
 editorNotes:
   - "Sources checked 2026-12-19: WP Staging listing on WordPress.org (free clone to subfolder; push to live is a Pro feature)."
-  - When the planned store backup post is live, link it from the introduction.
 ---
 import { Callout } from '../../components/blog/editorial.ts';
 
 A staging site is a private copy of your store where you can try updates, new plugins and design changes before they reach customers. If something breaks on staging, nobody notices. If it breaks on the live store, you lose sales.
 
-For a WooCommerce store, staging has one extra challenge: the live store keeps taking orders while you test. This guide covers how to create a staging copy, what to switch off on it so it does not email customers or take payments, and how to move your tested changes back without overwriting new orders.
+For a WooCommerce store, staging has one extra challenge: the live store keeps taking orders while you test. This guide covers how to create a staging copy, what to switch off on it so it does not email customers or take payments, and how to move your tested changes back without overwriting new orders. You also need a working backup routine first: our guide to [backing up a WooCommerce store](/blog/woocommerce-store-backup-before-update/) covers it.
 
 <Callout variant="tip" title="The short version">
 Create staging from your host's panel if it offers one, otherwise use a staging plugin. Block search engines, turn off outgoing emails and put payments in test mode on the copy. Test updates there, then repeat the same updates on the live site, instead of copying the whole staging database back.
