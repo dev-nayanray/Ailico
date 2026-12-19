@@ -80,6 +80,8 @@ export const legal = {
 	contactEmail: 'info@ailico.top',
 	/** Date the legal pages were last reviewed, as YYYY-MM-DD. */
 	effectiveDate: '2026-12-14',
+	/** Date the privacy and cookie pages were last updated, as YYYY-MM-DD. */
+	privacyUpdated: '2026-12-20',
 	/** Law and courts that govern the Terms of Use, e.g. "England and Wales". */
 	governingLaw: 'Bangladesh',
 } as const;

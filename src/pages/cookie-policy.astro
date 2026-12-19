@@ -5,12 +5,15 @@
  */
 import ProseLayout from '../layouts/ProseLayout.astro';
 import ConsentPreferencesButton from '../components/monetization/ConsentPreferencesButton.astro';
-import { ads, analytics, consentRequired } from '../config/integrations.ts';
+import { ads, analytics, consentRequired, ownerScripts } from '../config/integrations.ts';
 import { legal, site } from '../config/site.ts';
 import { webpageSchema } from '../utils/schema.ts';
 
 const hasAnalytics = Boolean(analytics.measurementId);
 const hasAds = Boolean(ads.publisherId);
+const hasOwnerAds = Boolean(ownerScripts.adsenseClient);
+const hasTagManager = ownerScripts.tagManagerIds.length > 0;
+const hasOwnerScripts = hasOwnerAds || hasTagManager;
 const description = 'Which cookies and similar technologies Ailico uses, why, and how to control them.';
 const schema = [webpageSchema(site, `${site.url}/cookie-policy/`, 'Cookie Policy', description)];
 ---
@@ -18,12 +21,14 @@ const schema = [webpageSchema(site, `${site.url}/cookie-policy/`, 'Cookie Policy
 <ProseLayout
 	title="Cookie Policy"
 	description={description}
-	intro={consentRequired
-		? 'Ailico sets no cookies of its own. Third-party services only load after you agree.'
-		: 'Ailico currently sets no cookies at all.'}
+	intro={hasOwnerScripts
+		? 'Ailico sets no cookies of its own. Google services we use for ads and measurement may set cookies, and this page explains how to control them.'
+		: consentRequired
+			? 'Ailico sets no cookies of its own. Third-party services only load after you agree.'
+			: 'Ailico currently sets no cookies at all.'}
 	crumbs={[{ name: 'Home', href: '/' }, { name: 'Cookie Policy' }]}
 	jsonLd={schema}
-	updated={legal.effectiveDate}
+	updated={legal.privacyUpdated}
 >
 	<h2>What cookies are</h2>
 	<p>
@@ -32,7 +37,10 @@ const schema = [webpageSchema(site, `${site.url}/cookie-policy/`, 'Cookie Policy
 	</p>
 
 	<h2>What this site stores</h2>
-	<p>{site.name} itself sets no cookies. It uses your browser's local storage for two preferences only:</p>
+	<p>
+		{site.name} itself sets no cookies. It uses your browser's local storage for{' '}
+		{consentRequired ? 'two preferences' : 'one preference'} only:
+	</p>
 	<ul>
 		<li><strong>Theme:</strong> whether you chose the light or dark colour scheme.</li>
 		{consentRequired && <li><strong>Consent:</strong> whether you accepted or declined optional cookies.</li>}
@@ -41,7 +49,41 @@ const schema = [webpageSchema(site, `${site.url}/cookie-policy/`, 'Cookie Policy
 
 	<h2>Third-party cookies</h2>
 	{
-		consentRequired ? (
+		hasOwnerScripts && (
+			<>
+				<p>These Google services load on our pages and may set or read cookies and similar technologies:</p>
+				<ul>
+					{hasOwnerAds && (
+						<li>
+							<strong>Google AdSense</strong> shows ads. Google and its partners use advertising cookies to show and
+							measure ads, including ads based on your earlier visits to this or other websites. You can turn off
+							personalised ads at{' '}
+							<a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">
+								Google Ads Settings<span class="sr-only"> (opens in a new tab)</span>
+							</a>
+							.
+						</li>
+					)}
+					{hasTagManager && (
+						<li>
+							<strong>Google Tag Manager</strong> loads measurement and advertising tags, such as Google Analytics,
+							which may set cookies to count visits and understand how the site is used.
+						</li>
+					)}
+				</ul>
+				<p>
+					If you are in the UK, the European Economic Area or Switzerland, you have the right to choose whether ads are
+					personalised. Google explains its cookies in{' '}
+					<a href="https://policies.google.com/technologies/cookies" target="_blank" rel="noopener noreferrer">
+						how Google uses cookies<span class="sr-only"> (opens in a new tab)</span>
+					</a>
+					. The <a href="/privacy-policy/#advertising">privacy policy</a> lists all the ways to opt out.
+				</p>
+			</>
+		)
+	}
+	{
+		hasOwnerScripts ? null : consentRequired ? (
 			<>
 				<p>The following services are only loaded after you choose “Accept” in the consent banner:</p>
 				<ul>

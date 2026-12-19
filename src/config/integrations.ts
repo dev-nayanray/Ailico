@@ -119,6 +119,19 @@ export const contactForm = {
 	hiddenFields: readJson('PUBLIC_CONTACT_FORM_HIDDEN'),
 } as const;
 
+/**
+ * Scripts the owner added by hand to the <head> of every page in
+ * src/layouts/BaseLayout.astro. Unlike the env-driven integrations above, they
+ * load on every page without waiting for the consent banner. The privacy and
+ * cookie pages read this so they describe what the site really loads.
+ */
+export const ownerScripts = {
+	/** AdSense client added to every page. */
+	adsenseClient: 'ca-pub-1361973316661513',
+	/** Google Tag Manager containers added to every page. */
+	tagManagerIds: ['GTM-PNSJM4NG', 'GTM-KN8PWWVQ'],
+} as const;
+
 export type AdPlacement = keyof typeof ads.slots;
 
 /**
