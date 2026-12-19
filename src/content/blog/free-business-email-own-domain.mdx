@@ -1,0 +1,112 @@
+---
+title: How to Set Up a Free Business Email on Your Own Domain
+description: Free ways to get an email address on your own domain, what each one can and cannot do, and the DNS records that keep your mail out of spam folders.
+category: small-business
+author: ailico-editorial
+kind: guide
+publishedAt: 2027-01-13
+cover: ../../assets/covers/free-business-email-own-domain.svg
+coverAlt: A navy envelope with a lime fold next to a blue panel with a cream at sign and lime and blue bars on a cream background
+tags: [business-email, custom-domain, dns, small-business, email-deliverability]
+featured: false
+affiliateDisclosure: false
+editorNotes:
+  - "Sources checked 2026-12-19: Zoho Mail pricing page (Forever Free plan: up to 5 users, 5 GB per user, one domain, IMAP/POP/ActiveSync not included, select data centres only) and Cloudflare Email Routing documentation (incoming mail only; free)."
+  - Free plans change often. Re-check the Zoho limits and Cloudflare terms before updating this post.
+---
+import { Callout, ComparisonTable } from '../../components/blog/editorial.ts';
+
+An address like hello@yourbusiness.com looks more trustworthy than a free webmail address, and it stays yours if you change email providers. Paid business email is not expensive, but if you are just starting out, there are free ways to get an address on your own domain.
+
+This guide covers the main free options, what each can and cannot do, and the DNS records that help your mail reach inboxes instead of spam folders.
+
+<Callout variant="tip" title="The short version">
+For a full free mailbox, check whether Zoho Mail's free plan is available in your region. If you only need to receive mail at your domain and read it in an inbox you already have, email forwarding, such as Cloudflare Email Routing, is free. Whichever you use, set up SPF, DKIM and DMARC.
+</Callout>
+
+## What you need first
+
+- **A domain name** that you own, such as yourbusiness.com.
+- **Access to its DNS settings**, at your domain registrar or DNS provider. You will add records there.
+
+## Free options at a glance
+
+<ComparisonTable
+	caption="Free ways to use email on your own domain"
+	columns={['Option', 'What you get', 'Main limits']}
+	rows={[
+		{ label: 'Zoho Mail Forever Free', values: ['Full mailboxes for up to 5 users on one domain', '5 GB per user; no IMAP, POP or ActiveSync; select regions only'] },
+		{ label: 'Email forwarding (e.g. Cloudflare Email Routing)', values: ['Mail to your domain forwarded to an existing inbox', 'Receiving only; sending from your domain needs another service'] },
+		{ label: 'Email from your web host', values: ['Mailboxes included with many hosting plans', 'Depends on the host; often limited storage and spam filtering'] },
+	]}
+/>
+
+Details come from each provider's own pages, checked on December 19, 2026. Free plans change, so check before you set one up.
+
+## Option 1: Zoho Mail's free plan
+
+According to Zoho's pricing page, its Forever Free plan includes up to 5 users, 5 GB of storage per user and custom email for one domain. It also says IMAP, POP and ActiveSync are not included, which means you use Zoho's web and mobile apps rather than connecting other mail apps. The plan is marked as available only in select data centres, so it may not be offered in your country.
+
+**Good for:** a small team that wants real mailboxes on its domain at no cost and is happy to use Zoho's apps.
+
+### How to set it up
+
+1. **Sign up for Zoho Mail** and choose the free plan, if it is offered to you.
+2. **Add your domain** and verify that you own it by adding the record Zoho gives you to your DNS.
+3. **Add Zoho's MX records** to your DNS, so mail for your domain goes to Zoho.
+4. **Add the SPF and DKIM records** Zoho provides.
+5. **Create your users** and addresses.
+
+## Option 2: Email forwarding
+
+If you only need to receive mail at your domain, forwarding is the simplest free option. Mail sent to hello@yourbusiness.com is forwarded to an inbox you already use.
+
+Cloudflare's documentation describes Email Routing as handling incoming email, either forwarding it to destination addresses or processing it with code, and says it is available on its free plan. If your domain uses Cloudflare, you can turn it on from the dashboard and add the addresses you want.
+
+**The catch:** forwarding only covers receiving. Replying from your domain address needs a sending service, and setting that up correctly is more technical. Replies sent from your personal webmail address will show that address, not your domain.
+
+## Option 3: Your web host
+
+Many hosting plans include email accounts on your domain at no extra cost. Check your hosting panel. Hosting email is convenient, but storage, spam filtering and deliverability vary, and moving hosts means moving email too.
+
+## The DNS records that keep mail out of spam
+
+Whichever option you choose, set up these records. Your email provider tells you the exact values.
+
+- **MX:** tells the world which service receives mail for your domain.
+- **SPF:** a list of services allowed to send mail for your domain.
+- **DKIM:** a digital signature that proves mail really came from your domain.
+- **DMARC:** tells receiving servers what to do with mail that fails SPF or DKIM, and where to send reports. Start with a monitoring setting and tighten it later.
+
+<Callout variant="warning" title="Only one SPF record per domain">
+If several services send mail for your domain, such as your mailbox provider, your store and your newsletter tool, combine them into a single SPF record. Two separate SPF records can make mail fail checks.
+</Callout>
+
+### Don't forget your website's own emails
+
+WordPress and WooCommerce send emails too: order confirmations, password resets and contact form messages. If those come from your domain, include the sending service in your SPF record, or use an SMTP plugin with your email provider or a transactional email service. Otherwise order emails may land in spam.
+
+## When to move to a paid plan
+
+Free options are a good start. Consider paying when you need:
+
+- More users or storage.
+- Mail apps on your phone and computer with IMAP or Exchange-style sync.
+- Shared calendars, documents and admin controls.
+- Guaranteed support.
+
+For other free tools for a new business, see our guide to [free AI tools for small businesses](/blog/free-ai-tools-for-small-businesses/), and for hosting, [free website hosting for beginners](/blog/best-free-website-hosting-for-beginners/).
+
+## FAQ
+
+### Can I use Gmail with my own domain for free?
+
+You can forward your domain's mail to Gmail for free with a forwarding service. Sending from your domain through Gmail needs an outgoing mail server, which usually means a paid service or your host's mail server.
+
+### Will a free business email look unprofessional?
+
+No. Recipients see your domain address. They do not see which provider you use.
+
+### Do I need DMARC for a small business?
+
+Yes. Major email providers increasingly expect SPF, DKIM and DMARC, and they help stop others sending fake mail in your name.
