@@ -1,0 +1,157 @@
+---
+title: "How to Ship WooCommerce Orders With Evri, Step by Step"
+description: Connect WooCommerce to Evri Bulk Send, set shipping preferences, prepare products so orders import cleanly, and pick the right Evri account for your volume.
+category: wordpress
+author: ailico-editorial
+kind: guide
+publishedAt: 2026-12-22T03:55:00Z
+cover: ../../assets/covers/woocommerce-evri-shipping.svg
+coverAlt: A navy parcel box with a lime label on a cream background, standing for shipping WooCommerce orders with Evri
+tags: [uk, evri, shipping, woocommerce, ecommerce]
+featured: false
+affiliateDisclosure: false
+editorNotes:
+  - "Sources checked 2026-12-22: Evri WooCommerce integration page, Evri Bulk Send page and Evri parcel size and weight guide (accounts, thresholds, cover, 15kg limit, size rule)."
+  - No per-parcel prices on purpose. Evri does not list them on the integration page, and they change. Readers are sent to Evri's own price checker.
+---
+import { Callout, ComparisonTable } from '../../components/blog/editorial.ts';
+
+Evri is one of the cheapest ways for a small UK shop to send parcels, and many customers already know it from their own online orders. The problem for WooCommerce sellers is rarely the price. It is the admin: copying each address into a booking form, printing labels one by one, then pasting tracking numbers back into WooCommerce.
+
+Evri has its own free tool for this, called **Bulk Send**, and it connects to WooCommerce directly. This guide walks through the setup, the settings worth saving, the product data that stops orders failing, and how to choose between Evri's account types as you grow.
+
+## What Evri Bulk Send does
+
+Bulk Send is Evri's dashboard for sending lots of parcels at once. According to Evri, once you link your shop it will:
+
+- **import your orders automatically**, so you do not type addresses,
+- let you **create labels in bulk** instead of one order at a time,
+- **mark orders as dispatched** and send **tracking updates** to your customers once parcels reach Evri, and
+- keep WooCommerce orders in **one dashboard** alongside other channels you sell on.
+
+Evri lists WooCommerce next to Amazon, eBay, Etsy, Shopify, TikTok Shop, Temu, OnBuy, Not On The High Street and others, plus CSV upload. So if you also sell on a marketplace, all your parcels can go through the same place.
+
+Evri describes Bulk Send as **free to use, with no contracts or set-up costs**. You pay for the deliveries you book.
+
+<Callout variant="note" title="Check prices on Evri's own site">
+Evri does not list per-parcel prices on its integration page, and carrier prices change. We have left them out on purpose. Use Evri's price checker for your parcel sizes before you set your WooCommerce shipping charges.
+</Callout>
+
+## Before you connect: get your products ready
+
+Bulk Send can only book the right service if each order carries the right data. A few minutes in WooCommerce now saves a lot of failed bookings later.
+
+1. **Add a weight to every product.** Open each product, go to the **Shipping** tab in the product data box and enter a weight. Include the packaging. Evri prices by weight band, so a missing weight means a guess.
+2. **Add dimensions to anything bulky.** Length, width and height help you see early which items will not fit Evri's size rules (more on these below).
+3. **Check your shipping zones.** In **WooCommerce → Settings → Shipping**, make sure you have a UK zone with at least one method, such as a flat rate. If you ship abroad, set up those zones too.
+4. **Use real customer phone numbers and emails.** Tracking messages go to the contact details on the order. In **WooCommerce → Settings → General**, keep the phone field on at checkout if you can.
+
+If you have not set up UK shipping and tax yet, our guide to [setting up VAT in WooCommerce for UK sellers](/blog/woocommerce-vat-setup-uk/) covers the tax side.
+
+## Connect WooCommerce to Evri, step by step
+
+Evri gives three main steps on its WooCommerce page. Here they are with the details that matter.
+
+1. **Create or log in to your Evri account.** Use the account you will book parcels with. You can upgrade it later, so start with the standard one if you are not sure.
+2. **Open the Bulk Send dashboard and choose WooCommerce.** Follow the on-screen instructions to link your store. Have your store address ready, and stay logged in to WordPress as an administrator in the same browser.
+3. **Approve access if WooCommerce asks.** If your store shows a screen asking you to let Evri access it, read what it asks for, then approve it.
+4. **Set your shipping preferences.** Evri says you must save your **UK parcel preferences before your international defaults**, so do the UK ones first.
+5. **Wait for the first import.** Your open orders should appear in the dashboard, split into those ready to pack and dispatch and those that need attention.
+
+<Callout variant="tip" title="Test with one real order first">
+Before you move every order over, book and send one parcel through Bulk Send. Check that the label prints correctly, the parcel scans at the ParcelShop, and the customer gets the tracking email. Then switch the rest.
+</Callout>
+
+## Shipping preferences worth saving
+
+Saved preferences are what make Bulk Send fast. Instead of picking options on each order, the dashboard fills them in for you. Evri lets you save:
+
+<ComparisonTable
+	caption="Evri Bulk Send shipping preferences (Evri WooCommerce page)"
+	columns={['Preference', 'What it means', 'Our suggestion']}
+	rows={[
+		{ label: 'Parcel contents', values: ['A short description of what you usually send.', 'Use plain words like "clothing" or "phone accessories". It helps with claims and international customs.'] },
+		{ label: 'Delivery service', values: ['Standard, next day or international.', 'Make standard your default and pick next day only for orders that paid for it.'] },
+		{ label: 'Parcel cover', values: ['Every parcel includes up to £20 cover, which you can raise up to £999.', 'Raise it only for high-value orders. Do not pay for extra cover on cheap items.'] },
+		{ label: 'Digital signature', values: ['A signature on delivery for eligible UK parcels.', 'Worth it for valuable items or customers who report missing parcels.'] },
+		{ label: 'Drop-off or collection', values: ['How the parcel gets to Evri.', 'Drop-off if a ParcelShop is close; collection if you send many parcels a day.'] },
+	]}
+/>
+
+## Getting parcels to Evri
+
+Once labels are booked, you have three ways to hand parcels over:
+
+- **ParcelShops.** Evri says it has more than 9,000 across the UK. You can print labels at home, or use the free **Print-In-ParcelShop** service if you do not own a printer.
+- **Lockers.** Drop parcels at a time that suits you, as long as they fit the locker.
+- **Courier collection.** Book a collection from your home, office or workplace.
+
+For a shop sending a handful of parcels a day, a nearby ParcelShop on your normal route is usually the easiest. Collection makes more sense once carrying parcels out takes real time.
+
+## Size and weight rules to know
+
+Evri publishes clear limits, and parcels that break them can be delayed or returned. Set your product data and packaging with these in mind:
+
+- **Maximum weight is 15kg** per parcel.
+- **Maximum length is 120cm** for ParcelShop and courier services.
+- **Size rule:** add the two shortest sides, double the result, then add the length. The total must be **under 245cm**.
+- **Lockers** take parcels up to 60cm x 37cm x 42cm.
+
+Evri's weight bands are under 1kg, 1 to 2kg, 2 to 5kg, 5 to 10kg and 10 to 15kg, plus a "postable" band for letterbox-friendly items. Small differences in weight can push a parcel into the next band, so weigh a packed order rather than guessing.
+
+<Callout variant="warning" title="Heavy or bulky products">
+If you sell items over 15kg, or long items like rugs or curtain poles, Evri's standard service is not the right fit for those products. Set up a separate shipping class in WooCommerce for them and use a carrier that takes larger parcels.
+</Callout>
+
+## Which Evri account fits your shop
+
+Evri offers three account levels. The right one depends on how many parcels you send.
+
+<ComparisonTable
+	caption="Evri account types (Evri WooCommerce and Bulk Send pages, December 2026)"
+	columns={['Account', 'Who it is for', 'What you get']}
+	rows={[
+		{ label: 'Standard', values: ['Any sender, no volume minimum.', 'Core services, savings on bulk spends over £30, Tesco Clubcard points and promotions.'] },
+		{ label: 'Frequent Seller', values: ['40 or more parcels each calendar month.', 'Up to 50% off UK deliveries and up to 20% off international. You keep the discount only while you send 40+ a month.'] },
+		{ label: 'Business', values: ['Regularly more than 75 parcels a week.', 'Tailored pricing, regular collections and dedicated support. You enquire through a form.'] },
+	]}
+/>
+
+A sensible path for a growing shop is to start on the standard account, move to Frequent Seller once you pass 40 parcels a month, and ask about a Business account when you are well above 75 a week.
+
+If you are VAT registered, Evri notes that you may be able to reclaim VAT on eligible UK delivery services. Check this with your accountant before you set your prices.
+
+## Evri or Royal Mail?
+
+Many UK shops use both. Here is how the two free tools compare on the points that matter for WooCommerce, using each carrier's own pages.
+
+<ComparisonTable
+	caption="Evri Bulk Send vs Royal Mail Click & Drop for WooCommerce"
+	columns={['Point', 'Evri Bulk Send', 'Royal Mail Click & Drop']}
+	rows={[
+		{ label: 'Cost of the tool', values: ['Free, no contract.', 'Free, no monthly costs.'] },
+		{ label: 'WooCommerce link', values: ['Direct, from the Bulk Send dashboard.', 'Direct, from Click & Drop settings.'] },
+		{ label: 'Drop-off network', values: ['9,000+ ParcelShops plus lockers.', '130,000+ drop-off points.'] },
+		{ label: 'Volume discount', values: ['Frequent Seller at 40+ parcels a month.', 'Online Business Account over 20 parcels a week.'] },
+	]}
+/>
+
+A common setup is Evri as the default for standard parcels, with Royal Mail for letterbox items or customers who choose a premium option. You can offer both as separate shipping methods in WooCommerce. Our [Royal Mail Click & Drop guide](/blog/royal-mail-woocommerce-click-and-drop/) shows the other half of that setup.
+
+## Other ways to ship with Evri from WooCommerce
+
+Bulk Send is not the only route. Multi-carrier shipping tools such as Sendcloud, ShipStation, Packlink PRO, Zenstores and Shiptheory also offer Evri alongside other couriers. They can be worth it if you want one dashboard for several carriers, automatic rules, or branded tracking pages. Most charge a monthly fee and some need an Evri business credit account, so compare their current plans on their own sites before you switch.
+
+## Common problems and fixes
+
+- **An order is not in the dashboard.** Check that it is paid and has a shipping address and shipping method. Give the import some time, then refresh.
+- **The connection fails.** Make sure your store runs on HTTPS, you are logged in as an administrator, and no security plugin is blocking the WooCommerce approval screen.
+- **The wrong price band is chosen.** A product is missing a weight, or the saved default weight is too low. Fix the product data and rebook.
+- **Customers say they got no tracking.** Check the email and phone on the order, and that your checkout collects them.
+- **A label is rejected at the ParcelShop.** The parcel is probably over a size or weight limit. Measure it again against the rules above.
+
+## Wrapping up
+
+For most small UK WooCommerce shops, Evri Bulk Send is a quick win: it is free, it imports orders for you and it sends tracking to customers without any copying and pasting. Spend ten minutes adding weights to your products and saving your preferences, send one test parcel, and you can stop typing addresses for good.
+
+Once shipping runs smoothly, the next job is getting more orders to ship. Our [WooCommerce SEO checklist for 2027](/blog/woocommerce-seo-checklist-2027/) is a good place to start.
