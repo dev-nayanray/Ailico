@@ -1,0 +1,157 @@
+---
+title: "WooCommerce 11.6 Needs PHP 8.1: How to Check and Upgrade Safely"
+description: WooCommerce 11.6, planned for February 2027, needs PHP 8.1 or newer. Check your PHP version, pick the right one and upgrade without breaking checkout.
+category: wordpress
+author: ailico-editorial
+kind: guide
+publishedAt: 2026-12-23T03:55:00Z
+cover: ../../assets/covers/woocommerce-11-6-php-8-1-requirement.svg
+coverAlt: A navy server rack with lime status lights and an arrow pointing to a blue server rack on a cream background, standing for a PHP upgrade
+tags: [woocommerce, php, updates, hosting, maintenance]
+featured: false
+affiliateDisclosure: false
+editorNotes:
+  - "Sources checked 2026-12-23: WooCommerce developer blog announcement of the PHP 8.1 requirement for 11.6 (Sep 29, 2026), the earlier proposal post (Sep 8, 2026) and the php.net supported versions page."
+  - "11.6 is planned, not released. Check the WooCommerce developer blog for the final release date and refresh this post when 11.6 ships."
+---
+import { Callout, ComparisonTable } from '../../components/blog/editorial.ts';
+
+WooCommerce is raising its minimum PHP version. Starting with **WooCommerce 11.6, planned for February 2027, your server must run PHP 8.1 or newer**. If your store still runs PHP 7.4 or 8.0, WordPress will not install 11.6 for you, and from then on you will miss new features and most fixes.
+
+The good news is that this is usually a small job, and you have a few weeks. This guide shows how to check your PHP version, which version to move to, and how to upgrade without breaking checkout.
+
+## What is changing and when
+
+The WooCommerce team announced the change on its developer blog on **29 September 2026**. Here is the timeline it gives:
+
+<ComparisonTable
+	caption="WooCommerce PHP timeline (WooCommerce developer blog, September 2026)"
+	columns={['Release', 'What happens']}
+	rows={[
+		{ label: 'WooCommerce 11.3', values: ['A notice appears in the WordPress admin for stores on PHP 7.4 or 8.0. It shows your PHP version and suggests contacting your host. 11.3 still works on those versions.'] },
+		{ label: 'WooCommerce 11.5', values: ['The last planned release that supports PHP 7.4 and 8.0.'] },
+		{ label: 'WooCommerce 11.6', values: ['Planned for February 2027. Needs PHP 8.1 or newer.'] },
+	]}
+/>
+
+The change was first proposed for 11.5 in early September and moved to 11.6 after feedback from the community, which gave store owners one more release to prepare.
+
+According to WooCommerce's opt-in usage data, about **7% of tracked stores run PHP 7.4 and about 2% run PHP 8.0**. So most stores are already fine. But if you are in that 9%, you need to act before February.
+
+## What happens if you do nothing
+
+Nothing breaks on the day 11.6 comes out. WooCommerce says the change **will not deactivate an existing installation**. Instead, WordPress normally blocks a plugin update when the server does not meet its PHP requirement, so your store simply stays on 11.5.
+
+That sounds harmless, but it is not a safe place to stay:
+
+- **Fewer security fixes.** Under WooCommerce's security patch policy, only critical vulnerabilities (rated CVSS 9 or higher) are backported to older releases.
+- **No new features or bug fixes** from 11.6 onwards.
+- **Extensions move on.** Payment gateways and shipping plugins often follow WooCommerce's minimum, so their updates may stop installing too.
+- **PHP itself is unsupported.** PHP 7.4 reached end of life in November 2022 and PHP 8.0 in November 2023. They get no security fixes from the PHP project at all.
+
+WooCommerce describes staying on 11.5 as a temporary option for stores that need more time, not a long-term plan.
+
+## Step 1: Check your PHP version
+
+You can see your PHP version in two places in the WordPress admin:
+
+1. Go to **WooCommerce → Status**. In the **Server environment** section, look for **PHP version**.
+2. Or go to **Tools → Site Health → Info** and open the **Server** section.
+
+If it says 8.1 or higher, your store already meets the new minimum. Read the next section anyway, because 8.1 is not the version you should aim for.
+
+<Callout variant="tip" title="Seeing the notice already?">
+If you are on WooCommerce 11.3 or later and run PHP 7.4 or 8.0, you may already see a dismissible notice about this in your admin. Dismissing it does not fix anything. It only hides the reminder.
+</Callout>
+
+## Step 2: Pick the right PHP version
+
+PHP 8.1 is the new **minimum**, not the recommendation. WooCommerce recommends **PHP 8.3 or newer**, and the PHP project's own support dates show why.
+
+<ComparisonTable
+	caption="PHP support dates (php.net supported versions page, checked 23 December 2026)"
+	columns={['PHP version', 'Security fixes until', 'Our view']}
+	rows={[
+		{ label: '8.1', values: ['No longer listed as supported', 'Meets the WooCommerce minimum, but skip it.'] },
+		{ label: '8.2', values: ['31 December 2026', 'Security support ends this month. Skip it too.'] },
+		{ label: '8.3', values: ['31 December 2027', 'A safe, widely supported choice for most stores.'] },
+		{ label: '8.4', values: ['31 December 2028', 'Good if your host, theme and plugins support it.'] },
+		{ label: '8.5', values: ['31 December 2029', 'Newer. Test carefully before you switch.'] },
+	]}
+/>
+
+For most small stores, **PHP 8.3** is the sweet spot: it is the version WooCommerce recommends at minimum, it has security support for another year, and most well-maintained plugins have supported it for a long time. If your host and plugins are happy with 8.4, that buys you another year.
+
+Jumping straight from 7.4 to 8.3 is fine. You do not need to step through every version in between, but you do need to test.
+
+## Step 3: Back up and test on staging first
+
+Most PHP upgrades go smoothly. The ones that do not usually fail because of an old plugin, an abandoned theme or custom code written years ago. Testing first means you find that out on a copy of your store, not on a Saturday morning with real customers.
+
+1. **Take a full backup** of files and database. Our guide to [backing up your store before an update](/blog/woocommerce-store-backup-before-update/) covers what to include.
+2. **Create a staging copy** of your store. Many hosts offer one-click staging. If yours does not, see our [WooCommerce staging site guide](/blog/woocommerce-staging-site/).
+3. **Switch the staging site to the new PHP version** in your hosting control panel.
+4. **Turn on error logging** on staging by adding these lines to `wp-config.php`, so problems are written to a log file instead of shown to visitors:
+
+```php
+define( 'WP_DEBUG', true );
+define( 'WP_DEBUG_LOG', true );
+define( 'WP_DEBUG_DISPLAY', false );
+```
+
+5. **Test the things that make you money.** WooCommerce's own checklist covers these areas:
+
+- add to cart and checkout, with each payment method you offer,
+- shipping rates and tax calculation,
+- new orders, order emails and refunds,
+- scheduled jobs, such as subscription renewals or stock syncs,
+- your theme's shop, product and cart pages,
+- every extension and any custom code.
+
+6. **Read the log** at `wp-content/debug.log`. Warnings that mention a plugin's folder name tell you which plugin needs an update or a replacement.
+
+<Callout variant="warning" title="Do not upgrade PHP on a live store you cannot restore">
+If something breaks after a PHP change on a live site, the quickest fix is usually to switch PHP back in your hosting panel. Make sure you know where that setting is, and have a backup, before you change anything.
+</Callout>
+
+## Step 4: Upgrade the live store
+
+Once staging looks clean:
+
+1. **Update all plugins and your theme** on the live site first, so you are running the versions you tested.
+2. **Pick a quiet time**, such as early morning on a weekday.
+3. **Change the PHP version** for the live site in your hosting panel. On cPanel hosts this is often called **MultiPHP Manager** or **Select PHP Version**. Other hosts put it under site settings.
+4. **Check the site straight away.** Load the home page, a product, the cart and checkout, and place a real test order if you can.
+5. **Check WooCommerce → Status** again to confirm the new PHP version is showing.
+
+Only after all of that, update WooCommerce itself when 11.6 is released.
+
+## What if your host cannot upgrade?
+
+Most hosts offer several PHP versions and let you switch in a few clicks. If yours is stuck on 7.4 or 8.0, that is a strong sign the hosting is out of date, and old PHP is not the only risk on a server like that. It may be time to move. Our comparison of [shared vs managed WooCommerce hosting](/blog/shared-vs-managed-woocommerce-hosting/) explains what to look for.
+
+## What if a plugin breaks?
+
+You have three options, in this order:
+
+- **Update it.** Many errors are already fixed in the latest version.
+- **Ask the developer.** Send them the error from your log. If you bought it from the WooCommerce Marketplace, the WooCommerce team says it has screened marketplace extensions and is following up with developers on possible PHP 8.1 issues.
+- **Replace it.** If a plugin has not been updated in a year or more, look for an actively maintained alternative. An abandoned plugin is a security risk whatever PHP version you run.
+
+If the broken code is custom code from a developer, send them the log too. PHP 8.1 compatibility fixes are usually small.
+
+## A quick checklist
+
+- Check PHP version in WooCommerce → Status
+- Choose PHP 8.3 or newer, not just 8.1
+- Back up files and database
+- Test the new PHP version on a staging copy
+- Fix or replace any plugin that throws errors
+- Switch the live site at a quiet time and test checkout
+- Update to WooCommerce 11.6 once it is released
+
+## Wrapping up
+
+The PHP 8.1 requirement is not a reason to panic, but it is a good reason to spend an hour on your store before February. Check your version today. If you are already on 8.3 or newer, you have nothing to do. If you are on 7.4 or 8.0, test on staging and move to PHP 8.3 or 8.4, and your store will be faster, safer and ready for the next few years of WooCommerce updates.
+
+For what changed in the current release, see our [WooCommerce 11.4 update guide](/blog/woocommerce-11-4-update-what-to-check/).
