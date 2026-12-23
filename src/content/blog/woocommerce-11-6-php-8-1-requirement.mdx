@@ -93,21 +93,19 @@ Most PHP upgrades go smoothly. The ones that do not usually fail because of an o
 3. **Switch the staging site to the new PHP version** in your hosting control panel.
 4. **Turn on error logging** on staging by adding these lines to `wp-config.php`, so problems are written to a log file instead of shown to visitors:
 
-```php
-define( 'WP_DEBUG', true );
-define( 'WP_DEBUG_LOG', true );
-define( 'WP_DEBUG_DISPLAY', false );
-```
+   ```php
+   define( 'WP_DEBUG', true );
+   define( 'WP_DEBUG_LOG', true );
+   define( 'WP_DEBUG_DISPLAY', false );
+   ```
 
 5. **Test the things that make you money.** WooCommerce's own checklist covers these areas:
-
-- add to cart and checkout, with each payment method you offer,
-- shipping rates and tax calculation,
-- new orders, order emails and refunds,
-- scheduled jobs, such as subscription renewals or stock syncs,
-- your theme's shop, product and cart pages,
-- every extension and any custom code.
-
+   - add to cart and checkout, with each payment method you offer,
+   - shipping rates and tax calculation,
+   - new orders, order emails and refunds,
+   - scheduled jobs, such as subscription renewals or stock syncs,
+   - your theme's shop, product and cart pages,
+   - every extension and any custom code.
 6. **Read the log** at `wp-content/debug.log`. Warnings that mention a plugin's folder name tell you which plugin needs an update or a replacement.
 
 <Callout variant="warning" title="Do not upgrade PHP on a live store you cannot restore">
