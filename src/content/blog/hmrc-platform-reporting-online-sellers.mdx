@@ -1,0 +1,106 @@
+---
+title: "HMRC Platform Reporting: What UK Online Sellers and WooCommerce Shops Need to Know"
+description: Etsy, eBay and other platforms now report seller income to HMRC. Who gets reported, what it means for tax, and why your own WooCommerce shop is treated differently.
+category: small-business
+author: ailico-editorial
+kind: guide
+publishedAt: 2026-12-23T06:55:00Z
+cover: ../../assets/covers/hmrc-platform-reporting-online-sellers.svg
+coverAlt: A blue card with cream text lines next to a lime magnifying glass on a cream background, standing for HMRC reviewing platform sales data
+tags: [uk, hmrc, tax, marketplaces, woocommerce, small-business]
+featured: false
+affiliateDisclosure: false
+editorNotes:
+  - "Sources checked 2026-12-23: GOV.UK selling on a digital platform (updated 22 Sep 2025), GOV.UK digital platform operator check (updated 21 Jul 2026), HMRC press release of 4 Dec 2024, LITRG guide (updated 10 Dec 2026)."
+  - Not tax advice. The post links readers to GOV.UK and suggests an accountant for their own case.
+---
+import { Callout, ComparisonTable } from '../../components/blog/editorial.ts';
+
+Since 1 January 2024, online platforms in the UK have had to collect details about the people who sell through them and report their income to HMRC once a year. The first reports, covering 2024, went to HMRC by 31 January 2025. The next one, covering 2026, is due by **31 January 2027**.
+
+If you sell on Etsy, eBay, Vinted, Amazon or a similar platform, this affects you. If you sell through your own WooCommerce shop, it works differently. This guide explains both, in plain English.
+
+<Callout variant="note" title="This is not a new tax">
+HMRC has said clearly that these rules do not change who pays tax. They only give HMRC more information. People who occasionally sell unwanted possessions still owe no tax on those sales.
+</Callout>
+
+## What platforms report to HMRC
+
+Under the **reporting rules for digital platforms**, a UK platform operator collects these details from each seller and sends them to HMRC with the seller's income for the year:
+
+- **Individuals:** full name, home address, date of birth and tax identification number, which is your National Insurance number if you live in the UK.
+- **Companies and other entities:** legal business name, main business address and tax identification number, which is the company registration number for a UK company.
+- **All sellers:** the country that issued the tax identification number.
+
+Platforms may also ask for a phone number, email address or proof of identity. Answer their requests promptly and check that the details match your tax records.
+
+## Who is not reported
+
+For sales of goods, GOV.UK says your details will not be reported if you make **fewer than 30 sales in a calendar year** and receive **less than €2,000 (about £1,700)** for them. The Low Incomes Tax Reform Group explains that you need to be under **both** limits to stay out of the report, and that the limits apply **per platform**.
+
+<ComparisonTable
+	caption="Is a goods seller reported? (GOV.UK and LITRG, per platform, per calendar year)"
+	columns={['Your sales on one platform', 'Reported to HMRC?']}
+	rows={[
+		{ label: '12 sales, £400', values: ['No. Under both limits.'] },
+		{ label: '45 sales, £900', values: ['Yes. 30 or more sales.'] },
+		{ label: '10 sales, £2,500', values: ['Yes. Over €2,000.'] },
+		{ label: '29 sales, £1,600 on Etsy plus 29 sales, £1,600 on eBay', values: ['No on each platform, because the limits apply per platform.'] },
+	]}
+/>
+
+The limits do not apply to services. If you sell a service through a platform, such as freelance work or rentals, your income can be reported whatever the amount.
+
+## Being reported does not mean you owe tax
+
+A report to HMRC does not automatically mean you must file a tax return. HMRC's own guidance draws the line between selling your own unwanted things and **trading**:
+
+- Selling things you no longer need is not trading, and there is no tax on it.
+- Buying goods to resell, or making goods to sell for profit, is trading.
+- If your trading or online service income is **more than £1,000 before expenses** in a tax year, you may need to register for Self Assessment and pay tax. The £1,000 figure is the trading allowance.
+
+GOV.UK has a free online checker under "online platform income" that walks you through whether you need to tell HMRC. If you are not sure, use it or ask an accountant.
+
+<Callout variant="warning" title="HMRC can match the data">
+Platform reports give HMRC a yearly figure for each seller. If you are trading above £1,000 and have not registered for Self Assessment, it is better to sort it out yourself than wait for a letter.
+</Callout>
+
+## What it means for your own WooCommerce shop
+
+Here is the part most guides skip. The rules are about **platforms that connect other sellers with buyers**. GOV.UK lists who does not need to register as a platform operator, and it includes:
+
+- anyone **selling their own goods or services directly through their own website or app**, and
+- software that only processes payments, or only helps design and maintain websites.
+
+So a normal WooCommerce shop that sells your own products is not a platform under these rules. WooCommerce, your payment provider and your host do not report your shop's sales to HMRC under this scheme.
+
+That does not change your tax position. Shop income is still trading income, and you report it through Self Assessment or your company accounts as usual. If you are a sole trader with income over £30,000, our guide to [Making Tax Digital for Income Tax](/blog/making-tax-digital-income-tax-online-sellers/) explains the quarterly updates that start from April 2027.
+
+## If you run a multi-vendor marketplace on WooCommerce
+
+Some shops use plugins that let other sellers list and sell through their site, taking a commission. That is a different case. GOV.UK says a website is a digital platform if it **connects sellers to customers** and the operator **holds, or can easily work out, the amount paid to sellers**.
+
+If that describes your site, you may need to register with HMRC as a **digital platform operator**, collect details from your sellers and report their income each year. GOV.UK notes that **sole traders running a platform do not need to register**, so this mainly affects companies and partnerships. Check the GOV.UK guidance or ask an accountant before you launch a marketplace.
+
+## Selling on both a marketplace and your own shop
+
+Many UK sellers do both. A simple way to stay organised:
+
+1. **Keep one set of records** for all your sales, whatever the channel.
+2. **Download each platform's annual report** when it arrives in January, and check it against your own figures.
+3. **Use the same name and address** on every platform, so the reports match your tax records.
+4. **Plan for October 2027**, when marketplaces are set to take over VAT on UK sellers' sales. Our guide to [marketplace VAT and your own store](/blog/marketplace-vat-october-2027-own-store/) explains what changes.
+
+## Quick answers
+
+**Will HMRC see my Etsy sales?** If you made 30 or more sales or more than €2,000 on Etsy in a calendar year, yes, Etsy reports them.
+
+**Does WooCommerce report my sales to HMRC?** Not under these platform rules, when you sell your own products on your own site. Your sales are still taxable and you report them yourself.
+
+**I only sell old clothes on Vinted. Do I owe tax?** HMRC says there is no tax on occasionally selling unwanted personal items, even if the platform reports you.
+
+## Wrapping up
+
+The platform reporting rules give HMRC a clear view of marketplace sales, but they do not create a new tax. If you sell on marketplaces, make sure your details are correct and your records match. If you sell through your own WooCommerce shop, nothing changes under these rules, but your tax duties are the same as ever.
+
+If you are VAT registered, our [WooCommerce VAT setup guide](/blog/woocommerce-vat-setup-uk/) covers the rates, prices and invoices for your own shop.
