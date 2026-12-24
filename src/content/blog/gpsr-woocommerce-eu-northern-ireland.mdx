@@ -1,0 +1,123 @@
+---
+title: "GPSR for WooCommerce: Product Safety Info for EU and Northern Ireland Customers"
+description: Selling from a UK WooCommerce shop to Northern Ireland or the EU? What the General Product Safety Regulation asks of your listings, labels and parcels, step by step.
+category: wordpress
+author: ailico-editorial
+kind: guide
+publishedAt: 2026-12-24T03:50:00Z
+cover: ../../assets/covers/gpsr-woocommerce-eu-northern-ireland.svg
+coverAlt: A blue card with a navy shield and a lime tick next to a navy magnifying glass on a cream background, standing for product safety checks
+tags: [uk, gpsr, product-safety, woocommerce, northern-ireland, ecommerce]
+featured: false
+affiliateDisclosure: false
+editorNotes:
+  - "Sources checked 2026-12-24: GOV.UK GPSR detailed guidance and factsheet for Northern Ireland (updated 4 Nov 2025), EUR-Lex summary of Regulation 2023/988, eBay seller centre GPSR page."
+  - Not legal advice. Article 19 listing items summarised from the EUR-Lex summary and eBay's page; check the regulation text before relying on wording.
+---
+import { Callout, ComparisonTable } from '../../components/blog/editorial.ts';
+
+If your WooCommerce shop is in Great Britain and you sell to customers in **Northern Ireland or the EU**, the EU's **General Product Safety Regulation (GPSR)** applies to those sales. It has applied since **13 December 2024**, and it changes what your product pages, labels and parcels need to show.
+
+Many small shops only found out when Etsy or eBay asked for new listing details. On your own WooCommerce store nobody asks, so it is easy to miss. This guide explains who is affected and how to set your shop up, in plain steps.
+
+<Callout variant="note" title="Selling only in Great Britain?">
+GOV.UK says the EU GPSR does not apply to products placed on the Great Britain market. GB sales stay under the UK's own product safety rules. If you never ship to Northern Ireland or the EU, this guide is background reading only.
+</Callout>
+
+## Who the GPSR affects
+
+The GPSR covers **consumer products** sold in the course of a business. According to GOV.UK, it applies in EU countries and in Northern Ireland from 13 December 2024. Sales to consumers online are included.
+
+For a typical GB-based WooCommerce shop, ask yourself two questions:
+
+1. **Do my shipping zones include Northern Ireland or any EU country?** Check **WooCommerce → Settings → Shipping**. If a zone covers "United Kingdom (UK)" as a whole, it includes Northern Ireland postcodes.
+2. **Do I sell consumer products,** not just services or business-only goods? GOV.UK notes that business-to-business sales are exempt unless the products are meant for, or likely to be used by, consumers.
+
+If the answer to both is yes, keep reading.
+
+## The responsible economic operator
+
+This is the biggest change. GOV.UK says a product can only be placed on the Northern Ireland market if there is a **responsible economic operator established in Northern Ireland or the EU**. The EU rule is the same for EU sales.
+
+"Established" means a real presence, such as a registered office or permanent place of business. GOV.UK says it **cannot simply be a PO box address**, so a GB-only address does not count.
+
+The responsible economic operator can be, in this order:
+
+<ComparisonTable
+	caption="Who can be the responsible economic operator (GOV.UK GPSR guidance for Northern Ireland)"
+	columns={['Who', 'When it applies']}
+	rows={[
+		{ label: 'Manufacturer', values: ['When the manufacturer is established in the EU or Northern Ireland.'] },
+		{ label: 'Authorised representative', values: ['When the manufacturer appoints one in the EU or Northern Ireland.'] },
+		{ label: 'Importer', values: ['When the manufacturer is not established there and has no representative. A retailer bringing goods into Northern Ireland can be the importer.'] },
+		{ label: 'Fulfilment service provider', values: ['When none of the above is established in the EU or Northern Ireland.'] },
+	]}
+/>
+
+In practice, small GB shops usually do one of three things:
+
+- **Buy from brands that already have an EU or Northern Ireland representative**, and show those details.
+- **Appoint an authorised representative service** in the EU or Northern Ireland for their own-brand products. Several companies offer this for a fee, so compare what is included.
+- **Stop shipping those products to Northern Ireland and the EU** until they have an operator in place.
+
+GOV.UK also notes that a business with a presence in both GB and Northern Ireland may count as established in Northern Ireland, depending on its circumstances.
+
+## What your product pages need to show
+
+For distance sales, the EU's own summary of the regulation says online offers must show the same safety details a shopper would see in a physical shop. eBay's guide for sellers lists the details it asks for under the GPSR:
+
+- **Manufacturer:** name and contact details, including a postal and an electronic address (email or website).
+- **Responsible person:** if the manufacturer is not in the EU or Northern Ireland, the name and contact details of the EU-based responsible person.
+- **Product identification:** a picture, the type or model number and any other identifier.
+- **Warnings and safety information:** anything that appears on the product or its packaging, in the language of the country where it is sold.
+
+### How to add this in WooCommerce
+
+WooCommerce has no GPSR fields built in, but you can show the details without a special plugin:
+
+1. **Use product attributes.** Go to **Products → Attributes** and create attributes such as *Manufacturer* and *EU responsible person*. Add them to each product and tick **Visible on the product page**. They then show in the **Additional information** tab.
+2. **Fill in identifiers.** Use the **SKU** field and the **GTIN, UPC, EAN or ISBN** field in the **Inventory** tab. Our guide to [GTIN, MPN and brand in product schema](/blog/woocommerce-product-schema-gtin-mpn-brand/) shows how these also help in Google.
+3. **Add warnings to the description.** Put safety warnings in a clear section of the product description, for example under a "Safety information" heading. Keep the exact wording from the product's label.
+4. **Check the main product image** shows the product itself clearly, so a shopper can match it to what arrives.
+
+<Callout variant="tip" title="Do it once per brand">
+Most shops sell many products from the same few brands. Set up one attribute term per manufacturer, with its full contact details, and reuse it across every product from that brand.
+</Callout>
+
+## Labels, packaging and parcels
+
+GOV.UK says the manufacturer must make the product identifiable, for example with a **type, batch or serial number**, and show its **name, trade name or trademark, and postal and electronic address**.
+
+The **responsible economic operator's** name and contact details must be shown **on the product, its packaging, the parcel or an accompanying document**. GOV.UK says an accompanying document can include **a store receipt or other despatch or shipping documentation**.
+
+That gives WooCommerce shops a practical option:
+
+- **Add the responsible operator's details to your packing slip or invoice.** Most PDF invoice and packing slip plugins let you add a footer or a custom text block.
+- **Include it only for Northern Ireland and EU orders** if your plugin can show text by country, or include it on every slip for simplicity.
+
+## If something goes wrong
+
+The GPSR also sets duties when a product turns out to be dangerous. GOV.UK says businesses must report dangerous products and safety incidents to the authorities through the **Safety Business Gateway**, and act immediately. The EU summary adds that in a recall, consumers must be offered at least two of these: **repair, replacement or an adequate refund**.
+
+Keep your supplier details, batch numbers and sales records organised, so you can find out quickly which customers bought an affected product. Our [return and refund policy guide](/blog/woocommerce-return-refund-policy/) covers the refund side in WooCommerce.
+
+## A GPSR checklist for UK WooCommerce shops
+
+1. Check whether your shipping zones include Northern Ireland or the EU.
+2. List the products you sell there, grouped by brand.
+3. For each brand, find the manufacturer's details and its EU or Northern Ireland responsible operator.
+4. For your own-brand products, appoint an authorised representative or stop shipping them there for now.
+5. Add manufacturer and responsible person attributes to each product page.
+6. Fill in the SKU and GTIN, and add safety warnings to the description.
+7. Add the responsible operator's details to your packing slips for those orders.
+8. Note how you would report a dangerous product through the Safety Business Gateway.
+
+<Callout variant="warning" title="Check your own case">
+This is a summary for small shops, not legal advice. Read the GOV.UK GPSR guidance for Northern Ireland, and get advice if you make your own products or sell items with extra rules, such as toys, cosmetics or electrical goods.
+</Callout>
+
+## Wrapping up
+
+For most GB shops, the GPSR is a one-off tidy-up: find an EU or Northern Ireland operator for each brand, show the details on your product pages and slip them into your parcels. Once it is done, your Northern Ireland and EU customers get the same safety information they would see in a shop, and you can keep selling to them with confidence.
+
+For all our guides for UK shops in one place, see the [UK WooCommerce seller's guide](/blog/uk-woocommerce-sellers-guide/).
