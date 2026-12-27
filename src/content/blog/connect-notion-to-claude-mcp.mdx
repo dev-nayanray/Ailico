@@ -1,0 +1,142 @@
+---
+title: "How to Connect Notion to Claude With MCP: A Step-by-Step Guide"
+description: Connect your Notion workspace to Claude in a few minutes with Notion's official MCP connector. Steps for Claude web, desktop and Claude Code, plus safe first prompts.
+category: ai-tools
+author: ailico-editorial
+kind: guide
+publishedAt: 2026-12-27T03:45:00Z
+cover: ../../assets/covers/connect-notion-to-claude-mcp.svg
+coverAlt: A blue hub with a lime centre linked by navy lines to navy and lime cards on a cream background, standing for an AI assistant connected to a workspace app
+tags: [notion, claude, mcp, connectors, ai-tools, productivity]
+featured: false
+affiliateDisclosure: false
+editorNotes:
+  - "Sources checked 2026-12-27: Notion developers 'Get started with Notion MCP' and 'Supported tools' pages; Claude connector listing for Notion; Claude Help Center article on the connectors directory."
+  - Plan limits and tool lists change often. Re-check the Notion tools page before updating this post.
+---
+import { Callout, ComparisonTable } from '../../components/blog/editorial.ts';
+
+To connect Notion to Claude, open Claude's connectors directory, pick **Notion**, click **Connect** and sign in to your Notion account. That's it for Claude on the web and the desktop app. Claude can then search your pages, read databases and write new pages for you, using only what your own Notion account can already see.
+
+This guide walks through the setup on each Claude app, explains what the connection can and can't do, and gives safe first prompts for a small business or a freelancer.
+
+<Callout variant="note" title="What you need">
+A Claude account (the connectors directory is open to every plan, Free included, according to Claude's Help Center) and a Notion account that is a full member of the workspace you want to use. Notion says workspace guests can't connect.
+</Callout>
+
+## What the Notion connector is
+
+The connector uses the **Model Context Protocol (MCP)**, an open standard that lets AI assistants talk to other apps. If MCP is new to you, start with our plain-English guide, [what is MCP](/blog/what-is-mcp-model-context-protocol/).
+
+Notion runs its own hosted MCP server at `https://mcp.notion.com/mcp`. Claude's connector listing names Notion as the maker and shows an "Anthropic verified" badge. Notion's older open-source server is no longer actively maintained, so use the hosted connector unless you have a special reason not to.
+
+## How to connect Notion on Claude web or desktop
+
+Claude's Help Center gives two ways in. Both end in the same place.
+
+### From a chat
+
+1. Click the **+** button in the lower left of the message box, or type **/**.
+2. Hover over **Connectors** and choose **Manage connectors**.
+3. Click the **+** next to **Connectors** to open the directory.
+4. Find **Notion**, read its description, and click **Connect**.
+5. Sign in to Notion in the window that opens, choose the workspace, and allow access.
+
+### From settings
+
+1. Go to Claude's **Customize** area and open **Connectors**.
+2. Click the **+** next to **Connectors**.
+3. Pick **Notion** and follow steps 4 and 5 above.
+
+On the phone apps, adding connectors is still in beta, according to the Help Center. A connector you add on the web or desktop shows up in the mobile app the next time you sign in.
+
+### On a Team or Enterprise plan
+
+An owner first adds Notion for the whole organisation under **Organization settings**, **Connectors**, **Browse connectors**, then **Add to your team**. That doesn't connect anyone's Notion. Each member still signs in to their own account before they can use it.
+
+## How to connect Notion in Claude Code
+
+Developers who use Claude Code in a terminal can add the same server with one command, as Notion's guide shows:
+
+```bash
+claude mcp add --transport http notion https://mcp.notion.com/mcp
+```
+
+Then type `/mcp` inside Claude Code and finish the Notion sign-in in your browser.
+
+<Callout variant="tip" title="Business and Enterprise workspaces">
+Notion also offers MCP tokens on its Business and Enterprise plans. A workspace owner creates one in Notion's developer portal, and a tool sends it instead of a browser sign-in. This suits shared automations, but treat the token like a password.
+</Callout>
+
+## What Claude can do in your Notion
+
+Once connected, Claude can use Notion's tools in any chat where the connector is switched on. Notion's tools page lists dozens. The ones you will meet first are these:
+
+<ComparisonTable
+	caption="Common Notion MCP tools, from Notion's supported tools page (checked Dec 2026)"
+	columns={['Tool', 'What it does', 'Plan']}
+	rows={[
+		{ label: 'notion-search', values: ['Finds pages and databases', 'All plans; some filters on Business and Enterprise'] },
+		{ label: 'notion-fetch', values: ['Reads a page or database by link', 'All plans'] },
+		{ label: 'notion-create-pages', values: ['Creates new pages with content', 'All plans'] },
+		{ label: 'notion-update-page', values: ['Edits a page or its properties', 'All plans'] },
+		{ label: 'notion-query-data-sources', values: ['Reads rows from a database', 'All plans; unlimited SQL needs Business or Enterprise with Notion AI'] },
+		{ label: 'notion-create-comment', values: ['Adds a comment or reply', 'All plans'] },
+	]}
+/>
+
+Two points matter for trust:
+
+- **It sees what you see.** Notion's guide says the connection can read and update content that you can access in the selected workspace. It doesn't get around page permissions.
+- **Some tools reach other people.** Notion's tool list includes calendar tools that can create events, and Notion notes these may notify attendees. Comments are visible to everyone on the page.
+
+## Safe first prompts to try
+
+Start with prompts that only read. Once you trust the results, move on to drafting.
+
+**Read only:**
+
+- "Search my Notion for our refund policy and summarise it in five bullet points."
+- "Find my client onboarding checklist in Notion and tell me which steps mention invoices."
+- "Read my Content Plan database and list the posts due this week."
+
+**Drafting, after you check the read results:**
+
+- "Create a new Notion page called Meeting notes 27 Dec with these points: …"
+- "Add a row to my Content Plan database for a post about Notion and Claude, status Idea."
+
+<Callout variant="warning" title="Check before Claude changes things">
+Notion's delete tools move pages to Trash and ask for confirmation, but edits and new pages happen straight away. Read Claude's plan before you say yes, and keep important pages in a place where only you can edit them.
+</Callout>
+
+## Control what Claude can do
+
+You decide how much freedom Claude has:
+
+- **Per chat.** Click **+**, hover over **Connectors** and switch Notion off in chats that don't need it.
+- **Ask before acting.** Claude's Help Center says you can set Claude to ask before it runs a connector tool. Use this for anything that writes.
+- **For a team.** Owners can open the Notion connector's **Tools** tab under **Organization settings** and set each tool to **Always allow**, **Always ask** or **Blocked**. Members can't override this.
+
+For a fuller checklist, read our guide to [MCP security for small businesses](/blog/mcp-security-small-business/).
+
+## Ideas for small businesses and freelancers
+
+A few practical uses that save real time:
+
+1. **Client briefs.** Ask Claude to read a client's Notion page and draft your proposal outline from it.
+2. **Standard answers.** Keep your shipping, refund and support answers in Notion, and ask Claude to draft customer replies from them.
+3. **Weekly review.** Ask Claude to read your task database every Friday and list what's late or blocked.
+4. **Content planning.** Ask Claude to turn a rough list of blog ideas into database rows with titles, keywords and due dates.
+
+If Notion is only one of the apps you use, our list of the [best MCP servers for small businesses](/blog/best-mcp-servers-small-business/) covers others worth connecting.
+
+## Troubleshooting
+
+- **Notion isn't in the directory list.** On Team and Enterprise plans, an owner may need to add it first, or an admin may have blocked new connectors.
+- **Sign-in is refused.** Check that you are a member, not a guest, of the workspace.
+- **Claude can't find a page.** Check that your own Notion account can open it. If it's in a teamspace you haven't joined, Claude can't see it either.
+- **Your tool doesn't support the directory.** You can add Notion as a custom connector with its server address. Our guide to [adding a custom connector in Claude](/blog/claude-custom-connector-mcp-setup/) shows how.
+
+## Wrapping up
+
+Connecting Notion to Claude takes a few minutes and needs no code on the web or desktop apps. Start with reading and summarising, set Claude to ask before it writes, and add bigger jobs once you trust it with your workspace.
