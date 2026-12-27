@@ -1,0 +1,121 @@
+---
+title: "Google AI Mode Shopping: Add Conversational Attributes to WooCommerce Products"
+description: Google's new Merchant Center conversational attributes help AI Mode understand your products. What the six attributes are and how to add them to a WooCommerce feed.
+category: seo
+author: ailico-editorial
+kind: guide
+publishedAt: 2026-12-25T03:50:00Z
+cover: ../../assets/covers/google-ai-mode-conversational-attributes-woocommerce.svg
+coverAlt: A blue chat window with navy and lime message bubbles next to a navy robot face on a cream background, standing for AI shopping conversations
+tags: [google, ai-mode, merchant-center, woocommerce, product-feed, seo]
+featured: false
+affiliateDisclosure: false
+editorNotes:
+  - "Sources checked 2026-12-25: Merchant Center Help 'How to use conversational attributes' and 'Product detail' pages; Google Keyword blog posts of 20 May 2026 (Google Marketing Live) and 16 Sep 2026 (holiday shopping)."
+  - Google gives no character limits for conversational attributes on its help page. Check it again before adding limits to this post.
+---
+import { Callout, ComparisonTable } from '../../components/blog/editorial.ts';
+
+More shoppers now ask Google full questions, such as "waterproof hiking boots for wide feet under £100", and get an AI answer with products in it. Google calls this **AI Mode** in Search. To pick products for those answers, Google needs more than a title and a price. It needs the kind of details a good shop assistant would know.
+
+In May 2026, Google announced **conversational attributes** in Merchant Center for retailers globally. They are optional fields that help Google's AI understand your products. This guide explains the six attributes and how a WooCommerce shop can add them, even if its feed comes from the Google for WooCommerce plugin.
+
+## What conversational attributes are
+
+Google's Merchant Center help describes conversational attributes as **optional product data** that helps AI systems and conversational agents understand product details. They sit alongside the normal product data, and Google says they can help shoppers find your products on AI-driven surfaces, including **AI Mode in Search**, while still supporting traditional search.
+
+Adding them does **not** change the approval status of products you already have in Merchant Center, according to Google.
+
+## The six attributes
+
+<ComparisonTable
+	caption="Merchant Center conversational attributes (Google Merchant Center Help)"
+	columns={['Attribute', 'What it holds', 'Example from Google']}
+	rows={[
+		{ label: 'question_and_answer', values: ['Common questions about the product and their answers.', '"Does it support Bluetooth?":"It has full Bluetooth 6.0 support."'] },
+		{ label: 'document_link', values: ['Links to related PDFs, such as manuals. Separate several with commas.', 'A link to the product manual PDF'] },
+		{ label: 'related_product', values: ['A related item, such as an accessory, with its type and identifier.', 'accessory:gtin:811571013579'] },
+		{ label: 'item_group_title', values: ['One title for a product that comes in several variants.', "Organic Cotton Men's T-Shirt"] },
+		{ label: 'variant_option', values: ['The variant options, as name and value pairs.', 'Shoe width:narrow,size:8'] },
+		{ label: 'popularity_rank', values: ['How popular the product is, as a percentage of your inventory. Higher is better.', '95.5'] },
+	]}
+/>
+
+Google adds one important rule: **don't repeat details** that already appear in your description, product highlights or product details. Each attribute should add something new.
+
+## Which ones matter most for a small shop
+
+You don't need all six on day one. For most WooCommerce shops, this order gives the most value for the least work:
+
+1. **question_and_answer.** This is where you can win. Take the questions customers already ask you by email, chat or in reviews, and answer them in one or two plain sentences. "Is this mug dishwasher safe?" "Does the jacket fit true to size?" These are exactly the questions people type into AI Mode.
+2. **item_group_title and variant_option.** If you sell variable products, such as T-shirts in sizes and colours, these help Google understand that the variants belong together.
+3. **related_product.** Useful if you sell accessories or refills that go with a main product.
+4. **document_link.** Worth adding if you already have PDF manuals, size charts or safety sheets online.
+5. **popularity_rank.** You can work this out from your sales report, but keep it updated, or it will mislead.
+
+<Callout variant="tip" title="Mine your inbox for questions">
+Open your last 50 customer emails or chat messages and write down every product question. Most shops find the same five or six questions again and again. Those make the best question_and_answer entries.
+</Callout>
+
+## Adding them to a WooCommerce feed
+
+Most WooCommerce shops send products to Merchant Center with the **Google for WooCommerce** plugin or another feed plugin. If your plugin has fields for these attributes, use them. If it doesn't, Google recommends a simple workaround: a **supplemental data source**.
+
+A supplemental data source adds extra attributes to products that are already in Merchant Center, without touching your main feed. Google lists it as the recommended way to add conversational attributes. Here is how it works with a Google Sheet:
+
+1. **Find each product's ID in Merchant Center.** Open your products list and copy the exact ID Merchant Center shows for each product. The ID in the sheet must match it, or Google can't link the data.
+2. **Create a Google Sheet** with an `id` column, then one column per attribute you want to add, such as `question_and_answer`.
+3. **Fill in the rows.** Write one question and answer pair per product to start with, in the format Google shows: the question in quotes, a colon, then the answer in quotes.
+4. **Add the sheet as a supplemental source.** In Merchant Center, go to your data sources and add a supplemental source that uses the Google Sheet.
+5. **Check the result.** After Google processes the sheet, open a product in Merchant Center and confirm the new attribute shows.
+
+Google's help page also offers an example template file you can copy, and the attributes can be sent through the **Merchant API** if you have a developer.
+
+<ComparisonTable
+	caption="Example supplemental sheet for two products (illustrative)"
+	columns={['Row', 'id', 'question_and_answer', 'item_group_title']}
+	rows={[
+		{ label: '1', values: ['the product ID from Merchant Center', '"Is it dishwasher safe?":"Yes, on the top rack."', 'Stoneware Coffee Mug'] },
+		{ label: '2', values: ['the product ID from Merchant Center', '"Does it run small?":"It fits true to size."', "Organic Cotton Men's T-Shirt"] },
+	]}
+/>
+
+## Don't forget product details
+
+Conversational attributes work best on top of good basic data. Google's separate **product detail** attribute lets you add technical specifications as section, name and value, for example `Battery:Capacity:12.5 hours`. Google allows up to **100 product details per product, each 1 to 150 characters**, and says not to include prices, shipping, dates, your company name or lists of keywords.
+
+If your feed is missing basics such as GTIN, brand or a clear description, fix those first. Our guides to [syncing WooCommerce with Google Merchant Center](/blog/woocommerce-google-merchant-center/) and [adding GTIN, MPN and brand](/blog/woocommerce-product-schema-gtin-mpn-brand/) cover the essentials.
+
+## Good and bad answers
+
+The quality of your answers matters more than the number. Some quick rules, based on Google's guidance and common sense:
+
+- **Answer the question asked, honestly.** If a coat is "water resistant", don't call it "waterproof".
+- **Keep it short.** One or two sentences per answer.
+- **No sales talk.** "Buy now, best price!" is not an answer. Leave prices and delivery times to their own attributes.
+- **Don't copy your description.** Google says not to duplicate it. Add the details the description leaves out.
+- **Keep answers up to date.** If you change a supplier or material, update the answer too.
+
+<Callout variant="warning" title="No guarantees">
+Google says these attributes can help products appear on AI surfaces, not that they will. Treat them as one more way to describe your products well, alongside good titles, images and reviews.
+</Callout>
+
+## What else Google announced for AI shopping
+
+Conversational attributes are part of a wider push. On its Keyword blog, Google has also announced **AI performance insights** in Merchant Center, which compare a brand's share of voice on AI Mode and AI Overviews with similar brands. Google listed it for Australia, Canada, India, New Zealand and the US, not the UK. Checkout features built on Google's **Universal Commerce Protocol** started in the US, with the UK listed as "later".
+
+So for UK shops, conversational attributes are the part you can use today.
+
+## A one-hour starter plan
+
+1. Pick your 10 best-selling products.
+2. Write two honest question and answer pairs for each, from real customer questions.
+3. Build a Google Sheet with the product IDs and those answers.
+4. Add it to Merchant Center as a supplemental data source.
+5. Check a few products a day later, then add more products each week.
+
+## Wrapping up
+
+AI Mode changes how shoppers find products: they ask questions, and Google answers with products it understands. Conversational attributes let a small WooCommerce shop give Google those answers directly. Start with real customer questions on your best sellers, and build from there.
+
+For more on getting found, see our [WooCommerce SEO checklist for 2027](/blog/woocommerce-seo-checklist-2027/).
