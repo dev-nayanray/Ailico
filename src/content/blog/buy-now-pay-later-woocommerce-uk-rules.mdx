@@ -1,0 +1,123 @@
+---
+title: "Buy Now Pay Later on WooCommerce After the UK's 2026 Rules: What Shop Owners Need to Know"
+description: The FCA has regulated Buy Now Pay Later since 15 July 2026. What changed for shoppers and lenders, what it means for your WooCommerce checkout, and what to check.
+category: small-business
+author: ailico-editorial
+kind: guide
+publishedAt: 2026-12-26T03:50:00Z
+cover: ../../assets/covers/buy-now-pay-later-woocommerce-uk-rules.svg
+coverAlt: A blue calendar with one day highlighted in lime next to a lime price tag with a navy percent sign on a cream background, standing for paying in instalments
+tags: [uk, buy-now-pay-later, payments, woocommerce, checkout, fca]
+featured: false
+affiliateDisclosure: false
+editorNotes:
+  - "Sources checked 2026-12-26: FCA 'Regulating Buy Now Pay Later' page (update 2 Jul 2026), FCA press release 11 Feb 2026, BRC article 24 Jun 2026, Lewis Silkin article 2 Mar 2026."
+  - Not legal or financial advice. No provider is named as authorised; readers are sent to the FCA register.
+---
+import { Callout, ComparisonTable } from '../../components/blog/editorial.ts';
+
+Buy Now Pay Later (BNPL) lets a shopper split a payment into instalments, often with no interest. Many UK WooCommerce shops offer it at checkout through a payment plugin, because it can help shoppers commit to bigger baskets.
+
+Since **15 July 2026**, the Financial Conduct Authority (FCA) has regulated the most common type of BNPL in the UK. If you offer it, or are thinking of adding it, this guide explains what changed, who the rules apply to, and the few things a small shop should check.
+
+<Callout variant="note" title="Short version">
+The new rules mainly apply to BNPL lenders, not to shops. Most retailers can keep offering BNPL without their own FCA authorisation. Your job is to use a lender that is properly authorised and to keep your checkout and marketing honest.
+</Callout>
+
+## What changed on 15 July 2026
+
+The FCA calls this kind of BNPL **Deferred Payment Credit**. On its website, the FCA says it started regulating it on 15 July 2026. Agreements made before that date stay exempt.
+
+According to the FCA's announcement of February 2026, BNPL shoppers now get these protections:
+
+- **Clear information up front,** including payment dates, amounts and what happens if they miss a payment.
+- **Affordability checks.** Lenders must run proportionate checks that the shopper can afford to repay.
+- **Help in financial difficulty,** including referral to free debt advice where appropriate.
+- **Complaints to the Financial Ombudsman Service** if something goes wrong.
+
+## Who the rules apply to
+
+The rules sit on the **lender**, the company that actually provides the credit. The FCA says a lender must be **authorised** for consumer credit, or hold a **temporary permission**, to enter into new BNPL agreements. Registration for the temporary permissions regime has now closed.
+
+For shops, the picture is simpler:
+
+<ComparisonTable
+	caption="Who needs what under the BNPL rules (FCA, BRC and Lewis Silkin guidance, 2026)"
+	columns={['Who', 'What the rules mean for them']}
+	rows={[
+		{ label: 'BNPL lender', values: ['Must be FCA authorised or hold a temporary permission, and follow FCA rules on information, affordability and difficulty.'] },
+		{ label: 'Shop offering a third-party BNPL option', values: ['Generally does not need its own FCA authorisation. The FCA says broking of these agreements is exempt.'] },
+		{ label: 'Shop offering its own instalment plan', values: ['The government kept an exemption for merchants offering their own credit, according to the FCA. Take advice before running your own scheme.'] },
+	]}
+/>
+
+The British Retail Consortium (BRC) put it plainly for retailers: merchants can keep introducing customers to BNPL under a merchant exemption and will not generally need FCA authorisation.
+
+## What to check as a WooCommerce shop
+
+Even though the rules sit on lenders, a few checks protect you and your customers.
+
+### 1. Is your BNPL provider authorised?
+
+The FCA advises checking that a lender is authorised or on the temporary permissions register before offering its BNPL option. Look the company up on the **FCA register** yourself, using the legal name in your provider agreement, not just the brand name.
+
+### 2. Has your provider updated its plugin and wording?
+
+Lenders had to change their customer journeys and documents for the new rules. Law firm Lewis Silkin suggests asking your lender for its "Regulation Day" documentation, which covers contract changes, required disclosures, customer wording and technical changes.
+
+In WooCommerce:
+
+1. Go to **Plugins** and update your payment plugin to the latest version.
+2. Read the plugin's changelog for notes about the UK BNPL changes.
+3. Place a test order with the BNPL option on staging, and check what the shopper sees at each step.
+
+### 3. Are your product pages and banners still accurate?
+
+Many shops show messages such as "Pay in 3 interest-free" on product pages or in banners. The BRC recommends reviewing every BNPL reference on your website, checkout pages and marketing.
+
+Some simple rules:
+
+- **Use your provider's own messaging tools** where they offer them, such as on-site widgets, instead of writing your own claims.
+- **Don't overstate it.** Avoid words like "free money" or "no checks". Affordability checks are now part of the process.
+- **Keep it accurate.** If you remove a BNPL option, remove its banners too.
+
+Lewis Silkin also notes that, even though merchants are outside the FCA regime, the combined BNPL information and your sales flow must still be **fair, clear and not misleading** under consumer law.
+
+### 4. Does your team know what changed?
+
+The BRC suggests training customer service staff on the new protections and complaints routes. For a small shop, that can be a short note: complaints about the loan itself go to the BNPL provider first, and shoppers can then go to the Financial Ombudsman Service. Complaints about the product, delivery or a refund still come to you.
+
+<Callout variant="tip" title="Refunds still start with you">
+When a customer returns an item bought with BNPL, process the refund in WooCommerce as usual. The payment plugin normally tells the provider, which then adjusts the customer's instalments. Test this once so you know how it looks on both sides.
+</Callout>
+
+## Should you offer BNPL at all?
+
+The rules don't decide this for you. Some points to weigh:
+
+- **Bigger baskets.** BNPL can help with higher-priced items, such as furniture, electronics or courses.
+- **Fees.** BNPL providers charge the shop for each order. Compare their current pricing with your card fees before you switch it on.
+- **Fewer approvals.** The BRC suggests watching approval rates, conversion and basket values after the change, since affordability checks may decline some shoppers.
+- **Fit with your audience.** For low-priced items, BNPL rarely adds much.
+
+If you are not sure, try it on a few higher-value products for a month and compare the numbers. Our guide to [reducing checkout abandonment](/blog/reduce-checkout-abandonment-woocommerce/) has more ideas for payment options that help shoppers finish.
+
+## A checklist for UK shops offering BNPL
+
+1. Check your BNPL lender on the FCA register.
+2. Update your payment plugin and read its changelog.
+3. Place a test BNPL order on staging.
+4. Review every BNPL message on product pages, banners and emails.
+5. Ask your provider for its updated customer wording.
+6. Tell your team where loan complaints go and where product complaints go.
+7. Watch approval rates and basket values for a month.
+
+<Callout variant="warning" title="Check your own case">
+This guide is a summary for small shops, not legal or financial advice. If you run your own instalment plan, sell high-value goods on credit or are unsure about your set-up, check the FCA's guidance or speak to an adviser.
+</Callout>
+
+## Wrapping up
+
+The 2026 BNPL rules give shoppers more protection and put most of the work on lenders. For a WooCommerce shop, the job is small but worth doing: use an authorised provider, keep your plugin and wording up to date, and make sure your checkout tells shoppers the truth about paying later.
+
+For more guides for UK shops, see the [UK WooCommerce seller's guide](/blog/uk-woocommerce-sellers-guide/).
