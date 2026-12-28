@@ -1,0 +1,166 @@
+---
+title: "WooCommerce Shipping Zones for UK Stores: Mainland, Highlands and Islands"
+description: Set up WooCommerce shipping zones for UK stores, with separate rates for mainland GB, the Highlands, the islands and Northern Ireland, and honest delivery claims.
+category: wordpress
+author: ailico-editorial
+kind: guide
+publishedAt: 2026-12-28T03:45:00Z
+cover: ../../assets/covers/woocommerce-shipping-zones-uk.svg
+coverAlt: Nested blue, lime and navy zones with small island dots beside a navy map pin with a lime centre on a cream background, standing for delivery zones across the UK
+tags: [uk, woocommerce, shipping, shipping-zones, delivery, checkout]
+featured: false
+affiliateDisclosure: false
+editorNotes:
+  - "Sources checked 2026-12-28: WooCommerce 'Setting up shipping zones' doc; CAP advice 'Compulsory costs and charges: delivery charges' (11 Dec 2025); CAP enforcement notice on parcel deliveries and surcharges (12 Apr 2018)."
+  - Postcode examples are illustrative. Readers are told to copy their own carrier's surcharge list.
+---
+import { Callout, ComparisonTable } from '../../components/blog/editorial.ts';
+
+To set up WooCommerce shipping zones for the UK, create separate zones for Northern Ireland, the Scottish islands, the Highlands and the rest of Great Britain, limit each one with postcodes, and put the smallest zones at the top of the list. WooCommerce gives each customer the first zone that matches, so the order decides which rate a shopper sees.
+
+This guide shows the zone layout that suits most small UK shops, how to write the postcode rules, and how to word your delivery promises so they stay within UK advertising rules.
+
+## Why one "United Kingdom" zone isn't enough
+
+Most couriers charge more to deliver to the Scottish Highlands, the islands and Northern Ireland. If your shop has one UK zone with one flat rate, you either lose money on those orders or charge every customer more to cover them.
+
+There is also a rules side. The Committee of Advertising Practice (CAP), which writes the UK advertising code, says shoppers can reasonably expect a "UK delivery" claim to cover where they live, including Northern Ireland and the Scottish islands. Separate zones let you charge fairly and say clearly where each price applies.
+
+## How WooCommerce picks a zone
+
+WooCommerce's documentation gives three rules that shape everything below:
+
+- **First match wins.** WooCommerce checks zones from the top of the list down and uses the first one the customer's address matches. Each customer matches only one zone.
+- **Smallest first.** Because of that, put narrow zones (a few postcodes) above broad ones (a whole country).
+- **Rest of the world catches the rest.** Any address that matches none of your zones falls into the built-in **Rest of the world** zone, which you can't move or delete.
+
+You'll find zones under **WooCommerce**, **Settings**, **Shipping**, **Shipping zones**. Check first that your shipping locations are set under **WooCommerce**, **Settings**, **General**.
+
+## A zone layout for UK shops
+
+Here is a simple layout that works for most small shops. Build the zones in this order, from top to bottom:
+
+<ComparisonTable
+	caption="Suggested WooCommerce zone order for a UK shop (top of the list first)"
+	columns={['Zone', 'Region and postcodes', 'Typical use']}
+	rows={[
+		{ label: '1. Northern Ireland', values: ['United Kingdom, limited to BT*', 'Its own rate, or no methods if you don\'t ship there'] },
+		{ label: '2. Scottish islands', values: ['United Kingdom, limited to your carrier\'s island postcodes', 'Highest surcharge rate'] },
+		{ label: '3. Highlands', values: ['United Kingdom, limited to your carrier\'s Highland postcodes', 'Surcharge rate'] },
+		{ label: '4. Mainland GB', values: ['United Kingdom, no postcode limit', 'Your standard rate and free delivery offer'] },
+		{ label: 'Rest of the world', values: ['Everything else', 'Leave empty if you only sell in the UK'] },
+	]}
+/>
+
+Zone 4 has no postcode limit, so it catches every UK address the zones above it didn't. That is why it must sit below them.
+
+<Callout variant="note" title="Jersey, Guernsey and the Isle of Man">
+WooCommerce lists Jersey, Guernsey and the Isle of Man as separate countries, not as parts of the United Kingdom. If you ship there, add them to a zone by name. If you don't, they fall into Rest of the world.
+</Callout>
+
+## Step by step: create the zones
+
+### 1. Northern Ireland
+
+1. Go to **WooCommerce**, **Settings**, **Shipping**, **Shipping zones** and click **Add zone**.
+2. Name it "Northern Ireland".
+3. Under **Zone regions**, choose **United Kingdom (UK)**.
+4. Click **Limit to specific ZIP/postcodes** and enter `BT*`.
+5. Add a shipping method with your Northern Ireland rate, then save.
+
+WooCommerce's own guide uses this same `BT*` example. If you don't ship to Northern Ireland at all, leave the zone with **no** shipping methods. Customers there then see that no shipping is available, instead of quietly matching your mainland rate.
+
+### 2. Scottish islands
+
+Create a zone called "Scottish islands" for **United Kingdom (UK)** and add your carrier's island postcodes, one per line. For example, all Shetland postcodes start with ZE and all Outer Hebrides postcodes start with HS, so you'd enter:
+
+```text
+ZE*
+HS*
+```
+
+Couriers don't all use the same list, and some split areas such as Orkney or Argyll by postcode district. **Copy the list from your own carrier's surcharge page or rate card** rather than a list from another shop.
+
+### 3. Highlands
+
+Do the same for the Highlands, with your carrier's Highland postcodes. Some carriers list whole areas, such as `IV*`, while others list only certain districts.
+
+### 4. Mainland GB
+
+Create a last UK zone called "Mainland GB", choose **United Kingdom (UK)**, and leave the postcode box empty. Add your standard rate here, plus a **Free shipping** method if you offer one.
+
+### 5. Check the order and save
+
+Back on the zones list, drag the zones into the order shown in the table above, then click **Save changes**.
+
+## Writing postcode rules that work
+
+WooCommerce's guide explains how its postcode box behaves:
+
+- **One code per line.**
+- **A `*` wildcard matches every postcode that starts the same way.** `ZE*` matches every Shetland postcode.
+- **Ranges are for numbers.** WooCommerce's range format (`90210...99000`) is built for numeric ZIP codes, so for UK postcodes use wildcards instead.
+
+<Callout variant="warning" title="Watch out for short wildcards">
+A wildcard matches everything that starts with those characters. For example, `KW1*` would match KW1, KW10, KW15 and so on, which can pull in places your carrier treats differently. Use full district codes, such as `KW15*`, when your carrier's list works by district.
+</Callout>
+
+## Test before you go live
+
+Before you trust the new zones, run a few test checkouts:
+
+1. Add a product to the cart on a private browser window.
+2. Enter a postcode from each zone, such as one from Belfast, one from Shetland and one from London.
+3. Check that each shows the rate you expect.
+4. Try a postcode near a boundary between two of your zones, especially in the Highlands.
+
+If a postcode lands in the wrong zone, the usual cause is the zone order or a wildcard that is too short.
+
+## Keep your delivery claims honest
+
+Separate zones are only half the job. Your banners and product pages must match them. CAP's advice on delivery charges, updated in December 2025, says:
+
+- **"Free UK delivery" must mean all of the UK.** An absolute UK delivery claim should mean you offer that service to every UK location.
+- **Don't call the Highlands "off the mainland".** CAP says ads should not say "UK Mainland Delivery" if that excludes the Highlands.
+- **Islands and Northern Ireland can be excluded if you say so clearly.** CAP says it may be acceptable to refer to the UK mainland when you exclude the islands and Northern Ireland, and suggests "Mainland GB" when Northern Ireland is excluded.
+- **Make limits clear from the start.** A headline claim followed by a list of exclusions in small print is likely to mislead.
+- **State surcharges up front.** In 2018, CAP issued an enforcement notice saying extra charges for remote areas must be made clear in advertising.
+
+<ComparisonTable
+	caption="Delivery wording, based on CAP advice"
+	columns={['Wording', 'When it fits']}
+	rows={[
+		{ label: '"Free UK delivery"', values: ['Only if every UK address gets free delivery'] },
+		{ label: '"Free delivery to mainland GB"', values: ['When Northern Ireland and the islands pay extra, but the Highlands get free delivery'] },
+		{ label: '"Free delivery on most UK orders. Highlands, islands and Northern Ireland from £X"', values: ['When those areas pay a surcharge you state clearly'] },
+	]}
+/>
+
+Put this wording next to the offer itself, in your header banner or product page, not only on your delivery page. Our [UK WooCommerce seller's guide](/blog/uk-woocommerce-sellers-guide/) links the other UK rules in one place.
+
+## Free delivery thresholds by zone
+
+WooCommerce's **Free shipping** method lives inside a zone, so you can set different thresholds per zone. For example:
+
+- **Mainland GB:** free over £40.
+- **Highlands:** free over £60, or a reduced flat rate.
+- **Islands and Northern Ireland:** no free option, just a flat rate.
+
+Whatever you choose, describe it the same way on your banners, so no shopper is surprised at checkout.
+
+## Connecting your courier
+
+Zones decide what the shopper pays. Your courier still decides what you pay. If you use Royal Mail or Evri, compare your zone rates with their surcharges each year, as couriers change prices. Our guides to [Royal Mail Click & Drop with WooCommerce](/blog/royal-mail-woocommerce-click-and-drop/) and [shipping WooCommerce orders with Evri](/blog/woocommerce-evri-shipping/) show how to link each one to your shop.
+
+## A quick checklist
+
+1. Create zones for Northern Ireland, the islands, the Highlands and mainland GB.
+2. Use your own carrier's surcharge postcode list.
+3. Put the smallest zones at the top and save.
+4. Test checkout with a postcode from each zone.
+5. Check every delivery banner matches your zones.
+6. Review rates when your courier changes its prices.
+
+## Wrapping up
+
+WooCommerce shipping zones are simple once you remember that the first match wins. Put Northern Ireland, the islands and the Highlands above a catch-all mainland zone, use your carrier's own postcode list, and make sure your delivery claims say clearly where each price applies.
