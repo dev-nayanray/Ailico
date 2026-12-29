@@ -1,0 +1,129 @@
+---
+title: "WooCommerce Payment Gateways for UK Stores Compared: Stripe, PayPal, WooPayments and Square"
+description: UK card fees for the main WooCommerce payment gateways, checked on each provider's own pricing page, with a worked £50 example and tips on picking the right mix.
+category: comparisons
+author: ailico-editorial
+kind: comparison
+publishedAt: 2026-12-29T03:45:00Z
+cover: ../../assets/covers/woocommerce-payment-gateways-uk.svg
+coverAlt: Three navy, blue and lime payment cards fanned out beside a navy pound coin with a lime centre on a cream background, standing for comparing UK card fees
+tags: [uk, woocommerce, payments, stripe, paypal, checkout]
+featured: false
+affiliateDisclosure: false
+editorNotes:
+  - "Prices checked 2026-12-29: Stripe GB payments pricing page; PayPal UK merchant fees PDF (updated 1 Oct 2026); Square UK 'Our fees' page; WooPayments notice on EEA and UK pricing (effective 1 Mar 2024). The current WooPayments UK table could not be read in full."
+  - Fees change often. Re-check every figure before updating this post.
+---
+import { Callout, ComparisonTable } from '../../components/blog/editorial.ts';
+
+For most UK WooCommerce shops, the cheapest way to take everyday UK card payments is Stripe, Square or PayPal's own card processing, which all charge roughly 1.2% to 1.5% plus 20p to 30p per order. PayPal's wallet button costs more, at 2.9% plus 30p, but many shoppers expect to see it, so most shops offer a card gateway **and** PayPal side by side.
+
+Below are the UK fees for the four gateways most WooCommerce shops choose between, taken from each provider's own pricing page in December 2026, with a worked example and tips on choosing.
+
+<Callout variant="warning" title="Fees change">
+Payment providers change prices regularly, and many offer custom rates to bigger shops. Check each provider's pricing page on the day you sign up.
+</Callout>
+
+## The four gateways at a glance
+
+All four have an official WooCommerce plugin, so you can add them without custom code:
+
+- **Stripe:** cards, Apple Pay, Google Pay and many local methods, through the Stripe plugin for WooCommerce.
+- **PayPal:** the PayPal wallet button, plus card payments that PayPal processes, through the WooCommerce PayPal Payments plugin.
+- **WooPayments:** WooCommerce's own built-in payments, managed from your WordPress dashboard.
+- **Square:** useful if you also sell in person with a Square card reader, through the Square for WooCommerce plugin.
+
+## UK card fees compared
+
+These are the standard online rates for a UK-based business, as published on each provider's site:
+
+<ComparisonTable
+	caption="Standard online card fees for UK businesses (provider pricing pages, checked Dec 2026)"
+	columns={['Gateway', 'UK cards', 'Cards from abroad', 'Dispute fee']}
+	rows={[
+		{ label: 'Stripe', values: ['1.5% + 20p (premium UK cards 2.8% + 20p)', 'EEA 2.5% + 20p; others 3.15% + 20p', '£20'] },
+		{ label: 'PayPal, card payments', values: ['1.2% + 30p', 'Plus 1.29% (EEA) or 1.99% (elsewhere)', '£12 dispute, £14 chargeback'] },
+		{ label: 'PayPal, wallet button', values: ['2.9% + 30p', 'Plus 1.29% (EEA) or 1.99% (elsewhere)', '£12 dispute, £14 chargeback'] },
+		{ label: 'Square', values: ['1.4% + 25p', '2.5% + 25p', 'Not listed on the fees page'] },
+		{ label: 'WooPayments', values: ['1.5% + 25p base fee (from March 2024)', 'Extra international fee', 'See WooPayments fees page'] },
+	]}
+/>
+
+A few notes on the table:
+
+- **Stripe** lists "premium UK cards", such as some business and rewards cards, at a higher 2.8% + 20p. Stripe also adds 2% when it has to convert currency, charges £20 per dispute, and pays out to your bank for free.
+- **PayPal's** card rate of 1.2% + 30p is for its Advanced Credit and Debit Card processing. Payments made with the PayPal wallet itself cost 2.9% + 30p. PayPal's fees PDF was last updated on 1 October 2026.
+- **Square** charges 1.4% + 25p for UK cards and 2.5% + 25p for non-UK cards online.
+- **WooPayments** published a UK base fee of 1.50% + £0.25 from 1 March 2024. We couldn't read its current UK table in full, so check its fees page before you rely on this figure. WooCommerce also notes that, since Brexit, European cards count as international for UK shops.
+
+## Worked example: a £50 order on a standard UK card
+
+Here is what each gateway would take from a £50 order paid with an ordinary UK debit or credit card, at the rates above:
+
+<ComparisonTable
+	caption="Fee on a £50 order with a standard UK card (calculated from published rates)"
+	columns={['Gateway', 'Fee', 'You receive']}
+	rows={[
+		{ label: 'PayPal, card payments', values: ['£0.90', '£49.10'] },
+		{ label: 'Stripe', values: ['£0.95', '£49.05'] },
+		{ label: 'Square', values: ['£0.95', '£49.05'] },
+		{ label: 'WooPayments (March 2024 base fee)', values: ['£1.00', '£49.00'] },
+		{ label: 'PayPal, wallet button', values: ['£1.75', '£48.25'] },
+	]}
+/>
+
+On normal card orders, the card gateways are within a few pence of each other. The bigger differences come from **who pays with what**: a customer who picks the PayPal button costs you more, and so do cards from abroad and premium cards.
+
+<Callout variant="note" title="VAT on fees">
+Some providers add VAT to their fees, depending on your business and the provider. Check your provider's invoices so your bookkeeping matches what actually leaves your account.
+</Callout>
+
+## Which gateway suits which shop
+
+### Mostly UK shoppers, online only
+
+Stripe or WooPayments are simple choices. Both handle Apple Pay and Google Pay, which are quick on mobile. WooPayments keeps everything inside your WordPress dashboard. Stripe gives you its own dashboard and a wider choice of payment methods.
+
+### Shoppers who expect PayPal
+
+Add the PayPal button **alongside** a card gateway, not instead of it. Many shoppers like PayPal because they don't have to type card details. You pay more on those orders, but you may lose the sale without the button. Our guide to [reducing checkout abandonment](/blog/reduce-checkout-abandonment-woocommerce/) covers how payment choice affects finished orders.
+
+### You also sell in person
+
+If you sell at markets, fairs or a shop, Square lets you use one account for your card reader and your website. That keeps your sales and payouts in one place.
+
+### You sell a lot abroad
+
+Compare the international rates carefully. For a UK shop, EEA cards count as international on every gateway here. If most of your orders come from abroad, international fees and currency conversion matter more than the UK rate.
+
+## Other things to compare
+
+Fees aren't the only difference. Before you choose, check:
+
+1. **Payout speed.** How many days until the money reaches your bank, and whether faster payouts cost extra. Stripe lists standard payouts as free and Instant Payouts at 1% (minimum 40p).
+2. **Disputes.** What the provider charges when a customer disputes a payment, and how much help you get.
+3. **Buy Now Pay Later.** Stripe, PayPal and others offer instalment options, each at its own fee. Read our guide to [Buy Now Pay Later on WooCommerce after the UK's 2026 rules](/blog/buy-now-pay-later-woocommerce-uk-rules/) before you switch one on.
+4. **Refunds.** WooPayments notes that its transaction fees aren't returned when you refund a customer. Check each provider's rule, as this affects shops with many returns.
+5. **Checkout fit.** Make sure the plugin works with your checkout. Our guide to the [WooCommerce checkout block vs the classic checkout](/blog/woocommerce-checkout-block-vs-classic/) explains the difference.
+
+## How to switch or add a gateway safely
+
+1. Try the new gateway on a [WooCommerce staging site](/blog/woocommerce-staging-site/) first.
+2. Install the provider's official plugin from the WordPress plugin directory.
+3. Connect your account and switch on **test mode**.
+4. Place test orders with the provider's test cards, including a refund.
+5. Switch to live mode and place one small real order yourself.
+6. Keep your old gateway running for a few days, in case of problems.
+
+## A quick checklist
+
+- Compare UK, EEA and international card rates.
+- Check the dispute and chargeback fees.
+- Decide whether you need the PayPal button.
+- Check payout speed and refund rules.
+- Test every gateway on staging before going live.
+- Recheck fees every year, as providers change prices.
+
+## Wrapping up
+
+For everyday UK card payments, Stripe, Square, WooPayments and PayPal's card processing cost within a few pence of each other on a typical order. The real savings come from understanding your customers: where they live, which cards they use, and whether they expect a PayPal button. Pick a card gateway you're happy with, add PayPal if your shoppers want it, and recheck the fees each year.
