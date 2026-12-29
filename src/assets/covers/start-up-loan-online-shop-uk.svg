@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <rect width="1600" height="900" fill="#F4F1EA"/>
+  <rect x="220" y="300" width="560" height="420" rx="30" fill="#0E2342"/>
+  <path d="M 200 300 L 800 300 L 760 200 L 240 200 Z" fill="#CDF46D"/>
+  <path d="M 240 300 q 52 60 104 0 q 52 60 104 0 q 52 60 104 0 q 52 60 104 0 q 52 60 104 0" fill="#CDF46D"/>
+  <rect x="290" y="420" width="200" height="180" rx="16" fill="#2F5D9E"/>
+  <rect x="540" y="420" width="170" height="300" rx="16" fill="#2F5D9E"/>
+  <circle cx="680" cy="580" r="12" fill="#CDF46D"/>
+  <ellipse cx="1100" cy="680" rx="150" ry="40" fill="#2F5D9E"/>
+  <rect x="950" y="620" width="300" height="60" fill="#2F5D9E"/>
+  <ellipse cx="1100" cy="620" rx="150" ry="40" fill="#CDF46D"/>
+  <rect x="950" y="560" width="300" height="60" fill="#CDF46D"/>
+  <ellipse cx="1100" cy="560" rx="150" ry="40" fill="#2F5D9E"/>
+  <rect x="950" y="500" width="300" height="60" fill="#2F5D9E"/>
+  <ellipse cx="1100" cy="500" rx="150" ry="40" fill="#CDF46D"/>
+  <path d="M 1300 420 L 1300 230 M 1240 290 L 1300 230 L 1360 290" fill="none" stroke="#0E2342" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
