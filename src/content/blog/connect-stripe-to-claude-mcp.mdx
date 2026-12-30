@@ -1,0 +1,137 @@
+---
+title: "How to Connect Stripe to Claude With MCP and Ask About Your Sales"
+description: Connect your Stripe account to Claude with Stripe's official MCP connector, ask plain-English questions about sales, payouts and disputes, and keep control of refunds.
+category: ai-tools
+author: ailico-editorial
+kind: guide
+publishedAt: 2026-12-30T03:45:00Z
+cover: ../../assets/covers/connect-stripe-to-claude-mcp.svg
+coverAlt: A navy chat bubble with a lime bar chart inside, linked to a blue payment card on a cream background, standing for asking an AI assistant about sales
+tags: [stripe, claude, mcp, connectors, ai-tools, payments]
+featured: false
+affiliateDisclosure: false
+editorNotes:
+  - "Sources checked 2026-12-30: Stripe docs 'Model Context Protocol (MCP)' page; Claude connector listing for Stripe."
+  - Stripe's key change on 11 January 2027 is time-sensitive. Update or remove that section after the date.
+---
+import { Callout, ComparisonTable } from '../../components/blog/editorial.ts';
+
+To connect Stripe to Claude, add Stripe's official connector from Claude's connectors directory, sign in to your Stripe account in the window that opens, and choose which accounts and permissions Claude gets. You can then ask questions such as "How much did we take in card payments last week?" in plain English, and Claude answers from your own Stripe data.
+
+This guide covers setup in Claude on the web, the desktop app and Claude Code, the questions worth asking, and the safety settings that keep refunds and other changes under your control.
+
+<Callout variant="warning" title="Using API keys with Stripe MCP? Check before 11 January 2027">
+Stripe says that from 11 January 2027 its MCP server will no longer accept full-access secret keys or ordinary restricted keys. If you connected a tool with one of those, switch to an agent API key or reconnect with OAuth before that date. Most people using the Claude connector sign in with OAuth and don't need to change anything.
+</Callout>
+
+## What the Stripe connector is
+
+Stripe runs a hosted MCP server at `https://mcp.stripe.com`. MCP, the Model Context Protocol, is an open standard that lets AI assistants use other apps. Our guide to [what MCP is](/blog/what-is-mcp-model-context-protocol/) explains it in plain English.
+
+Claude's connector listing names Stripe as the maker and shows an "Anthropic verified" badge. According to Stripe, the server lets AI tools read and write Stripe data through the Stripe API and search Stripe's documentation and support articles.
+
+## How to connect Stripe in Claude on the web or desktop
+
+Stripe's own guide gives these steps for the official connector:
+
+1. Open Stripe in Claude's connectors directory and select **Connect**.
+2. Sign in to your Stripe account in the window that opens.
+3. Choose which accounts Claude can use, and grant permissions.
+4. In a chat, select the **+** button, choose **Connectors**, and switch on **Stripe**.
+
+Stripe says its sign-in screen lets you pick one or more live accounts or test sandboxes, and set different permissions for each.
+
+<Callout variant="tip" title="Start in a sandbox">
+If you're nervous about giving an assistant access to live payments, connect a Stripe sandbox first. Try your questions there, then add your live account once you trust the results.
+</Callout>
+
+### On a Team or Enterprise plan
+
+Stripe notes that an owner must add the connector to the Claude workspace before members can connect their own Stripe accounts.
+
+## How to connect Stripe in Claude Code
+
+Developers who use Claude Code can add the same server with one command from Stripe's guide:
+
+```bash
+claude mcp add --transport http stripe https://mcp.stripe.com/
+```
+
+Then start Claude Code, type `/mcp` and sign in to Stripe in your browser.
+
+For a tool that runs on its own without a person signing in, Stripe recommends an **agent API key** with only the permissions that tool needs. Keep the key in an environment variable, not in your code or on the command line.
+
+## Questions worth asking
+
+Once Stripe is connected, you can ask about your business in everyday words. Some useful starting points:
+
+- "How many successful payments did we take yesterday, and what was the total?"
+- "List any open disputes and their deadlines."
+- "Which payouts arrived in my bank last month?"
+- "Who are our top ten customers by spend this year?"
+- "How many subscriptions were cancelled in December?"
+- "Show any early fraud warnings from the past week."
+
+Stripe also lists an **analytics** tool, in public preview, that can find metrics and reports and build queries from plain-English questions. Because it's a preview, check the numbers against your Stripe dashboard before you rely on them.
+
+## What Claude can do in your Stripe account
+
+Stripe's MCP page lists the tools the server provides. The main ones:
+
+<ComparisonTable
+	caption="Main Stripe MCP tools, from Stripe's documentation (checked Dec 2026)"
+	columns={['Tool', 'What it does']}
+	rows={[
+		{ label: 'stripe_api_read', values: ['Reads data, such as charges, customers, payouts and disputes'] },
+		{ label: 'stripe_api_write', values: ['Creates or changes things, such as customers, invoices, payment links and refunds'] },
+		{ label: 'stripe_analytics', values: ['Finds metrics and runs reports (public preview)'] },
+		{ label: 'get_stripe_account_info', values: ['Shows details of the connected account'] },
+		{ label: 'search_stripe_documentation', values: ['Searches Stripe\'s docs and support articles'] },
+	]}
+/>
+
+The write tool is the one to be careful with. It can create invoices, payment links, coupons and subscriptions, update customers and cancel subscriptions, among other things.
+
+## Keep refunds and changes under your control
+
+Stripe builds in some protection, and Claude gives you more.
+
+### Stripe's human confirmation
+
+For some actions, such as creating a refund, Stripe asks you to approve the request in your Stripe dashboard before it happens. The assistant gives you a link, you review the details and click **Approve**, and then you tell the assistant to try again. Stripe says an unapproved request expires after 24 hours.
+
+Stripe also points out that this depends on the action, not the tool. The same write tool can do other things that don't ask for confirmation.
+
+### Claude's approval setting
+
+Stripe recommends turning on your AI client's tool-approval setting so you can review each tool call before it runs. In Claude, set connectors to ask before they act, especially for anything that writes. On Team and Enterprise plans, owners can set each Stripe tool to **Always allow**, **Always ask** or **Blocked** in the organisation's connector settings.
+
+<Callout variant="warning" title="Watch out for mixed connectors">
+Stripe warns to take care when using its MCP server alongside other servers, because of prompt injection: hidden instructions in an email or web page that try to trick an assistant into acting. Keep write actions on "ask" and read what Claude plans to do before you approve. Our guide to [MCP security for small businesses](/blog/mcp-security-small-business/) covers this in more depth.
+</Callout>
+
+## Managing and ending access
+
+You stay in control of the connection after setup:
+
+- **Sessions expire.** Stripe says OAuth sessions end 14 days after you first sign in, even if the assistant keeps using them. When that happens, reconnect and sign in again.
+- **Revoke access any time.** In your Stripe dashboard, open your user settings, find the assistant under **OAuth sessions**, and choose **Revoke access**.
+- **Team controls.** Stripe administrators can switch MCP access on or off for the whole team, separately for live mode and sandboxes, and revoke other team members' sessions.
+- **Work networks.** If your company manages your computer or network, IT may need to allow `mcp.stripe.com` before the connection works.
+
+## Ideas for small shops
+
+A few practical uses for a small business:
+
+1. **Morning sales check.** Ask for yesterday's takings and any failed payments.
+2. **Dispute follow-up.** Ask for open disputes with their deadlines, so none slip past.
+3. **Payout reconciliation.** Ask which payouts arrived last month to match against your bank statement.
+4. **Quick invoices.** Draft an invoice for a regular customer, then review it before it's sent.
+
+If you sell through WooCommerce, Stripe holds the payment side of your orders, while WooCommerce holds the products and stock. Our guide to [managing a WooCommerce store with AI through MCP](/blog/woocommerce-mcp-manage-store-with-ai/) covers the shop side, and our [UK payment gateways comparison](/blog/woocommerce-payment-gateways-uk/) shows what Stripe charges per order.
+
+## Wrapping up
+
+Connecting Stripe to Claude takes a few minutes through Stripe's official connector, and it turns your payment data into something you can simply ask about. Start in a sandbox or with read-only questions, keep write actions set to ask first, and use Stripe's human confirmation for refunds. If you use API keys with Stripe MCP, move to an agent key or OAuth before 11 January 2027.
+
+For other assistants worth connecting, see our list of the [best MCP servers for small businesses](/blog/best-mcp-servers-small-business/).
