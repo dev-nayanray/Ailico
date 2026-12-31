@@ -1,0 +1,143 @@
+---
+title: "Click and Collect in WooCommerce for UK Shops: Set Up Local Pickup Step by Step"
+description: Offer click and collect on your WooCommerce shop with the built-in Local Pickup option. Set up pickup locations, prices and checkout wording, and run collections smoothly.
+category: wordpress
+author: ailico-editorial
+kind: guide
+publishedAt: 2026-12-31T03:45:00Z
+cover: ../../assets/covers/woocommerce-click-and-collect-uk.svg
+coverAlt: A navy shop front with a lime awning and a blue shopping bag with a lime tick beside it on a cream background, standing for collecting an online order in person
+tags: [uk, woocommerce, local-pickup, click-and-collect, checkout, shipping]
+featured: false
+affiliateDisclosure: false
+editorNotes:
+  - "Sources checked 2026-12-31: WooCommerce 'WooCommerce Blocks: Local Pickup' doc; GOV.UK 'Online and distance selling for businesses: cancellations'; Business Companion (CTSI) 'Consumer contracts: distance sales'."
+  - The cancellation section is general information, not legal advice.
+---
+import { Callout, ComparisonTable } from '../../components/blog/editorial.ts';
+
+To offer click and collect in WooCommerce, turn on **Local Pickup** under **WooCommerce**, **Settings**, **Shipping**, add one or more pickup locations, and choose whether to charge for it. Shoppers then see a **Ship** or **Pickup** choice at checkout and pick the location that suits them. It's built into WooCommerce, so you don't need an extra plugin for a basic setup.
+
+This guide walks through the setup, the difference between the new and old pickup options, and the practical side of running collections from a UK shop, studio or market stall.
+
+## Why offer click and collect?
+
+For a small UK shop with a physical base, click and collect can:
+
+- **Save customers money** on delivery, which helps them finish checkout.
+- **Save you packaging and postage** on local orders.
+- **Bring people to your shop or stall**, where they may buy something else.
+- **Get orders to customers faster**, sometimes the same day.
+
+It suits shops with a high-street unit, a workshop, a café counter, a home studio where collections are safe, or a regular market pitch.
+
+## The two kinds of local pickup in WooCommerce
+
+WooCommerce has two versions of local pickup, and they behave differently. Its documentation sets out the differences:
+
+<ComparisonTable
+	caption="Block-based Local Pickup vs the older local pickup method (WooCommerce docs, checked Dec 2026)"
+	columns={['', 'Local Pickup (Checkout block)', 'Older local pickup method']}
+	rows={[
+		{ label: 'Where you set it up', values: ['Its own Local Pickup tab under Shipping', 'Inside a shipping zone'] },
+		{ label: 'Who sees it', values: ['All shoppers, wherever they are', 'Only shoppers who match that zone'] },
+		{ label: 'Needs a shipping address', values: ['No', 'Yes'] },
+		{ label: 'Tax based on', values: ['The chosen pickup location', 'Your store address'] },
+	]}
+/>
+
+For most shops, the newer block-based Local Pickup is the better choice, because shoppers don't have to type a delivery address they don't need. It does need your checkout to use the **Checkout block**. Our guide to the [WooCommerce checkout block vs the classic checkout](/blog/woocommerce-checkout-block-vs-classic/) explains how to check and switch.
+
+## Step by step: set up Local Pickup
+
+### 1. Turn it on
+
+1. Make sure your checkout page uses the Checkout block.
+2. Go to **WooCommerce**, **Settings**, **Shipping** and open the **Local pickup** tab.
+3. Tick **Enable local pickup**.
+4. Change the **Title** if you like. The default is "Local pickup", but "Click and collect" is the phrase most UK shoppers know.
+
+### 2. Decide whether to charge
+
+By default pickup is free. To charge, for example to cover handling, tick **Add a price for customers who choose local pickup** and enter the cost and tax status.
+
+<Callout variant="tip" title="Keep it free if you can">
+Free collection is a strong reason to choose your shop over a big marketplace. If you need to charge, keep it well below your cheapest delivery rate so the choice still feels worthwhile.
+</Callout>
+
+### 3. Add your pickup locations
+
+Local Pickup needs at least one location:
+
+1. Click **Add pickup location**.
+2. Enter a **name**, such as "Leeds shop" or "Saturday market stall".
+3. Enter the full **address**.
+4. Add **pickup details**: opening hours, which door to use, parking, and what to bring.
+5. Click **Done**, then **Save changes**.
+
+Add a separate location for each place customers can collect from. WooCommerce works out tax from the address of the location the shopper chooses.
+
+### 4. Check the checkout
+
+Place a test order. In the Checkout block, shoppers should see a **Delivery** section with **Ship** and **Pickup**. Choosing Pickup shows your locations and their details. In the site editor you can change the "Ship" and "Pickup" labels, the titles and descriptions, and whether costs and icons show.
+
+## Things to know before you go live
+
+WooCommerce's documentation lists a few behaviours worth knowing:
+
+- **Local Pickup shows to everyone.** Because it isn't tied to a shipping zone, a shopper in Cornwall will see your Glasgow pickup point. Make the location names and details clear so nobody picks it by mistake.
+- **Shoppers must choose Pickup themselves**, even if you hide shipping costs until an address is entered.
+- **Mixed baskets.** If one item in the basket can't be collected, Local Pickup is switched off for that order.
+- **Both methods on at once.** If you enable the block-based option and the older zone-based method, WooCommerce shows a notice. Pick one to avoid confusing shoppers.
+
+If you need different delivery rates for the Highlands, islands or Northern Ireland alongside pickup, our guide to [WooCommerce shipping zones for UK stores](/blog/woocommerce-shipping-zones-uk/) covers that side.
+
+## Running collections smoothly
+
+The settings are the easy part. A good collection experience depends on how you run it day to day.
+
+### Tell customers when it's ready
+
+Don't let customers turn up before their order is packed. Use clear wording in your pickup details, such as "Please wait for your 'ready to collect' email before you come in". Then email them when the order is ready. Many shops use a custom order status or a short manual email for this.
+
+### Check who is collecting
+
+Ask customers to bring their order number, and check it against the name on the order. For high-value items, you may want to ask for photo ID that matches the order name. Say this in your pickup details so nobody is surprised.
+
+### Set a collection window
+
+State how long you'll hold an order, for example 14 days, and what happens after that. Keep reminders friendly, and contact the customer before you cancel an uncollected order.
+
+### Record the handover
+
+Mark each order as completed when it's collected. This keeps your stock accurate and gives you a clear record if a customer later says they never received it.
+
+<Callout variant="note" title="Keep it safe at home">
+If you run your shop from home, think carefully before publishing your home address as a pickup point. A local shop, locker or market stall may be a safer place for collections.
+</Callout>
+
+## Cancellations and returns on collected orders
+
+An order placed on your website is normally made at a distance, because you and the customer aren't together when the contract is made. That's how Business Companion, the Trading Standards guidance site, describes distance contracts.
+
+For distance sales, GOV.UK says customers can cancel up to **14 days after their order is delivered**, without giving a reason. Collecting in person doesn't obviously change the fact that the order was made online, so it's sensible to treat click and collect orders like your other online orders. Mention collection in your returns policy, and our guide to [writing a WooCommerce return and refund policy](/blog/woocommerce-return-refund-policy/) shows how.
+
+<Callout variant="warning" title="Check your own case">
+This is general information, not legal advice. If you're unsure how the rules apply to your shop, check the GOV.UK guidance or ask your local Trading Standards service.
+</Callout>
+
+## A quick checklist
+
+1. Switch your checkout to the Checkout block if it isn't already.
+2. Enable Local Pickup and rename it "Click and collect".
+3. Add each pickup location with clear hours and directions.
+4. Decide whether collection is free or has a small charge.
+5. Place a test order and check the Ship and Pickup choice.
+6. Plan your "ready to collect" message, ID checks and collection window.
+7. Add collection to your returns policy.
+
+## Wrapping up
+
+Click and collect is one of the easiest wins for a UK shop with a physical base, and WooCommerce's built-in Local Pickup handles most of it. Set clear locations and details, tell customers when their order is ready, and treat collected orders like any other online sale when it comes to returns.
+
+For more guides on running a UK online shop, see our [UK WooCommerce seller's guide](/blog/uk-woocommerce-sellers-guide/).
