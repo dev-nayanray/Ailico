@@ -1,0 +1,121 @@
+---
+title: "UK Postcode Lookup at WooCommerce Checkout: Your Options and How to Set It Up"
+description: Add a UK postcode or address lookup to your WooCommerce checkout. Compare the built-in autocomplete with Royal Mail PAF services, costs, free options and privacy steps.
+category: wordpress
+author: ailico-editorial
+kind: guide
+publishedAt: 2027-01-01T03:45:00Z
+cover: ../../assets/covers/woocommerce-uk-postcode-lookup-checkout.svg
+coverAlt: A navy map pin over a blue address card with lime and cream lines and a lime button on a cream background, standing for finding an address from a postcode
+tags: [uk, woocommerce, checkout, postcode-lookup, address-autocomplete, royal-mail]
+featured: false
+affiliateDisclosure: false
+editorNotes:
+  - "Sources checked 2027-01-01: WooCommerce product updates on address autocomplete (Nov 2025, May 2026) and its developer docs 'Address autocomplete'."
+  - "Royal Mail sources checked 2027-01-01: poweredbypaf.com 'Postcode Address File' and AddressNow FAQs."
+  - "ICO guidance 'What privacy information should we provide?' checked 2027-01-01. Prices of lookup services change, so the post gives no per-lookup prices."
+---
+import { Callout, ComparisonTable } from '../../components/blog/editorial.ts';
+
+To add a postcode lookup to a UK WooCommerce checkout, you have two main routes. WooCommerce now has a built-in address autocomplete that WooPayments stores can switch on under **WooCommerce**, **Settings**, **General**. Or you can use a lookup service built on Royal Mail's **Postcode Address File (PAF)**, through a plugin or a short piece of code. Either way, shoppers type part of their address or postcode, pick theirs from a list, and the address fields fill themselves.
+
+This guide explains both routes, what they cost, the free options for very small businesses, and the privacy step most shops forget.
+
+## Why add a postcode lookup?
+
+Typing an address on a phone is slow, and a mistyped house number or postcode can send a parcel to the wrong door. A lookup helps in three ways:
+
+- **Faster checkout.** Shoppers pick their address instead of typing five fields.
+- **Fewer delivery problems.** Addresses come from a maintained list, so typos and missing flat numbers are less likely.
+- **Cleaner data.** Your orders, labels and courier imports all use the same address format.
+
+Royal Mail itself says that PAF-based address completion helps reduce abandoned baskets. For more ways to keep shoppers moving, see our guide to [reducing checkout abandonment in WooCommerce](/blog/reduce-checkout-abandonment-woocommerce/).
+
+## Two styles of lookup
+
+UK shoppers will recognise two styles:
+
+- **Postcode first.** The shopper enters a postcode, presses **Find address**, and picks their address from a short list. This is the classic UK style.
+- **Type-ahead autocomplete.** The shopper starts typing any part of the address, and suggestions appear as they type. WooCommerce's own feature works this way, and it starts searching after three characters.
+
+Both work well. Postcode first feels familiar to UK shoppers, while type-ahead also suits shops that sell to several countries.
+
+## Route 1: WooCommerce's built-in address autocomplete
+
+WooCommerce added an address autocomplete framework to its core in 2026. According to WooCommerce's product update, it works with both the **block** and **classic** checkouts, and it's **off by default**.
+
+- **WooPayments stores** get suggestions powered by Google's address lookup service. To switch it on, go to **WooCommerce**, **Settings**, **General** and turn on **Enable predictive address search**.
+- **Other stores** need a plugin that adds an address provider. WooCommerce lets extensions plug their own services into the same checkout feature, so the look stays consistent.
+
+This is the quickest option if you already use WooPayments. The suggestions come from Google rather than Royal Mail, so test a few addresses from your own customers, such as flats and rural addresses, before you rely on it.
+
+<Callout variant="tip" title="Test with real addresses">
+Before you switch it on for everyone, place a few test orders using addresses your customers often have: flats, farms, new-build estates and Northern Ireland postcodes. Check that the house or flat number lands in the right field.
+</Callout>
+
+## Route 2: a Royal Mail PAF lookup service
+
+The Postcode Address File is Royal Mail's database of UK delivery addresses. Royal Mail says it holds about **32 million addresses** and **1.8 million postcodes**, and gets thousands of updates a day, mostly from postal workers on their rounds.
+
+You don't usually use PAF directly. Most shops use it through a **solutions provider**, a company licensed by Royal Mail to build address lookup products. Royal Mail also runs its own service, **AddressNow Capture**. Many providers offer WooCommerce plugins, and the rest give you a short snippet to add to your checkout and map to your address fields.
+
+How the costs usually work:
+
+- **Pay per lookup.** Royal Mail's AddressNow sells credit that your whole organisation shares, with plans that last 12 months or until the credit runs out. Other providers use similar credit or monthly plans.
+- **Free trial.** AddressNow gives new accounts free credit for 50 lookups a day for up to 30 days.
+- **Free for microbusinesses.** Royal Mail says microbusinesses, those with fewer than 9 employees and turnover under £2 million a year, can register to use PAF free of charge under its developer and microbusiness terms. Check with your provider how this applies to their service, because a provider may still charge for its own tools.
+
+<Callout variant="note" title="Prices change">
+Lookup prices vary by provider and volume and change often, so compare the current price per lookup on each provider's own site before you choose. A small shop with a few orders a day may spend very little.
+</Callout>
+
+## Which route should you choose?
+
+<ComparisonTable
+	caption="Built-in autocomplete vs a Royal Mail PAF lookup (checked Jan 2027)"
+	columns={['', 'Built-in autocomplete', 'PAF lookup service']}
+	rows={[
+		{ label: 'Address data', values: ['Google address lookup (via WooPayments)', 'Royal Mail Postcode Address File'] },
+		{ label: 'Setup', values: ['A toggle for WooPayments stores', 'A plugin or snippet plus an account'] },
+		{ label: 'Lookup style', values: ['Type-ahead suggestions', 'Postcode first or type-ahead, by provider'] },
+		{ label: 'Cost', values: ['Included with WooPayments', 'Usually pay per lookup, with trials and free microbusiness use'] },
+		{ label: 'Best for', values: ['WooPayments stores that want a quick win', 'UK-focused shops that want Royal Mail data'] },
+	]}
+/>
+
+If you already use WooPayments, start with the built-in option and see how it handles your customers' addresses. If most of your orders are UK and you want the familiar **Find address** button, a PAF-based service is the natural choice. If you're not sure which payment setup suits you, our [UK payment gateways comparison](/blog/woocommerce-payment-gateways-uk/) may help.
+
+## Setting it up well
+
+Whichever route you pick, a few details make the difference:
+
+1. **Keep manual entry.** Always let shoppers type their address by hand if the lookup can't find it, such as for a brand-new home.
+2. **Check the checkout type.** Confirm the service supports your checkout. Our guide to the [checkout block vs the classic checkout](/blog/woocommerce-checkout-block-vs-classic/) shows how to tell which one you use.
+3. **Map the fields.** Make sure flat numbers, house names and the county land in the fields your courier expects.
+4. **Limit it to the UK if needed.** If you only ship within the UK, restrict suggestions to the UK so shoppers don't see addresses from other countries.
+5. **Watch your credit.** On pay-per-lookup plans, set alerts or auto top-up so the lookup doesn't stop working during a sale.
+
+Clean addresses also make shipping setup easier. If you charge different rates for the Highlands, islands or Northern Ireland, see our guide to [WooCommerce shipping zones for UK stores](/blog/woocommerce-shipping-zones-uk/).
+
+## Don't forget your privacy notice
+
+An address lookup sends what the shopper types to another company, such as Google or your lookup provider. UK data protection guidance from the ICO says your privacy information should tell people who you share their personal data with. So add the address lookup service to your privacy policy, alongside your payment and delivery companies.
+
+<Callout variant="note" title="General information">
+This is general information, not legal advice. If you're unsure what your privacy policy needs to say, check the ICO's guidance for small businesses.
+</Callout>
+
+## A quick checklist
+
+- Decide between the built-in autocomplete and a PAF lookup service.
+- Test with real customer addresses, including flats and rural addresses.
+- Keep a manual entry option.
+- Map the fields so labels print correctly.
+- Set credit alerts if you pay per lookup.
+- Add the lookup service to your privacy policy.
+
+## Wrapping up
+
+A postcode lookup is a small change that makes checkout quicker for shoppers and cuts down on delivery mistakes. WooPayments stores can try the built-in autocomplete in minutes, while UK-focused shops may prefer a Royal Mail PAF service, which very small businesses may be able to use for free.
+
+For more guides on running a UK online shop, see our [UK WooCommerce seller's guide](/blog/uk-woocommerce-sellers-guide/).
