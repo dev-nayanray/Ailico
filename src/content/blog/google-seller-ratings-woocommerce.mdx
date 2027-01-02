@@ -1,0 +1,140 @@
+---
+title: "Google Seller Ratings for WooCommerce: How to Get Store Star Ratings on Google"
+description: Get Google store ratings (seller ratings) for your WooCommerce shop. What they need, how Google Customer Reviews works, how to check your rating and the UK review rules.
+category: seo
+author: ailico-editorial
+kind: guide
+publishedAt: 2027-01-02T03:45:00Z
+cover: ../../assets/covers/google-seller-ratings-woocommerce.svg
+coverAlt: A blue card with a row of four lime stars and one navy star, next to a navy speech bubble holding a lime tick, on a cream background
+tags: [google, seller-ratings, reviews, woocommerce, merchant-center, uk]
+featured: false
+affiliateDisclosure: false
+editorNotes:
+  - "Google sources checked 2027-01-02: Merchant Center 'Store ratings overview', Google Ads 'About shop ratings', and the Google Customer Reviews basics, opt-in module and FAQ pages."
+  - "UK source checked 2027-01-02: CMA208 'Fake reviews guidance' (April 2025). Google's help pages give different review windows (12 and 24 months), so the post doesn't state one."
+---
+import { Callout, ComparisonTable } from '../../components/blog/editorial.ts';
+
+Google seller ratings, which Google now calls **store ratings** (or shop ratings in the UK), are the gold stars and review count shown next to a shop's name in Google Shopping, Search results and ads. To get them, your WooCommerce shop usually needs **about 100 or more eligible reviews** for a country from sources Google trusts, such as its free **Google Customer Reviews** programme. For the stars to show on text ads, your average also needs to be **at least 3.5 out of 5**.
+
+This guide explains where the ratings appear, where Google gets reviews from, how to add Google Customer Reviews to a WooCommerce shop, and the UK rules on collecting reviews.
+
+## What store ratings are, and where they show
+
+Store ratings describe the shopping experience with your business as a whole, not a single product. Google says they can appear in several places:
+
+- **Search results**, as a star rating and review count for your shop.
+- **Free product listings in Google Shopping**, next to your shop's name.
+- **Shopping and text ads**, on mobile and desktop, across the Search Network and YouTube.
+
+Google says store ratings on text ads lift click-through rates by about 2% on average on the Search Network. They're free to show, and clicks on ads cost the same as usual.
+
+<Callout variant="note" title="Store ratings vs product ratings">
+Store ratings are about your shop: delivery, service and the whole purchase. Product ratings are stars for an individual item and come from product reviews. This guide covers store ratings.
+</Callout>
+
+## What you need to qualify
+
+Google's help pages set out three main conditions:
+
+1. **Enough reviews.** Most shops get a rating after collecting **100 or more eligible, unique reviews** in a country. Google counts reviews from a recent window, and the exact number can vary by business.
+2. **Reviews from the right country.** Ratings are worked out **country by country**. Reviews from UK shoppers count towards your UK rating only, so a shop selling to both the UK and the US needs enough reviews in each.
+3. **A good enough score for ads.** Text ads only show the stars when your rating is **3.5 or above**. Free listings can show ratings below that.
+
+Google also says a completed shopping research evaluation of your site can qualify you, even without 100 reviews, and it filters out spam and reviews that don't show a real purchase.
+
+## Where Google gets the reviews
+
+<ComparisonTable
+	caption="Sources of Google store ratings (Google help pages, checked Jan 2027)"
+	columns={['', 'What it is', 'Cost']}
+	rows={[
+		{ label: 'Google Customer Reviews', values: ['Google\u2019s own survey sent to buyers who opt in after checkout', 'Free'] },
+		{ label: 'Review partners', values: ['Around 30 supported services, such as Trustpilot, Feefo, Trusted Shops and Yotpo', 'Set by each service'] },
+		{ label: 'Google shoppers', values: ['Shopping reviews left by people on Google', 'Free'] },
+		{ label: 'Google research', values: ['Results from Google-led shopping research and evaluations', 'Free'] },
+	]}
+/>
+
+For most small WooCommerce shops, **Google Customer Reviews** is the obvious place to start, because it's free and feeds Google directly. If you already pay for a review service that Google supports, its reviews can count too.
+
+## How Google Customer Reviews works
+
+Google Customer Reviews is a Merchant Center add-on. After a shopper completes a purchase, a small opt-in box appears on your order confirmation page asking whether they'd like to take a survey about their order. If they say yes, Google emails them **after the order has been delivered** and asks them to rate the shopping experience from 1 to 5 stars, with an optional comment.
+
+Only verified buyers can leave these reviews. Google's FAQ lists the **United Kingdom** among the supported countries. You can also add a **badge** to your site that shows your store rating, and Google treats it as a separate, optional piece of code.
+
+## Setting it up for a WooCommerce shop
+
+### 1. Turn it on in Merchant Center
+
+If you haven't set up Merchant Center yet, start with our guide to [connecting WooCommerce to Google Merchant Center](/blog/woocommerce-google-merchant-center/). Then:
+
+1. In Merchant Center, open **Settings** and then **Add-ons**.
+2. On the **Discover** tab, find **Google Customer Reviews** and add it.
+3. Open it from **Your add-ons**, then review and accept the agreement.
+4. Click **Set up integration** to get the opt-in code.
+
+### 2. Add the opt-in to your order confirmation page
+
+The opt-in code goes just before the closing body tag of your **order confirmation page**, which in WooCommerce is the "Order received" (thank-you) page. Google's guide lists five required details that the code must pass for each order:
+
+- **merchant_id**: your Merchant Center ID.
+- **order_id**: the WooCommerce order number.
+- **email**: the customer's email address.
+- **delivery_country**: the two-letter country code, such as GB.
+- **estimated_delivery_date**: the expected delivery date, in YYYY-MM-DD format.
+
+You can add this with a plugin that supports Google Customer Reviews, or ask your developer to add it to the thank-you page using each order's details. Google also asks that the page uses HTTPS, that nothing covers the opt-in box, and that the code runs on both mobile and desktop.
+
+<Callout variant="tip" title="Get the delivery date right">
+Google sends the survey after delivery, so an estimated date that's too early means customers get asked before their parcel arrives. Base it on your real dispatch time plus your courier's usual delivery time.
+</Callout>
+
+### 3. Add the badge (optional)
+
+The store rating badge is a separate snippet from Google Customer Reviews, and it can go on any page. It's worth adding once you have a rating to show.
+
+### 4. Check your rating
+
+Google lets you check your store's rating page by entering your domain in this address: `https://www.google.com/storepages?q=yourdomain.co.uk&c=GB`. Change the country code to check other countries. If the page doesn't load, you probably don't have enough reviews for that country yet. In Merchant Center, the **shop quality** area also shows your rating status.
+
+## Collecting reviews the right way in the UK
+
+UK consumer law bans several review practices, and the Competition and Markets Authority (CMA) sets them out in its fake reviews guidance, published in April 2025. For a small shop, the key points are:
+
+- **No fake reviews.** A review must be based on a genuine experience. Don't write your own, and don't ask friends to review orders they didn't place.
+- **Disclose incentives.** If you give something in return for a review, such as a discount or free product, that has to be made clear to readers.
+- **Don't cherry-pick.** The CMA says asking only happy customers to leave reviews can count as cherry-picking. Google's programme also requires that you show the opt-in to **all** customers after checkout.
+- **Don't hide bad reviews.** Suppressing or removing genuine negative reviews is not allowed.
+
+Asking customers for reviews in general is fine. The simplest approach is to let Google's opt-in reach every buyer and focus on delivering a good experience.
+
+<Callout variant="note" title="General information">
+This is general information, not legal advice. If you're unsure how the rules apply to your shop, read the CMA's fake reviews guidance or ask your local Trading Standards service.
+</Callout>
+
+## How to earn better ratings
+
+Store ratings reflect the whole purchase, so the biggest wins usually come from the basics:
+
+- **Accurate delivery estimates**, so parcels arrive when promised. Our guide to [WooCommerce shipping zones for UK stores](/blog/woocommerce-shipping-zones-uk/) covers setting clear rates and delivery times.
+- **Correct addresses**, so fewer parcels go astray. A [postcode lookup at checkout](/blog/woocommerce-uk-postcode-lookup-checkout/) helps.
+- **Clear returns**, set out in a simple [return and refund policy](/blog/woocommerce-return-refund-policy/).
+- **Fast replies** to customer questions and problems before they turn into bad reviews.
+
+## A quick checklist
+
+- Set up Google Merchant Center if you haven't already.
+- Add Google Customer Reviews and accept the agreement.
+- Put the opt-in on your order confirmation page with all five required details.
+- Use realistic estimated delivery dates.
+- Show the opt-in to every buyer, and never buy, fake or hide reviews.
+- Check your rating page for each country you sell to.
+
+## Wrapping up
+
+Google store ratings can make your shop stand out in Shopping, Search and ads, and Google Customer Reviews gives WooCommerce shops a free way to collect the reviews that count. It takes around 100 genuine reviews per country before the stars appear, so set it up early, let every buyer take part, and keep delivery and service strong.
+
+For more ways to grow traffic from Google, see our guide to [Google Merchant Center for WooCommerce](/blog/woocommerce-google-merchant-center/).
